@@ -13,7 +13,7 @@ const aliases: Record<string, string> = {
   "toilette-verstopft": "WC Klo",
   "kueche-abfluss-verstopft": "Spüle Spuelbecken Küche",
   "kamera-inspektion": "TV Kamera Untersuchung",
-  "rohrreinigung-notdienst": "Notfall Soforthilfe 24 Stunden",
+  "rohrreinigung-notdienst": "Notfall Rückstau Nacht Wochenende",
 };
 
 export default function ServiceDirectory({

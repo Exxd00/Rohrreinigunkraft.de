@@ -7,14 +7,10 @@ import { serviceArea } from "./service-area";
  * Ankunft und Verfügbarkeit werden telefonisch abgestimmt.
  */
 
-const googleReviews = { score: 5.0, count: 149, asOf: "06.11.2026" };
-const googleRatingText = `${googleReviews.score.toFixed(1).replace(".", ",")}/5`;
-
-// Firmenadresse - ECHT (von Gelbe Seiten verifiziert)
 export const company = {
   name: "Rohrreinigung Kraft",
-  tagline: "Ihr Rohrreinigungsexperte für Nürnberg und Umgebung",
-  subTagline: "Nürnberg • Fürth • Erlangen • 24/7 Notdienst",
+  tagline: "Rohrreinigung in Nürnberg und Umgebung",
+  subTagline: "Nürnberg • Fürth • Erlangen",
   mainCity: "Nürnberg",
   priorityCities: ["Nürnberg", "Fürth", "Erlangen"],
   region: "Mittelfranken",
@@ -27,7 +23,6 @@ export const company = {
     whatsapp: "+4991189218682",
   },
 
-  // ✅ ECHTE ADRESSE (Gelbe Seiten verifiziert)
   address: {
     street: "Ehemannstr. 9",
     zip: "90478",
@@ -39,17 +34,14 @@ export const company = {
     googleMapsUrl: "https://maps.app.goo.gl/u8wZg2y4ERE86XtL6?g_st=ic",
   },
 
-  // ✅ RECHTLICHE INFORMATIONEN (Handelsregister & Steuernummer)
   legal: {
-    registergericht: "Amtsgericht Nürnberg",
     ustIdNr: "DE362340841",
     inhaber: "Michael Kraft",
   },
 
   hours: {
-    regular: "24/7 Notdienst",
-    emergency: true,
-    emergencyText: "Rund um die Uhr erreichbar – auch nachts & am Wochenende",
+    regular: "Notdienst anfragen",
+    emergencyText: "Verfügbarkeit und Ankunft telefonisch klären",
   },
 
   pricing: {
@@ -63,217 +55,30 @@ export const company = {
       "Kein Start ohne Ihr OK",
     ],
     services: {
-      rohrreinigung: { from: 79, label: "Rohrreinigung", description: "Alle Arten von Verstopfungen" },
+      rohrreinigung: { from: 79, label: "Rohrreinigung", description: "Verstopfte Rohrleitungen" },
       kanalreinigung: { from: 149, label: "Kanalreinigung", description: "Mit Hochdruck-Spültechnik" },
-      toiletteVerstopft: { from: 79, label: "Toilette verstopft", description: "Schnelle Soforthilfe" },
+      toiletteVerstopft: { from: 79, label: "Toilette verstopft", description: "Reinigung bei verstopfter Toilette" },
       abflussreinigung: { from: 69, label: "Abflussreinigung", description: "Küche, Bad, Dusche" },
-      notdienst: { from: 99, label: "24/7 Notdienst", description: "Auch nachts & Wochenende" },
+      notdienst: { from: 99, label: "Rohrreinigungsnotdienst", description: "Termin nach Verfügbarkeit" },
       kameraInspektion: { from: 129, label: "TV-Inspektion", description: "Mit HD-Kamera" },
-      dichtheitspruefung: { from: 179, label: "Dichtheitsprüfung", description: "Normgerecht nach DIN" },
-      rohrsanierung: { from: 299, label: "Rohrsanierung", description: "Grabenlos & nachhaltig" },
+      dichtheitspruefung: { from: 179, label: "Dichtheitsprüfung", description: "Prüfverfahren nach Vereinbarung" },
+      rohrsanierung: { from: 299, label: "Rohrsanierung", description: "Verfahren nach Befund" },
       wartungsvertrag: { from: 29, label: "Wartungsvertrag", description: "Monatlich / pro Einheit" },
     },
-  },
-
-  stats: {
-    responseTime: "Nach Vereinbarung",
-    availability: "24/7",
-    localTeam: "Lokaler Fachbetrieb",
-    region: "Mittelfranken",
-    cities: "Nürnberg, Fürth, Erlangen",
-    guarantee: "Festpreis vorab",
-    yearsExperience: "10+",
-    projectsCompleted: "2.000+",
-    satisfactionRate: "98%",
-  },
-
-  // Google Business Profile snapshot
-  rating: {
-    score: googleReviews.score,
-    maxScore: 5,
-    reviewCount: googleReviews.count,
-    asOf: googleReviews.asOf,
-    displayText: googleRatingText,
-    fullText: `${googleRatingText} aus ${googleReviews.count} Google-Bewertungen (Stand: ${googleReviews.asOf})`,
-    platforms: [
-      { name: "Google", score: googleReviews.score, count: googleReviews.count },
-    ],
   },
 
   // Google Reviews URL
   googleReviewsUrl: "https://maps.google.com/maps?cid=9644824578368654069",
 
-  b2b: {
-    targetGroups: [
-      {
-        name: "Hausverwaltungen",
-        icon: "building",
-        benefits: ["Prioritäts-Service", "Dokumentation für WEG", "Rahmenverträge möglich"],
-      },
-      {
-        name: "WEG & Eigentümergemeinschaften",
-        icon: "users",
-        benefits: ["Alle Einheiten aus einer Hand", "Koordinierte Termine", "Sammelrechnung"],
-      },
-      {
-        name: "Gewerbe & Gastronomie",
-        icon: "store",
-        benefits: ["Außerhalb der Öffnungszeiten", "Fettabscheider-Wartung", "Regelmäßige Wartung"],
-      },
-      {
-        name: "Immobilienbetreuung",
-        icon: "home",
-        benefits: ["Schnelle Reaktionszeit", "Direkte Kommunikation", "Transparente Abrechnung"],
-      },
-    ],
-    services: [
-      "Notdienst mit Priorität",
-      "Regelmäßige Wartungsverträge",
-      "TV-Inspektion mit Protokoll",
-      "Komplette Dokumentation",
-      "Direkte Technikerkommunikation",
-      "Sammelrechnungen",
-    ],
-  },
-
-  features: [
-    {
-      title: "24/7 Soforthilfe",
-      description: "Rund um die Uhr – auch nachts & am Wochenende",
-      icon: "clock"
-    },
-    {
-      title: "Ankunft nach Absprache",
-      description: "Verfügbarkeit und Adresse telefonisch klären",
-      icon: "truck"
-    },
-    {
-      title: "Kostenlose Ersteinschätzung",
-      description: "Erst prüfen, dann entscheiden – ohne Kosten",
-      icon: "search"
-    },
-    {
-      title: "Festpreis vorab",
-      description: "Sie wissen den Preis, bevor wir starten",
-      icon: "euro"
-    },
-    {
-      title: "Keine versteckten Kosten",
-      description: "Was wir sagen, das gilt – transparent & fair",
-      icon: "shield"
-    },
-    {
-      title: "Lokaler Fachbetrieb",
-      description: "Aus Nürnberg-Glockenhof – seit 10+ Jahren",
-      icon: "home"
-    },
-  ],
-
-  trustFactors: [
-    "Über 10 Jahre Erfahrung in Mittelfranken",
-    "Mehr als 2000 erfolgreiche Einsätze",
-    "Lokaler Fachbetrieb aus Nürnberg-Glockenhof",
-    "Modernste Hochdruck- & Kameratechnik",
-    "98% Kundenzufriedenheit",
-    "Empfohlen von Hausverwaltungen",
-  ],
-
-  // ⚠️ EINHEITLICHE ANFAHRTSZEITEN PRO STADT
-  cityContent: {
-    nuernberg: {
-      name: "Nürnberg",
-      headline: "Rohrreinigung Nürnberg – Ihr lokaler Partner",
-      subheadline: "Schnelle Hilfe in allen Stadtteilen: Südstadt, Gostenhof, Langwasser, Mögeldorf & mehr",
-      localFacts: [
-        "Standort in Nürnberg-Glockenhof",
-        "Kennen jede Ecke der Stadt",
-        "Erfahrung mit Altbauten & Neubauten",
-      ],
-      responseTime: "Nach Vereinbarung", // EINHEITLICH
-      commonProblems: [
-        "Altbau-Rohrsysteme in der Südstadt",
-        "Wurzeleinwuchs in Gartenstädten",
-        "Verstopfungen in Mehrfamilienhäusern",
-      ],
-    },
-    fuerth: {
-      name: "Fürth",
-      headline: "Rohrreinigung Fürth – Direkt nebenan",
-      subheadline: "Anfahrt von Nürnberg – Verfügbarkeit telefonisch klären",
-      localFacts: [
-        "Direkte Nachbarschaft zu Nürnberg",
-        "Kurze Anfahrtswege",
-        "Lokale Erfahrung seit Jahren",
-      ],
-      responseTime: "Nach Vereinbarung", // EINHEITLICH
-      commonProblems: [
-        "Ältere Rohrsysteme in der Innenstadt",
-        "Fettablagerungen in Gastronomie",
-        "Saisonale Verstopfungen",
-      ],
-    },
-    erlangen: {
-      name: "Erlangen",
-      headline: "Rohrreinigung Erlangen – Schnell & zuverlässig",
-      subheadline: "Service für Privat, Universität & Gewerbe",
-      localFacts: [
-        "Erfahrung mit Universitätsgebäuden",
-        "Service für Siemens-Campus",
-        "Studentenwohnheime & WGs",
-      ],
-      responseTime: "Nach Vereinbarung", // EINHEITLICH
-      commonProblems: [
-        "Hohe Nutzung in Studentenwohnheimen",
-        "Gewerbliche Anforderungen",
-        "Moderne & historische Gebäude",
-      ],
-    },
-  },
-
-  faq: {
-    general: [
-      {
-        question: "Was kostet eine Rohrreinigung?",
-        answer: "Die Kosten hängen vom Umfang der Verstopfung ab. Wir bieten eine kostenlose Ersteinschätzung vor Ort und nennen Ihnen dann einen Festpreis – ohne versteckte Kosten. Einfache Verstopfungen starten ab 79€.",
-      },
-      {
-        question: "Wie schnell können Sie da sein?",
-        answer: "Verfügbarkeit und voraussichtliche Ankunft klären wir telefonisch anhand Ihrer Adresse, der Verkehrslage und der aktuellen Einsatzplanung.",
-      },
-      {
-        question: "Arbeiten Sie auch am Wochenende?",
-        answer: "Ja, unser 24/7 Notdienst ist rund um die Uhr verfügbar – auch nachts, am Wochenende und an Feiertagen.",
-      },
-      {
-        question: "Muss ich im Voraus bezahlen?",
-        answer: "Nein. Wir stellen erst nach erfolgreicher Arbeit eine Rechnung. Sie können bar, mit Karte oder auf Rechnung bezahlen.",
-      },
-      {
-        question: "Bieten Sie Wartungsverträge an?",
-        answer: "Ja, besonders für Hausverwaltungen und Gewerbebetriebe bieten wir regelmäßige Wartungsverträge mit Prioritäts-Service an.",
-      },
-    ],
-    emergency: [
-      {
-        question: "Was soll ich tun, bis Sie da sind?",
-        answer: "Drehen Sie wenn möglich den Hauptwasserhahn ab und vermeiden Sie weitere Wassernutzung. Legen Sie Handtücher aus, um Wasserschäden zu minimieren.",
-      },
-      {
-        question: "Kostet der Notdienst nachts mehr?",
-        answer: "Unser Notdienst hat faire Preise rund um die Uhr. Wir nennen Ihnen immer einen Festpreis vor Arbeitsbeginn – keine Überraschungen.",
-      },
-    ],
-  },
-
   socialLinks: {
     facebook: "",
     instagram: "",
-    google: "https://g.page/rohrreinigung-kraft",
+    google: "https://maps.google.com/maps?cid=9644824578368654069",
     gelbeSeiten: "https://www.gelbeseiten.de/gsbiz/57c4739e-9c15-49d8-9a90-eca1cb4fdc82",
   },
 
   seo: {
-    defaultTitle: "Rohrreinigung Nürnberg | 24h Notdienst – Kraft",
+    defaultTitle: "Rohrreinigung Nürnberg | Reinigung & Notdienst – Kraft",
     defaultDescription: "Rohrreinigung in Nürnberg und Umgebung. Preis vor Arbeitsbeginn. Verfügbarkeit und Ankunft telefonisch klären: 0911 89218682.",
     keywords: [
       "Rohrreinigung Nürnberg",
@@ -283,48 +88,16 @@ export const company = {
       "Abfluss verstopft Nürnberg",
       "Notdienst Rohrreinigung",
       "Toilette verstopft",
-      "24/7 Rohrreinigung",
+      "Rohrreinigungsnotdienst",
     ],
     domain: "https://rohrreinigung-kraft.de"
   }
 };
 
-// Testimonials - fokussiert auf "Klarheit" und konkrete Erfahrungen
-export const testimonials = [
-  {
-    name: "Thomas M.",
-    location: "Nürnberg-Südstadt",
-    rating: 5,
-    text: "Was mich überzeugt hat: Der Preis wurde mir VORHER gesagt, nicht erst auf der Rechnung. 127€ für die Toilette, genau so war es. Endlich ein Handwerker, der nicht nachverhandelt.",
-    date: "2026",
-    service: "Toilette verstopft",
-    price: "127€"
-  },
-  {
-    name: "Sandra K.",
-    location: "Fürth-Innenstadt",
-    rating: 5,
-    text: "Sonntag, 8 Uhr morgens, Keller unter Wasser. 40 Minuten später war das Team da. Das Beste: Bevor irgendjemand anfing, wurde mir der Festpreis genannt. Keine böse Überraschung. Das nenne ich fair!",
-    date: "2026",
-    service: "Notdienst",
-    price: "189€"
-  },
-  {
-    name: "Michael B.",
-    location: "Erlangen",
-    rating: 5,
-    text: "Wiederkehrende Verstopfung im Küchenabraum. Der Techniker hat mir mit der Kamera gezeigt, wo das Problem liegt. Ich hab's selbst gesehen, nicht nur erzählt bekommen. Dann konnte ich entscheiden. So sollte es immer sein.",
-    date: "2026",
-    service: "Kamera-Inspektion",
-    price: "149€"
-  }
-];
-
-// Work gallery — echte Fotos aus unseren eigenen Einsätzen (Quelle: Firmenmaterial)
 export const gallery = [
   {
     id: 1,
-    title: "Kanalschacht – Vorher",
+    title: "Kanalschacht mit Ablagerungen",
     description: "Stark verschmutzter Kanalschacht mit Fett und Ablagerungen",
     category: "Kanalreinigung",
     serviceSlug: "kanalreinigung",
@@ -332,8 +105,8 @@ export const gallery = [
   },
   {
     id: 2,
-    title: "Kanalschacht – Nachher",
-    description: "Derselbe Schacht nach unserer Hochdruckreinigung",
+    title: "Freier Schachtboden",
+    description: "Blick auf den freiliegenden Schachtboden",
     category: "Kanalreinigung",
     serviceSlug: "kanalreinigung",
     image: "/work/kanalreinigung-nachher.jpg",
@@ -365,7 +138,7 @@ export const gallery = [
   {
     id: 6,
     title: "Starke Verkrustungen",
-    description: "Jahrelange Ablagerungen verengen den Rohrquerschnitt massiv",
+    description: "Sichtbare Ablagerungen verengen den Rohrquerschnitt massiv",
     category: "Kanalreinigung",
     serviceSlug: "kanalreinigung",
     image: "/work/ablagerungen.jpg",
@@ -381,7 +154,7 @@ export const gallery = [
   {
     id: 8,
     title: "TV-Kamerabefahrung",
-    description: "Millimetergenaue Ortung von Schäden & Verstopfungen per HD-Kamera",
+    description: "Kamerabild aus einer Rohrleitung",
     category: "Kamera-Inspektion",
     serviceSlug: "kamera-inspektion",
     image: "/work/kamerabefahrung.jpg",
@@ -404,13 +177,13 @@ export const gallery = [
   },
 ];
 
-// Echtes Vorher/Nachher-Paar (Kanalschacht) für den interaktiven Vergleich
+// Schachtaufnahmen für den interaktiven Bildvergleich
 export const beforeAfterGallery = [
   {
     id: 1,
     title: "Kanalschacht-Reinigung",
     description:
-      "Verstopfter Kanalschacht mit Wurzeln – nach der Reinigung wieder voll funktionsfähig.",
+      "Die Aufnahmen zeigen einen verschmutzten Schacht und einen freien Schachtboden.",
     category: "Kanalreinigung",
     serviceSlug: "kanalreinigung",
     beforeImage: "/work/kanalreinigung-vorher.jpg",
@@ -418,14 +191,14 @@ export const beforeAfterGallery = [
   },
 ];
 
-// Real work videos (transcoded from company footage to web-friendly H.264 MP4)
+// Videoaufzeichnungen für die Galerie
 export const workVideos = [
   {
     id: "kamerabefahrung-stromkabel",
-    title: "Kamera-Inspektion: Stromkabel in der Leitung",
+    title: "Kamera-Inspektion einer Abwasserleitung",
     shortTitle: "TV-Kamerabefahrung",
     description:
-      "Echte TV-Kamerabefahrung: In dieser Abwasserleitung entdecken wir ein quer verlegtes Stromkabel, das für Rückstau sorgt. So finden wir die Ursache – millimetergenau und ohne Aufgraben.",
+      "Die Kamera zeigt ein quer durch den Rohrquerschnitt verlaufendes Kabel. Solche Hindernisse lassen sich bei einer Befahrung im Bild festhalten.",
     category: "Kamera-Inspektion",
     serviceSlug: "kamera-inspektion",
     src: "/videos/kamerabefahrung-stromkabel.mp4",
@@ -439,7 +212,7 @@ export const workVideos = [
     title: "Kanalschacht vor dem Einsatz",
     shortTitle: "Kanalschacht",
     description:
-      "Ein stark verschmutzter Kanalschacht vor unserem Einsatz – mit Fett, Schlamm und Ablagerungen komplett zugesetzt. Mit Hochdruck-Spültechnik machen wir ihn wieder frei.",
+      "Im Schacht sind Schlamm und Ablagerungen zu sehen. Für die Wahl des Reinigungsverfahrens sind auch Zugang und Leitungsverlauf wichtig.",
     category: "Kanalreinigung",
     serviceSlug: "kanalreinigung",
     src: "/videos/einsatz-kanal.mp4",
@@ -453,7 +226,7 @@ export const workVideos = [
     title: "Verkalkte Rohrleitung von innen",
     shortTitle: "Rohr von innen",
     description:
-      "Blick ins Innere einer stark verkalkten Rohrleitung vor der Reinigung. Ablagerungen verengen den Querschnitt massiv – ein klassischer Fall für unsere Fräs- und Spültechnik.",
+      "Die Aufnahme zeigt Ablagerungen an der Rohrwand. Sie verengen den freien Querschnitt der Leitung.",
     category: "Rohrreinigung",
     serviceSlug: "rohrreinigung",
     src: "/videos/einsatz-rohr.mp4",
@@ -474,14 +247,14 @@ export const howItWorks = [
   },
   {
     step: 2,
-    title: "Schnelle Anfahrt",
+    title: "Termin abstimmen",
     description: "Wir klären Verfügbarkeit und voraussichtliche Ankunft telefonisch mit Ihnen.",
     icon: "truck"
   },
   {
     step: 3,
-    title: "Problemlösung",
-    description: "Wir beseitigen die Verstopfung professionell und hinterlassen alles sauber.",
+    title: "Reinigung beauftragen",
+    description: "Sie erhalten den Preis für die vereinbarte Arbeit und entscheiden über die Beauftragung.",
     icon: "check"
   }
 ];

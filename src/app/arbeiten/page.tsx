@@ -35,17 +35,17 @@ export default function ArbeitenPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-              Unsere <span className="text-gradient">Arbeiten</span>
+              Einblicke in die <span className="text-gradient">Rohrreinigung</span>
             </h1>
             <p className="text-lg text-gray-600 dark:text-gray-300">
-              Einblicke in unsere professionellen Einsätze.
-              Überzeugen Sie sich von unserer Arbeit.
+              Sehen Sie, wie Wurzeln, Fett und Ablagerungen in Leitungen aussehen
+              und was bei einer Kamerabefahrung sichtbar wird.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Video Showcase - Real footage from our jobs */}
+      {/* Video examples */}
       <VideoShowcase />
 
       {/* Filter */}

@@ -18,7 +18,7 @@ export default function HowItWorks() {
             So einfach geht&apos;s
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            In nur 3 Schritten zur schnellen Lösung Ihres Rohrproblems
+            Vom ersten Anruf bis zur Beauftragung der Reinigung
           </p>
         </div>
 

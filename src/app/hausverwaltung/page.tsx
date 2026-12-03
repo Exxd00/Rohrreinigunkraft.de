@@ -12,14 +12,11 @@ import {
   Clock,
   FileText,
   Shield,
-  Star,
   ArrowRight,
   Calendar,
   MessageSquare,
   Zap,
-  Euro,
-  Download,
-  TrendingDown
+  Euro
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/data/company";
@@ -27,25 +24,25 @@ import { company } from "@/data/company";
 export const metadata: Metadata = {
   alternates: { canonical: "https://rohrreinigung-kraft.de/hausverwaltung" },
   title: "Rohrreinigung für Hausverwaltungen & Gewerbe | Festpreise & Rahmenverträge",
-  description: "B2B-Service für Hausverwaltungen, WEG & Gewerbe. Wartungsverträge ab 29€/Einheit ✓ Prioritäts-Notdienst ✓ Transparente Festpreise ✓ Sammelrechnung ✓",
+  description: "B2B-Service für Hausverwaltungen, WEG & Gewerbe. Wartung ab 29 € pro Einheit und Monat. Vereinbaren Sie Zugang, Einsatzumfang und Dokumentation für Ihre Objekte.",
 };
 
 const targetGroups = [
   {
     icon: Building2,
     title: "Hausverwaltungen",
-    description: "Schnelle Reaktion, professionelle Dokumentation, direkte Kommunikation",
+    description: "Zugang, Freigabe und Dokumentation für jedes Objekt abstimmen",
     benefits: [
       "Prioritäts-Notdienst nach Vereinbarung",
       "Dokumentation für WEG-Versammlungen",
       "Rahmenverträge mit Festkonditionen",
-      "Direkte Techniker-Hotline",
+      "Kontakt für Rückfragen festlegen",
     ],
   },
   {
     icon: Users,
     title: "WEG & Eigentümer­gemeinschaften",
-    description: "Alle Einheiten aus einer Hand – koordiniert und transparent",
+    description: "Wartung und Reparatur gemeinsam mit der Verwaltung planen",
     benefits: [
       "Koordinierte Termine für alle Einheiten",
       "Sammelrechnung oder Einzelabrechnung",
@@ -56,11 +53,11 @@ const targetGroups = [
   {
     icon: Store,
     title: "Gewerbe & Gastronomie",
-    description: "Diskret, schnell, außerhalb Ihrer Öffnungszeiten",
+    description: "Arbeiten mit Ihren Öffnungs- und Produktionszeiten abstimmen",
     benefits: [
-      "Einsätze nachts & am Wochenende",
-      "Fettabscheider-Wartung nach Vorschrift",
-      "Minimale Betriebsunterbrechung",
+      "Wunschtermin bei der Anfrage nennen",
+      "Wartungsumfang und erforderliche Nachweise abstimmen",
+      "Zugang zur Anlage vorab klären",
       "Regelmäßige Präventiv-Reinigung",
     ],
   },
@@ -69,7 +66,7 @@ const targetGroups = [
     title: "Immobilien­betreuung",
     description: "Zuverlässiger Partner für Ihre Objekte in Nürnberg und Umgebung",
     benefits: [
-      "Schnelle Reaktionszeit",
+      "Einsatztermin nach Vereinbarung",
       "Transparente Abrechnung",
       "Ein Ansprechpartner für alle Objekte",
       "Flexible Terminvereinbarung",
@@ -88,7 +85,7 @@ const b2bPackages = [
       "Kostenlose Ersteinschätzung vor Ort",
       "Festpreis vor Arbeitsbeginn",
       "Dokumentation auf Wunsch",
-      "Rechnung oder Sofortzahlung",
+      "Zahlungsweise vorab klären",
     ],
     pricing: "Reguläre Preise",
     pricingNote: "Ab 79€ je nach Aufwand",
@@ -99,14 +96,14 @@ const b2bPackages = [
     subtitle: "5+ Objekte",
     icon: FileText,
     features: [
-      "10% Rabatt auf alle Einsätze",
-      "Priorität bei Notfällen",
+      "10 % Rabatt für die im Vertrag vereinbarten Einsätze",
+      "Priorität für Störungen vereinbaren",
       "Persönlicher Ansprechpartner",
       "Monatliche Sammelrechnung",
-      "Kostenlose jährliche Inspektion",
+      "Umfang der jährlichen Inspektion vereinbaren",
     ],
-    pricing: "-10% auf alles",
-    pricingNote: "Keine Mindestvertragsdauer",
+    pricing: "10 % Vertragsrabatt",
+    pricingNote: "Geltungsbereich laut Rahmenangebot",
     recommended: true
   },
   {
@@ -115,10 +112,10 @@ const b2bPackages = [
     icon: Calendar,
     features: [
       "Regelmäßige Wartungstermine",
-      "Bis zu 80% weniger Notfälle",
+      "Wiederkehrende Störungen je Objekt dokumentieren",
       "Festpreis pro Einheit/Monat",
-      "Inklusive kleine Reparaturen",
-      "Prioritäts-Notdienst 24/7",
+      "Umfang kleiner Reparaturen im Angebot klären",
+      "Bereitschaftszeiten im Vertrag festlegen",
     ],
     pricing: "Ab 29€",
     pricingNote: "pro Einheit / Monat",
@@ -126,27 +123,10 @@ const b2bPackages = [
   },
 ];
 
-// Real case study
-const caseStudy = {
-  company: "Hausverwaltung Müller GmbH",
-  location: "Nürnberg",
-  objects: 18,
-  units: 142,
-  challenge: "Wiederkehrende Verstopfungen in älteren Objekten, hohe Notdienst-Kosten",
-  solution: "Rahmenvertrag + Wartungsvertrag für 5 Problem-Objekte",
-  results: [
-    { label: "Weniger Notfälle", value: "-73%", icon: TrendingDown },
-    { label: "Kostenersparnis/Jahr", value: "4.200€", icon: Euro },
-    { label: "Reaktionszeit", value: "25 Min", icon: Clock },
-  ],
-  quote: "Seit dem Wartungsvertrag haben wir kaum noch Notfälle. Die Bewohner beschweren sich nicht mehr, und wir sparen Geld. Win-win.",
-  quotePerson: "Frau Müller, Geschäftsführerin"
-};
-
 const process = [
   {
     step: 1,
-    title: "Erstgespräch (15 Min)",
+    title: "Erstgespräch",
     description: "Wir besprechen Ihre Objektstruktur und Anforderungen. Kostenlos und unverbindlich.",
   },
   {
@@ -157,12 +137,12 @@ const process = [
   {
     step: 3,
     title: "Vertragsabschluss",
-    description: "Bei Interesse schließen wir einen Rahmen- oder Wartungsvertrag ab. Flexibel kündbar.",
+    description: "Vor dem Abschluss stimmen wir Laufzeit, Kündigung und Leistungsumfang mit Ihnen ab.",
   },
   {
     step: 4,
     title: "Laufende Betreuung",
-    description: "Ein persönlicher Ansprechpartner für alle Ihre Objekte. Direkte Hotline.",
+    description: "Zu jedem Objekt halten wir Zugang, vereinbarte Leistungen und die zuständige Kontaktperson fest.",
   },
 ];
 
@@ -211,7 +191,7 @@ export default function HausverwaltungPage() {
               </div>
               <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full">
                 <Euro className="w-4 h-4 text-emerald-400" />
-                <span className="text-sm font-medium">Wartung ab 29€/Einheit</span>
+                <span className="text-sm font-medium">Wartung ab 29 €/Einheit und Monat</span>
               </div>
             </div>
 
@@ -243,7 +223,7 @@ export default function HausverwaltungPage() {
               Klare Konditionen für Hausverwaltungen & Gewerbe
             </h2>
             <p className="text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
-              Wählen Sie das Modell, das zu Ihnen passt. Alle Preise sind Festpreise.
+              Vergleichen Sie Einzelauftrag, Rahmenvertrag und regelmäßige Wartung. Ihr Angebot nennt die Leistungen und den vereinbarten Preis.
             </p>
           </div>
 
@@ -261,7 +241,7 @@ export default function HausverwaltungPage() {
                 >
                   {pkg.recommended && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-white text-xs font-bold rounded-full">
-                      Meistgewählt
+                      Für mehrere Objekte
                     </div>
                   )}
 
@@ -309,74 +289,12 @@ export default function HausverwaltungPage() {
         </div>
       </section>
 
-      {/* Case Study */}
-      <section className="py-12 md:py-16 bg-gray-50 dark:bg-gray-800/50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <span className="inline-block px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 font-semibold text-sm rounded-full mb-4">
-                Fallstudie
-              </span>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
-                So sparen andere Hausverwaltungen
-              </h2>
-            </div>
-
-            <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
-              <div className="flex flex-col md:flex-row gap-8">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Building2 className="w-8 h-8 text-primary" />
-                    <div>
-                      <h3 className="font-bold text-gray-900 dark:text-white">
-                        {caseStudy.company}
-                      </h3>
-                      <p className="text-sm text-gray-500">{caseStudy.location} • {caseStudy.objects} Objekte • {caseStudy.units} Einheiten</p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3 mb-6">
-                    <div>
-                      <p className="text-xs text-gray-500 uppercase tracking-wide">Herausforderung</p>
-                      <p className="text-sm text-gray-700 dark:text-gray-300">{caseStudy.challenge}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-500 uppercase tracking-wide">Lösung</p>
-                      <p className="text-sm text-gray-700 dark:text-gray-300">{caseStudy.solution}</p>
-                    </div>
-                  </div>
-
-                  <blockquote className="italic text-gray-600 dark:text-gray-400 border-l-4 border-primary pl-4 mb-2">
-                    "{caseStudy.quote}"
-                  </blockquote>
-                  <p className="text-sm text-gray-500">— {caseStudy.quotePerson}</p>
-                </div>
-
-                <div className="md:w-64 space-y-4">
-                  <h4 className="font-semibold text-gray-900 dark:text-white text-center">Ergebnisse</h4>
-                  {caseStudy.results.map((result) => {
-                    const Icon = result.icon;
-                    return (
-                      <div key={result.label} className="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-4 text-center">
-                        <Icon className="w-5 h-5 text-emerald-600 mx-auto mb-2" />
-                        <p className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">{result.value}</p>
-                        <p className="text-xs text-gray-600 dark:text-gray-400">{result.label}</p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Target Groups */}
       <section className="py-12 md:py-16 bg-white dark:bg-gray-900">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
-              Für wen wir arbeiten
+              Für welche Objekte Sie anfragen können
             </h2>
             <p className="text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
               Maßgeschneiderte Lösungen für jeden Bedarf
@@ -455,49 +373,6 @@ export default function HausverwaltungPage() {
         </div>
       </section>
 
-      {/* Testimonials Row */}
-      <section className="py-12 md:py-16 bg-white dark:bg-gray-900">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
-                Das sagen unsere Hausverwaltungen & Gewerbe
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-6">
-                <div className="flex items-center gap-1 mb-3">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <p className="text-gray-700 dark:text-gray-300 italic mb-4">
-                  "Schnelle Reaktion, saubere Dokumentation für unsere WEG-Versammlungen.
-                  Das ist genau, was wir als Hausverwaltung brauchen."
-                </p>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white">M. Schmidt</p>
-                <p className="text-xs text-gray-500">Hausverwaltung, 12 Objekte, Nürnberg</p>
-              </div>
-
-              <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-6">
-                <div className="flex items-center gap-1 mb-3">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <p className="text-gray-700 dark:text-gray-300 italic mb-4">
-                  "Unsere Gastro-Küche braucht regelmäßige Fettabscheider-Wartung.
-                  Die Jungs kommen nachts, stören niemanden, alles läuft."
-                </p>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white">T. Weber</p>
-                <p className="text-xs text-gray-500">Restaurant, Fürth</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="py-12 md:py-16 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
         <div className="container mx-auto px-4 text-center">
@@ -506,7 +381,7 @@ export default function HausverwaltungPage() {
           </h2>
           <p className="mb-8 text-gray-300 max-w-xl mx-auto">
             Sprechen Sie mit uns über Ihre Anforderungen.
-            Unverbindliches Angebot innerhalb von 24 Stunden.
+            Nennen Sie uns die Objektadresse, den betroffenen Anschluss und den gewünschten Zeitraum.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/kontakt?type=b2b">

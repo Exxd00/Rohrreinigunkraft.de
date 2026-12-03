@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -8,8 +7,6 @@ import FloatingButtons from "@/components/layout/FloatingButtons";
 import TrackingInit from "@/components/layout/TrackingInit";
 import ConsentBanner from "@/components/layout/ConsentBanner";
 import { company } from "@/data/company";
-
-const GA_MEASUREMENT_ID = "G-SFZFMCJXG2";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -93,37 +90,20 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
               "@id": "https://rohrreinigung-kraft.de/#organization",
-              name: "Rohrreinigung Kraft",
-              description:
-                "Rohrreinigung & Kanalreinigung in Nürnberg und Umgebung. 24/7 Notdienstaufnahme.",
+              name: company.name,
+              description: company.seo.defaultDescription,
               url: "https://rohrreinigung-kraft.de",
               logo: "https://rohrreinigung-kraft.de/logo.png",
-              telephone: "+4991189218682",
-              email: "Info@Rohrreinigung-kraft.de",
+              telephone: company.contact.phone,
+              email: company.contact.email,
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Ehemannstr. 9",
-                addressLocality: "Nürnberg",
-                addressRegion: "Bayern",
-                postalCode: "90478",
+                streetAddress: company.address.street,
+                addressLocality: company.address.city,
+                addressRegion: company.address.region,
+                postalCode: company.address.zip,
                 addressCountry: "DE",
               },
-              openingHoursSpecification: {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday",
-                  "Sunday",
-                ],
-                opens: "00:00",
-                closes: "23:59",
-              },
-              taxID: "DE362340841",
-              legalName: "Rohrreinigung Kraft",
             }),
           }}
         />
@@ -131,39 +111,6 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${poppins.variable} font-sans antialiased`}
       >
-        {/* Consent Mode v2 defaults before Google tags load. */}
-        <Script id="google-consent-default" strategy="beforeInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            var consentChoice = null;
-            try { consentChoice = localStorage.getItem('rk_nuernberg_consent'); } catch (e) {}
-            var consentValue = consentChoice === 'accepted' ? 'granted' : 'denied';
-            gtag('consent', 'default', {
-              analytics_storage: consentValue,
-              ad_storage: consentValue,
-              ad_user_data: consentValue,
-              ad_personalization: consentValue,
-              wait_for_update: 500
-            });
-            gtag('set', 'ads_data_redaction', true);
-            gtag('set', 'url_passthrough', true);
-          `}
-        </Script>
-        {/* Google tag (gtag.js) */}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}');
-          `}
-        </Script>
-        {/* Initialize GCLID and UTM tracking */}
         <TrackingInit />
         <Header />
         <main className="min-h-screen">{children}</main>

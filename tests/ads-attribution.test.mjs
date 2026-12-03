@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getTrackingData, initGclidTracking } from "../src/lib/gclid.ts";
+import { CONSENT_KEY, clearMeasurementData, getTrackingData, initGclidTracking } from "../src/lib/gclid.ts";
 
 const campaignName = "RK | Search | Mittelfranken | High Intent";
 
@@ -15,7 +15,7 @@ test("matched keyword and campaign stay together across visits and ad clicks", (
     (key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)],
   ));
   Object.defineProperties(globalThis, {
-    window: { value: {}, configurable: true },
+    window: { value: { localStorage: storage }, configurable: true },
     document: { value: { referrer: "" }, configurable: true },
     localStorage: { value: storage, configurable: true },
   });
@@ -27,6 +27,14 @@ test("matched keyword and campaign stay together across visits and ad clicks", (
   };
 
   try {
+    for (const choice of [null, "rejected", "accepted"]) {
+      if (choice) storage.setItem(CONSENT_KEY, choice);
+      visit("/?gclid=discarded&keyword=private");
+      assert.equal(storage.getItem("rk_session"), null);
+      assert.equal(storage.getItem("rk_gclid"), null);
+      assert.equal(getTrackingData().currentPage, "");
+    }
+    storage.setItem(CONSENT_KEY, "accepted-v2");
     const tagged = { keyword: "abfluss nähe", campaign: campaignName, campaignId: "23874769195", gclid: "click-1" };
     assert.deepEqual(visit("/?gclid=click-1&campaignid=23874769195&keyword=abfluss+n%C3%A4he"), tagged);
     assert.deepEqual(visit("/kontakt"), tagged);
@@ -51,7 +59,7 @@ test("matched keyword and campaign stay together across visits and ad clicks", (
     });
     const firstTab = new Map(), secondTab = new Map();
     const openTab = (tab) => {
-      window.sessionStorage = { setItem: (k, v) => tab.set(k, v), getItem: (k) => tab.get(k) ?? null };
+      window.sessionStorage = { setItem: (k, v) => tab.set(k, v), getItem: (k) => tab.get(k) ?? null, removeItem: (k) => tab.delete(k) };
     };
     openTab(firstTab);
     const first = visit("/?gclid=first&campaignid=23874769195&keyword=eins");
@@ -59,6 +67,12 @@ test("matched keyword and campaign stay together across visits and ad clicks", (
     visit("/?gclid=second&campaignid=999&keyword=zwei");
     openTab(firstTab);
     assert.deepEqual(visit("/kontakt"), first);
+    storage.setItem(CONSENT_KEY, "rejected");
+    clearMeasurementData();
+    assert.equal(firstTab.get("rk_session"), undefined);
+    assert.equal(storage.getItem("rk_session"), null);
+    assert.equal(storage.getItem("rk_gclid"), null);
+    assert.equal(getTrackingData().landingPage, "");
   } finally {
     for (const [key, descriptor] of Object.entries(previous)) {
       if (descriptor) Object.defineProperty(globalThis, key, descriptor);

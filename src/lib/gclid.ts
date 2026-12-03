@@ -7,6 +7,30 @@ const GCLID_KEY = "rk_gclid";
 const GCLID_TIMESTAMP_KEY = "rk_gclid_ts";
 const SESSION_DATA_KEY = "rk_session";
 const CLICK_MAX_AGE = 90 * 24 * 60 * 60 * 1000;
+export const CONSENT_KEY = "rk_nuernberg_consent";
+export type MeasurementChoice = "accepted-v2" | "rejected";
+let deniedWithoutStorage = false;
+
+export function getMeasurementChoice(): MeasurementChoice | null {
+  if (deniedWithoutStorage) return "rejected";
+  try {
+    const choice = window.localStorage.getItem(CONSENT_KEY);
+    return choice === "accepted-v2" || choice === "rejected" ? choice : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveMeasurementChoice(choice: MeasurementChoice): void {
+  try {
+    window.localStorage.setItem(CONSENT_KEY, choice);
+    deniedWithoutStorage = false;
+  } catch {
+    // A previous grant must not survive a failed attempt to store a withdrawal.
+    deniedWithoutStorage = true;
+    try { window.localStorage.removeItem(CONSENT_KEY); } catch { /* No storage. */ }
+  }
+}
 const CAMPAIGN_NAMES: Readonly<Record<string, string>> = {
   "23874769195": "RK | Search | Mittelfranken | High Intent",
 };
@@ -49,6 +73,7 @@ export interface SessionData {
   wbraid: string | null;
   gclidTimestamp: number | null;
   trackingVersion?: 2;
+  recordedAt?: number;
   firstPage: string;
   landingPage: string;
   referrer: string;
@@ -63,7 +88,7 @@ export interface SessionData {
  * Initialize GCLID tracking - call on page load
  */
 export function initGclidTracking(): void {
-  if (typeof window === "undefined") return;
+  if (getMeasurementChoice() !== "accepted-v2") return;
 
   const params = new URLSearchParams(window.location.search);
   const session = getSessionData();
@@ -81,6 +106,7 @@ export function initGclidTracking(): void {
   // inherit a keyword or campaign from a previous advertisement.
   saveSessionData({
     trackingVersion: 2,
+    recordedAt: Date.now(),
     gclid: hasNewTouch ? (paid && gclid) || null : session.gclid,
     firstPage: session.firstPage || window.location.pathname,
     landingPage: window.location.href,
@@ -100,7 +126,7 @@ export function initGclidTracking(): void {
  * Save GCLID to localStorage
  */
 export function saveGclid(gclid: string): void {
-  if (typeof window === "undefined") return;
+  if (getMeasurementChoice() !== "accepted-v2") return;
 
   try {
     localStorage.setItem(GCLID_KEY, gclid);
@@ -114,7 +140,7 @@ export function saveGclid(gclid: string): void {
  * Get stored GCLID (if not expired)
  */
 export function getGclid(): string | null {
-  if (typeof window === "undefined") return null;
+  if (getMeasurementChoice() !== "accepted-v2") return null;
 
   try {
     const gclid = localStorage.getItem(GCLID_KEY);
@@ -148,6 +174,18 @@ export function clearGclid(): void {
   }
 }
 
+export function clearMeasurementData(): void {
+  clearGclid();
+  try {
+    window.localStorage.removeItem(SESSION_DATA_KEY);
+  } catch { /* Storage can be blocked. */ }
+  try {
+    window.sessionStorage.removeItem(SESSION_DATA_KEY);
+    window.sessionStorage.removeItem("kraft_form_event_id");
+    window.sessionStorage.removeItem("kraft_thank_you_tracked");
+  } catch { /* Storage can be blocked. */ }
+}
+
 // Internal navigation and another ad open in a second tab must not transfer
 // one tab's matched keyword or click ID to the other tab's lead.
 function rememberTab(session: SessionData): void {
@@ -162,7 +200,7 @@ function rememberTab(session: SessionData): void {
  * Get session data
  */
 export function getSessionData(): SessionData {
-  if (typeof window === "undefined") {
+  if (getMeasurementChoice() !== "accepted-v2") {
     return {
       gclid: null,
       gbraid: null,
@@ -183,7 +221,10 @@ export function getSessionData(): SessionData {
     const tab = window.sessionStorage.getItem(SESSION_DATA_KEY);
     if (tab) {
       const saved: SessionData = JSON.parse(tab);
-      return { ...saved, gclid: isRecent(saved.gclidTimestamp) ? saved.gclid : null };
+      if (isRecent(saved.recordedAt ?? saved.gclidTimestamp)) {
+        return { ...saved, gclid: isRecent(saved.gclidTimestamp) ? saved.gclid : null };
+      }
+      window.sessionStorage.removeItem(SESSION_DATA_KEY);
     }
   } catch {
     // Older and storage-restricted sessions use the existing local record.
@@ -192,16 +233,18 @@ export function getSessionData(): SessionData {
   try {
     const stored = localStorage.getItem(SESSION_DATA_KEY);
     if (stored) {
-      const parsed = JSON.parse(stored);
-      // A later non-Google touch has its own empty click ID. Preserve the
-      // historical ID in its original slot without attaching it to that touch.
-      const savedClick = getGclid();
-      return {
-        ...parsed,
-        gclid: parsed.trackingVersion === 2 && parsed.gclid !== savedClick ? null : savedClick,
-        gbraid: parsed.gbraid || null,
-        wbraid: parsed.wbraid || null,
-      };
+      const parsed: SessionData = JSON.parse(stored);
+      if (isRecent(parsed.recordedAt ?? parsed.gclidTimestamp)) {
+        // A later non-Google touch must not inherit a previous ad's ID.
+        const savedClick = getGclid();
+        return {
+          ...parsed,
+          gclid: parsed.trackingVersion === 2 && parsed.gclid !== savedClick ? null : savedClick,
+          gbraid: parsed.gbraid || null,
+          wbraid: parsed.wbraid || null,
+        };
+      }
+      localStorage.removeItem(SESSION_DATA_KEY);
     }
   } catch (e) {
     // Ignore
@@ -227,7 +270,7 @@ export function getSessionData(): SessionData {
  * Save session data
  */
 export function saveSessionData(data: Partial<SessionData>): void {
-  if (typeof window === "undefined") return;
+  if (getMeasurementChoice() !== "accepted-v2") return;
 
   try {
     const existing = getSessionData();
@@ -330,7 +373,7 @@ export function getTrackingData(): {
     campaignId,
     keyword: paid ? tag(landing, "keyword") || tag(landing, "utm_term") : "",
     landingPage: session.landingPage || "",
-    currentPage: typeof window !== "undefined" ? window.location.href : "",
+    currentPage: getMeasurementChoice() === "accepted-v2" ? window.location.href : "",
     referrer: session.referrer || "",
   };
 }

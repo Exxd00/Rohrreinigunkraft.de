@@ -27,7 +27,7 @@ export default function ImpressumPage() {
               Impressum
             </h1>
             <p className="text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
-              Rechtliche Pflichtangaben gemäß § 5 TMG
+              Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)
             </p>
           </div>
 
@@ -54,7 +54,7 @@ export default function ImpressumPage() {
                       {company.name}
                     </h3>
                     <p className="text-primary text-sm font-semibold mb-1">
-                      Inhaber: {company.legal.inhaber}
+                      Inhaber: {company.legal.inhaber} (Einzelunternehmer)
                     </p>
                     <p className="text-gray-600 dark:text-gray-400 text-sm">
                       {company.address.street}<br />
@@ -118,19 +118,6 @@ export default function ImpressumPage() {
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden">
             <div className="p-6 md:p-8 space-y-8">
 
-              {/* Registergericht */}
-              <div className="flex items-start gap-4 pb-6 border-b border-gray-100 dark:border-gray-700">
-                <div className="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center flex-shrink-0">
-                  <Building2 className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                </div>
-                <div>
-                  <h2 className="font-bold text-gray-900 dark:text-white mb-2">Registergericht</h2>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
-                    <span className="font-semibold text-gray-900 dark:text-white">Amtsgericht Nürnberg</span>
-                  </p>
-                </div>
-              </div>
-
               {/* USt-ID */}
               <div className="flex items-start gap-4 pb-6 border-b border-gray-100 dark:border-gray-700">
                 <div className="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center flex-shrink-0">
@@ -140,7 +127,7 @@ export default function ImpressumPage() {
                   <h2 className="font-bold text-gray-900 dark:text-white mb-2">Umsatzsteuer-ID</h2>
                   <p className="text-gray-600 dark:text-gray-400 text-sm">
                     Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
-                    <span className="font-semibold text-gray-900 dark:text-white">DE362340841</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{company.legal.ustIdNr}</span>
                   </p>
                 </div>
               </div>
@@ -152,7 +139,7 @@ export default function ImpressumPage() {
                 </div>
                 <div>
                   <h2 className="font-bold text-gray-900 dark:text-white mb-2">
-                    Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV
+                    Verantwortlich für den Inhalt
                   </h2>
                   <p className="text-gray-600 dark:text-gray-400 text-sm">
                     <span className="font-semibold text-gray-900 dark:text-white">{company.legal.inhaber}</span><br />
@@ -167,66 +154,14 @@ export default function ImpressumPage() {
               <div>
                 <h2 className="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                   <Scale className="w-5 h-5 text-primary" />
-                  EU-Streitschlichtung
+                  Verbraucherstreitbeilegung
                 </h2>
-                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4 mb-4">
-                  <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                    Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{" "}
-                    <a
-                      href="https://ec.europa.eu/consumers/odr/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary hover:underline inline-flex items-center gap-1"
-                    >
-                      ec.europa.eu/consumers/odr
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </p>
-                </div>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  <strong className="text-gray-900 dark:text-white">Verbraucherstreitbeilegung:</strong><br />
                   Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
                   Verbraucherschlichtungsstelle teilzunehmen.
                 </p>
               </div>
 
-              {/* Haftung */}
-              <div className="pt-6 border-t border-gray-100 dark:border-gray-700">
-                <h2 className="font-bold text-gray-900 dark:text-white mb-4">Haftungshinweise</h2>
-
-                <div className="space-y-4 text-sm text-gray-600 dark:text-gray-400">
-                  <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Haftung für Inhalte</h3>
-                    <p className="leading-relaxed">
-                      Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten
-                      nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als
-                      Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde
-                      Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige
-                      Tätigkeit hinweisen.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Haftung für Links</h3>
-                    <p className="leading-relaxed">
-                      Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen
-                      Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen.
-                      Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der
-                      Seiten verantwortlich.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Urheberrecht</h3>
-                    <p className="leading-relaxed">
-                      Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen
-                      dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art
-                      der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen
-                      Zustimmung des jeweiligen Autors bzw. Erstellers.
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
 

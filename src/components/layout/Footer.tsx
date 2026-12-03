@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Phone, MapPin, Mail, Clock, ExternalLink, ChevronRight, Shield, FileText, Scale } from "lucide-react";
+import { Phone, MapPin, Mail, Clock, ExternalLink, ChevronRight, Shield, Scale } from "lucide-react";
 import { company } from "@/data/company";
 import AnimatedLogo from "./AnimatedLogo";
 import CallConfirmModal from "./CallConfirmModal";
@@ -12,7 +12,7 @@ const footerLinks = {
     { name: "Rohrreinigung", href: "/service/rohrreinigung" },
     { name: "Kanalreinigung", href: "/service/kanalreinigung" },
     { name: "Abflussreinigung", href: "/service/abflussreinigung" },
-    { name: "Notdienst 24/7", href: "/service/rohrreinigung-notdienst" },
+    { name: "Rohrreinigungsnotdienst", href: "/service/rohrreinigung-notdienst" },
     { name: "TV-Inspektion", href: "/service/kamera-inspektion" },
   ],
   info: [
@@ -37,6 +37,7 @@ const footerLinks = {
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const [isCallModalOpen, setIsCallModalOpen] = useState(false);
+  const [mapLoaded, setMapLoaded] = useState(false);
 
   return (
     <>
@@ -51,39 +52,32 @@ export default function Footer() {
         <div className="border-b border-gray-800">
           <div className="container mx-auto px-4 py-8">
             <div className="grid md:grid-cols-2 gap-8 items-center">
-              {/* Map Preview - Clickable */}
-              <a
-                href={company.address.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative group block rounded-2xl overflow-hidden shadow-2xl border border-gray-700 hover:border-primary transition-colors"
-              >
-                {/* Static Map Image */}
-                <div className="relative h-48 md:h-56 bg-gray-800 overflow-hidden">
+              <div className="relative h-48 md:h-56 rounded-2xl overflow-hidden border border-gray-700 bg-gray-800">
+                {mapLoaded ? (
+                  <>
                   <iframe
                     src="https://www.google.com/maps?q=Rohrreinigung+Kraft,+Ehemannstra%C3%9Fe+9,+90478+N%C3%BCrnberg&output=embed"
                     title="Standort Rohrreinigung Kraft, Ehemannstraße 9 in Nürnberg"
-                    className="absolute inset-0 w-full h-full grayscale hover:grayscale-0 transition-all duration-500 pointer-events-none"
+                    className="absolute inset-0 w-full h-full"
                     style={{ border: 0 }}
                     allowFullScreen
                     loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
+                    referrerPolicy="strict-origin-when-cross-origin"
                   />
-                  {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent group-hover:from-gray-900/60 transition-all" />
-                  {/* Click indicator */}
-                  <div className="absolute bottom-4 left-4 right-4 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 bg-primary rounded-full animate-pulse" />
-                      <span className="text-white text-sm font-medium">Unser Standort</span>
-                    </div>
-                    <div className="flex items-center gap-1 text-primary text-sm font-medium group-hover:gap-2 transition-all">
-                      <span>In Google Maps öffnen</span>
-                      <ExternalLink className="w-4 h-4" />
-                    </div>
-                  </div>
-                </div>
-              </a>
+                  <button type="button" onClick={() => setMapLoaded(false)}
+                    className="absolute right-2 top-2 rounded bg-gray-900 px-3 py-1 text-sm text-white">
+                    Karte schließen
+                  </button>
+                  </>
+                ) : (
+                  <button type="button" onClick={() => setMapLoaded(true)}
+                    className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center hover:bg-gray-700">
+                    <MapPin className="h-7 w-7 text-primary" />
+                    <span className="font-semibold">Standortkarte laden</span>
+                    <span className="text-sm text-gray-300">Beim Laden werden Daten an Google Maps übertragen.</span>
+                  </button>
+                )}
+              </div>
 
               {/* Contact Info Card */}
               <div className="space-y-4">
@@ -153,13 +147,8 @@ export default function Footer() {
                 </div>
               </Link>
               <p className="text-gray-400 text-sm mb-4 leading-relaxed">
-                Ihr Partner für Rohrreinigung in Nürnberg und Umgebung.
-                Schnell, fair und zuverlässig seit über 10 Jahren.
+                Rohr- und Kanalreinigung in Nürnberg, Fürth, Erlangen und Umgebung.
               </p>
-              <div className="flex items-center gap-2 text-sm">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-emerald-400 font-medium">Jetzt erreichbar</span>
-              </div>
             </div>
 
             {/* Services */}
@@ -227,28 +216,17 @@ export default function Footer() {
               </ul>
 
               {/* Legal Info */}
+              <button type="button" onClick={() => window.dispatchEvent(new Event("open-privacy-settings"))}
+                className="mt-4 text-left text-sm text-gray-300 underline hover:text-white">
+                Datenschutz-Einstellungen ändern
+              </button>
+
               <div className="mt-4 pt-4 border-t border-gray-800 space-y-2">
                 <p className="text-xs text-gray-500">
-                  <span className="text-gray-400">Registergericht:</span> Amtsgericht Nürnberg
-                </p>
-                <p className="text-xs text-gray-500">
-                  <span className="text-gray-400">USt-IdNr.:</span> DE362340841
+                  <span className="text-gray-400">USt-IdNr.:</span> {company.legal.ustIdNr}
                 </p>
               </div>
 
-              {/* Trust badges */}
-              <div className="mt-4 pt-4 border-t border-gray-800">
-                <div className="flex flex-wrap gap-2">
-                  <div className="px-2 py-1 bg-gray-800 rounded text-xs text-gray-400 flex items-center gap-1">
-                    <Shield className="w-3 h-3 text-emerald-500" />
-                    SSL gesichert
-                  </div>
-                  <div className="px-2 py-1 bg-gray-800 rounded text-xs text-gray-400 flex items-center gap-1">
-                    <FileText className="w-3 h-3 text-primary" />
-                    DSGVO konform
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -269,10 +247,6 @@ export default function Footer() {
                 >
                   Gelbe Seiten
                 </a>
-                <div className="flex items-center gap-2 text-sm">
-                  <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  <span className="text-primary font-medium">24/7 Erreichbar</span>
-                </div>
               </div>
             </div>
           </div>

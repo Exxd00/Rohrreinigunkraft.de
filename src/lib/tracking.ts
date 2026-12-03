@@ -1,8 +1,8 @@
-import { getGclid, getTrackingData } from "./gclid";
+import { getMeasurementChoice, getTrackingData } from "./gclid";
 
 declare global {
   interface Window {
-    dataLayer?: Record<string, unknown>[];
+    dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
   }
 }
@@ -16,7 +16,7 @@ const trackEvent = (
   eventName: TrackingEvent,
   eventParams: Record<string, unknown>,
 ) => {
-  if (typeof window === "undefined") return;
+  if (getMeasurementChoice() !== "accepted-v2") return;
 
   const tracking = getTrackingData();
   const params = {
@@ -55,6 +55,7 @@ const postPhoneEventToSheets = (
   const tracking = getTrackingData();
   const body = JSON.stringify({
     eventType: eventName,
+    measurementConsent: true,
     eventId,
     source,
     utmSource: tracking.source,
@@ -75,9 +76,10 @@ const postPhoneEventToSheets = (
     headers: { "Content-Type": "application/json" },
     body,
     keepalive: true,
+    referrerPolicy: "no-referrer",
   })
     .then((response) => {
-      if (!response.ok && typeof navigator.sendBeacon === "function") {
+      if (!response.ok && getMeasurementChoice() === "accepted-v2" && typeof navigator.sendBeacon === "function") {
         navigator.sendBeacon(
           "/api/call-event",
           new Blob([body], { type: "application/json" }),
@@ -85,7 +87,7 @@ const postPhoneEventToSheets = (
       }
     })
     .catch((error) => {
-      if (typeof navigator.sendBeacon === "function") {
+      if (getMeasurementChoice() === "accepted-v2" && typeof navigator.sendBeacon === "function") {
         navigator.sendBeacon(
           "/api/call-event",
           new Blob([body], { type: "application/json" }),
@@ -100,15 +102,7 @@ const postPhoneEventToSheets = (
 const trackPhoneEvent = (source: string, eventName: PhoneEvent) => {
   if (typeof window === "undefined") return;
 
-  // Match the existing consent banner. A telephone link must still work when
-  // consent is absent, rejected, or browser storage is unavailable.
-  try {
-    if (window.localStorage.getItem("rk_nuernberg_consent") !== "accepted") {
-      return;
-    }
-  } catch {
-    return;
-  }
+  if (getMeasurementChoice() !== "accepted-v2") return;
 
   const eventId = beginCallClick();
   if (!eventId) return;
@@ -146,6 +140,7 @@ export const trackPhoneClick = trackDirectCallClick;
 // Emitted only after /api/contact succeeds and the guarded thank-you page is
 // reached. This is the reliable website-form lead event.
 export const trackThankYouPage = (eventId?: string) => {
+  if (getMeasurementChoice() !== "accepted-v2") return;
   const tracking = getTrackingData();
   trackEvent("thank_you_page", {
     event_label: "contact_form_success",

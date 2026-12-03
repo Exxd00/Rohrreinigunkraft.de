@@ -13,14 +13,14 @@ export default function ServiceEvidence() {
             <a href={company.address.googleMapsUrl} className="underline underline-offset-4">Unternehmensprofil und Bewertungen</a>
             <Link href="/arbeiten" className="underline underline-offset-4">Einblicke in unsere Arbeit</Link>
           </div>
-          <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Die gezeigten Arbeitsaufnahmen geben regionale Einblicke; sie belegen keinen Einsatz in jedem genannten Ort.</p>
+          <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Die Aufnahmen zeigen Beispiele für Arbeiten an Leitungen.</p>
         </div>
         <div>
           <h2 className="text-xl font-bold">Was wird vor der Arbeit geklärt?</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-slate-600 dark:text-slate-300">
             <li>Genaue Adresse, Zugänglichkeit und aktueller Umfang des Problems.</li>
-            <li>Verfügbarkeit, voraussichtliche Ankunft sowie mögliche Anfahrt und Zuschläge.</li>
-            <li>Vereinbarte Leistung und Preis vor Arbeitsbeginn; zusätzliche Untersuchung oder Reparatur gesondert.</li>
+            <li>Verfügbarkeit, voraussichtliche Ankunft und Konditionen vor der Terminbestätigung.</li>
+            <li>Vereinbarte Leistung und Preis vor Arbeitsbeginn. Zusätzliche Untersuchung oder Reparatur gesondert.</li>
           </ul>
           <Link href="/preise" className="mt-4 inline-block text-sm font-semibold text-sky-800 underline underline-offset-4 dark:text-sky-300">Preisübersicht und Bedingungen</Link>
         </div>

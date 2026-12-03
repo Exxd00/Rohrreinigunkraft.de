@@ -40,7 +40,7 @@ const guideSteps: GuideStep[] = [
     iconBg: "bg-emerald-500",
     description: "So vermeiden Sie Verstopfungen von vornherein",
     dos: [
-      "Regelmäßig heißes Wasser durch Abflüsse laufen lassen",
+      "Ablaufsiebe regelmäßig entleeren",
       "Haarsiebe in Dusche und Badewanne verwenden",
       "Speisereste im Biomüll entsorgen, nicht im Abfluss",
       "Fettiges Wasser abkühlen lassen, dann im Müll entsorgen",
@@ -50,9 +50,9 @@ const guideSteps: GuideStep[] = [
       "Keine Öle oder Fette in den Abfluss gießen",
       "Keine Hygieneartikel, Feuchttücher oder Wattestäbchen in der Toilette entsorgen",
       "Keine Essensreste in der Spüle entsorgen",
-      "Keine chemischen Reiniger übermäßig verwenden",
+      "Verschiedene Reinigungsmittel nicht miteinander mischen",
     ],
-    tip: "Eine regelmäßige Wartung alle 1-2 Jahre kann teure Notfälle verhindern.",
+    tip: "Bei wiederkehrenden Störungen lohnt sich die Frage, ob immer derselbe Leitungsabschnitt betroffen ist.",
   },
   {
     id: "during",
@@ -62,16 +62,16 @@ const guideSteps: GuideStep[] = [
     description: "Erste Schritte wenn das Problem auftritt",
     dos: [
       "Ruhe bewahren – die meisten Verstopfungen sind lösbar",
-      "Wasserzufuhr stoppen (Haupthahn abdrehen bei starkem Rückstau)",
-      "Handtücher/Lappen unter dem betroffenen Bereich auslegen",
-      "Bei leichten Verstopfungen: Saugglocke (Pümpel) versuchen",
-      "Uns sofort anrufen bei: stehendem Wasser, üblen Gerüchen, Rückstau",
+      "Bei Rückstau keine weiteren Abflüsse im betroffenen Bereich benutzen",
+      "Überflutete Räume bei möglicher Stromgefahr meiden. Bei unmittelbarer Gefahr für Menschen 112 wählen.",
+      "Eine Saugglocke nur an einem einzelnen betroffenen Ablauf ohne eingefüllten chemischen Reiniger verwenden",
+      "Den betroffenen Ablauf und einen möglichen Rückstau telefonisch schildern",
     ],
     donts: [
       "Keine aggressiven chemischen Reiniger verwenden – sie können Rohre beschädigen",
       "Nicht mit Draht oder spitzen Gegenständen in Rohre stechen",
       "Kein weiteres Wasser laufen lassen bei stehendem Wasser",
-      "Verstopfung nicht ignorieren – sie wird nur schlimmer",
+      "Den Ablauf bei steigendem Wasserstand nicht weiter testen",
     ],
     tip: "Notieren Sie, wann das Problem begann und ob es sich verschlechtert – das hilft uns bei der Diagnose.",
   },
@@ -93,7 +93,7 @@ const guideSteps: GuideStep[] = [
       "Keine weiteren Experimente mit Hausmitteln kurz vor unserer Ankunft",
       "Den Bereich nicht überschwemmen",
     ],
-    tip: "Sie können uns Fotos per WhatsApp schicken – so können wir das richtige Werkzeug mitbringen.",
+    tip: "Hilfreich für den Termin sind Angaben zum Zugang und zu bereits verwendeten Reinigungsmitteln.",
   },
   {
     id: "arrival",
@@ -102,7 +102,7 @@ const guideSteps: GuideStep[] = [
     iconBg: "bg-sky-500",
     description: "Was Sie bei unserem Einsatz erwarten können",
     dos: [
-      "Die erste Einschätzung durch unseren Techniker ist kostenlos",
+      "Die erste Einschätzung vor Ort ist kostenlos",
       "Sie erhalten einen verbindlichen Festpreis VOR Arbeitsbeginn",
       "Erst nach Ihrer Zustimmung beginnen wir mit der Arbeit",
       "Wir schützen Ihre Böden mit Abdeckungen",
@@ -111,7 +111,7 @@ const guideSteps: GuideStep[] = [
     donts: [
       "Kein Arbeitsbeginn ohne Ihre ausdrückliche Zustimmung",
       "Keine versteckten Kosten oder Überraschungen",
-      "Keine Anfahrtspauschale ohne vorherige Vereinbarung",
+      "Zusatzarbeiten nur nach Rücksprache beauftragen",
     ],
     tip: "Fragen Sie nach Tipps zur Vorbeugung – unsere Techniker beraten Sie gerne kostenlos.",
   },
@@ -145,8 +145,7 @@ export default function EmergencyGuide() {
               Was tun bei Rohrverstopfung?
             </h2>
             <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Unser Expertenleitfaden: Von der Vorbeugung bis zur professionellen Lösung.
-              So handeln Sie richtig in jeder Situation.
+              Hinweise zur Vorbeugung und zum Umgang mit Rückstau.
             </p>
           </div>
 
@@ -294,10 +293,10 @@ export default function EmergencyGuide() {
             <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-6 md:p-8 text-center">
               <div className="flex items-center justify-center gap-2 mb-4">
                 <Clock className="w-5 h-5 text-primary" />
-                <span className="text-primary font-semibold">24/7 Notdienst verfügbar</span>
+                <span className="text-primary font-semibold">Notdienst anfragen</span>
               </div>
               <h3 className="text-xl md:text-2xl font-bold text-white mb-3">
-                Problem jetzt? Wir helfen sofort!
+                Staut sich gerade Abwasser zurück?
               </h3>
               <p className="text-gray-300 mb-6 max-w-lg mx-auto">
                 Kostenlose Ersteinschätzung vor Ort. Festpreis vor Arbeitsbeginn.

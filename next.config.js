@@ -58,6 +58,7 @@ const nextConfig = {
       { source: "/datenschutzerklaerung", destination: "/datenschutz", permanent: true },
       { source: "/privacy-policy", destination: "/datenschutz", permanent: true },
       { source: "/contact", destination: "/kontakt", permanent: true },
+      { source: "/rohrservice/kontakt", destination: "/kontakt", permanent: true },
       { source: "/service", destination: "/leistungen", statusCode: 301 },
       { source: "/rohrreinigung", destination: "/service/rohrreinigung", permanent: true },
       { source: "/kanalreinigung", destination: "/service/kanalreinigung", permanent: true },

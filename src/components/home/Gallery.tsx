@@ -62,7 +62,7 @@ function InlineBeforeAfter({ before, after }: { before: string; after: string })
       {/* After (full) */}
       <img
         src={after}
-        alt="Nachher"
+        alt="Freier Schachtboden"
         loading="lazy"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover"
@@ -72,7 +72,7 @@ function InlineBeforeAfter({ before, after }: { before: string; after: string })
       <div className="absolute inset-0 overflow-hidden" style={{ width: `${pos}%` }}>
         <img
           src={before}
-          alt="Vorher"
+          alt="Schacht mit Ablagerungen"
           loading="lazy"
           decoding="async"
           className="absolute inset-0 h-full object-cover"
@@ -85,10 +85,10 @@ function InlineBeforeAfter({ before, after }: { before: string; after: string })
       </div>
       {/* Labels */}
       <span className="absolute top-3 left-3 px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-md shadow-lg uppercase tracking-wide">
-        Vorher
+        Mit Ablagerungen
       </span>
       <span className="absolute top-3 right-3 px-3 py-1 bg-primary text-white text-xs font-bold rounded-md shadow-lg uppercase tracking-wide">
-        Nachher
+        Freier Schachtboden
       </span>
       {/* Handle */}
       <div
@@ -140,14 +140,13 @@ export default function Gallery() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-10 gap-4">
             <div>
               <span className="inline-block px-4 py-2 bg-primary/10 text-primary font-semibold text-sm rounded-full mb-4">
-                Echte Einsätze
+                Fotogalerie
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
-                Unsere Arbeiten
+                Rohrleitungen und Schächte im Bild
               </h2>
               <p className="text-gray-600 dark:text-gray-400 max-w-xl">
-                Echte Fotos aus unseren Rohr- und Kanaleinsätzen in Mittelfranken – keine
-                Stockbilder.
+                Vergleichen Sie die Schachtaufnahmen und öffnen Sie die Detailbilder von Ablagerungen und Wurzeleinwuchs.
               </p>
             </div>
             <Link href="/arbeiten">

@@ -46,11 +46,7 @@ async function phoneFixture(choice, { storageThrows = false } = {}) {
     currentPage: "https://rohrreinigung-kraft.de/service/kanalreinigung",
     referrer: "https://www.google.com/",
   };
-  const api = await loadModule(
-    "src/lib/tracking.ts",
-    { "./gclid": { getGclid: () => null, getTrackingData: () => tracking } },
-    {
-      window: {
+  const browser = {
         localStorage: {
           getItem(key) {
             assert.equal(key, "rk_nuernberg_consent");
@@ -59,7 +55,13 @@ async function phoneFixture(choice, { storageThrows = false } = {}) {
           },
         },
         gtag: (...args) => ga4.push(args),
-      },
+  };
+  const { getMeasurementChoice } = await loadModule("src/lib/gclid.ts", {}, { window: browser });
+  const api = await loadModule(
+    "src/lib/tracking.ts",
+    { "./gclid": { getMeasurementChoice, getTrackingData: () => tracking } },
+    {
+      window: browser,
       Date: { now: () => now },
       crypto: { randomUUID: () => `event-${++sequence}` },
       fetch: (url, options) => {
@@ -76,18 +78,20 @@ for (const [label, choice] of [
   ["not chosen", null],
   ["rejected", "rejected"],
   ["unrecognised", "other"],
+  ["an older choice", "accepted"],
 ]) {
   test(`does not send phone telemetry when consent is ${label}`, async () => {
     const fixture = await phoneFixture(choice);
     fixture.api.trackDirectCallClick("service_hero");
     fixture.api.trackCallConfirmed("hero");
+    fixture.api.trackThankYouPage("form-1");
     assert.equal(fixture.ga4.length, 0);
     assert.equal(fixture.requests.length, 0);
   });
 }
 
 test("unavailable consent storage does not throw or send phone telemetry", async () => {
-  const fixture = await phoneFixture("accepted", { storageThrows: true });
+  const fixture = await phoneFixture("accepted-v2", { storageThrows: true });
   assert.doesNotThrow(() => fixture.api.trackDirectCallClick("service_hero"));
   assert.doesNotThrow(() => fixture.api.trackCallConfirmed("hero"));
   assert.equal(fixture.ga4.length, 0);
@@ -95,7 +99,7 @@ test("unavailable consent storage does not throw or send phone telemetry", async
 });
 
 test("an accepted click sends one engagement event and a matching logging ID", async () => {
-  const fixture = await phoneFixture("accepted");
+  const fixture = await phoneFixture("accepted-v2");
   fixture.api.trackDirectCallClick("service_hero");
   assert.equal(fixture.ga4.length, 1);
   const [command, name, params] = fixture.ga4[0];
@@ -116,7 +120,7 @@ test("an accepted click sends one engagement event and a matching logging ID", a
 });
 
 test("phone events share the same 1.2-second deduplication guard", async () => {
-  const fixture = await phoneFixture("accepted");
+  const fixture = await phoneFixture("accepted-v2");
   fixture.api.trackDirectCallClick("service_hero");
   fixture.api.trackPhoneClick("contact_form");
   fixture.api.trackCallConfirmed("compatibility_import");
@@ -131,14 +135,14 @@ test("phone events share the same 1.2-second deduplication guard", async () => {
 
 test("phone tracking remains safe during server rendering", async () => {
   const api = await loadModule("src/lib/tracking.ts", {
-    "./gclid": { getGclid: () => null, getTrackingData: () => assert.fail("Unexpected tracking read") },
+    "./gclid": { getMeasurementChoice: () => null, getTrackingData: () => assert.fail("Unexpected tracking read") },
   });
   assert.doesNotThrow(() => api.trackDirectCallClick("server"));
   assert.doesNotThrow(() => api.trackCallConfirmed("server"));
 });
 
 test("confirmed intent sends only the existing call_confirmed event and matching ledger ID", async () => {
-  const fixture = await phoneFixture("accepted");
+  const fixture = await phoneFixture("accepted-v2");
   fixture.api.trackCallConfirmed("hero");
   fixture.api.trackCallConfirmed("hero");
   fixture.api.trackDirectCallClick("hero");
@@ -159,6 +163,80 @@ test("confirmed intent sends only the existing call_confirmed event and matching
   fixture.api.trackDirectCallClick("service_hero");
   assert.equal(fixture.ga4[1][1], "direct_call_click");
   assert.notEqual(fixture.ga4[1][2].event_id, params.event_id);
+});
+
+test("Google is first contacted on opt-in and disabled on withdrawal in this tab or another tab", async () => {
+  const listeners = new Map(), scripts = [], deletedCookies = [];
+  let choice = null, captures = 0, clears = 0;
+  const window = {
+    location: { hostname: "www.example.test" },
+    addEventListener: (key, fn) => listeners.set(key, fn),
+    removeEventListener: (key) => listeners.delete(key),
+  };
+  const document = {
+    createElement: () => ({}), head: { appendChild: (node) => scripts.push(node) },
+    get cookie() { return "_ga=old; theme=dark"; },
+    set cookie(value) { deletedCookies.push(value); },
+  };
+  const mount = await loadModule("src/components/layout/TrackingInit.tsx", {
+    react: { useEffect: (fn) => fn() },
+    "@/lib/gclid": {
+      CONSENT_KEY: "rk_nuernberg_consent",
+      getMeasurementChoice: () => choice,
+      initGclidTracking: () => captures++,
+      clearMeasurementData: () => clears++,
+    },
+  }, { window, document });
+  mount.default();
+  assert.equal(scripts.length, 0);
+  assert.equal(window.gtag, undefined);
+  assert.equal(captures, 0);
+  assert.equal(clears, 1);
+  choice = "accepted-v2";
+  listeners.get("measurement-choice-changed")();
+  assert.equal(captures, 1);
+  assert.equal(scripts.length, 1);
+  assert.match(scripts[0].src, /G-SFZFMCJXG2$/);
+  assert.equal(window.dataLayer[0][0], "consent");
+  assert.equal(window.dataLayer[0][2].ad_personalization, "denied");
+  assert.equal(window["ga-disable-G-SFZFMCJXG2"], false);
+  choice = "rejected";
+  listeners.get("storage")({ key: "rk_nuernberg_consent" });
+  assert.equal(clears, 2);
+  assert.equal(window["ga-disable-G-SFZFMCJXG2"], true);
+  assert.ok(deletedCookies.some((cookie) => cookie.startsWith("_ga=")));
+  assert.ok(deletedCookies.every((cookie) => !cookie.startsWith("theme=")));
+  assert.equal(scripts.length, 1);
+});
+
+test("an older client cannot send ad attribution or external images without a fresh choice", async () => {
+  const logged = [];
+  const deps = {
+    "next/server": { NextResponse: { json: (body, init) => ({ body, status: init?.status ?? 200 }) } },
+    "@/lib/customer-events-sheet": { postCustomerEventToSheet: async (_url, data) => {
+      logged.push(data);
+      return { success: true };
+    } },
+  };
+  const api = await loadModule("src/app/api/contact/route.ts", deps);
+  const fields = { eventId: "form-1", name: "Test", city: "Fürth", phone: "0", service: "Test",
+    gclid: "click-id", campaign: "ad-campaign", currentPage: "/?gclid=click-id" };
+  const submit = (data) => api.POST({ json: async () => data });
+  assert.equal((await submit({ ...fields, images: ["unused-image"] })).status, 400);
+  assert.equal(logged.length, 0);
+  assert.equal((await submit(fields)).body.recorded, true);
+  assert.equal(logged[0].name, "Test");
+  assert.equal(logged[0].source, "Website");
+  assert.equal(logged[0].gclid, null);
+  assert.equal(logged[0].campaign, null);
+  assert.equal(logged[0].currentPage, null);
+  assert.equal((await submit({ ...fields, measurementConsent: true })).body.recorded, true);
+  assert.equal(logged[1].source, "Google Ads");
+  assert.equal(logged[1].gclid, "click-id");
+  assert.equal(logged[1].campaign, "ad-campaign");
+  const calls = await loadModule("src/app/api/call-event/route.ts", deps);
+  assert.equal((await calls.POST({ json: async () => ({ eventType: "direct_call_click", eventId: "old-call" }) })).body.recorded, false);
+  assert.equal(logged.length, 2);
 });
 
 function nodesIn(tree) {
@@ -216,7 +294,7 @@ async function modalFixture(tracking) {
 }
 
 test("opening the modal and its first confirmation do not convert; only its final button does", async () => {
-  const fixture = await phoneFixture("accepted");
+  const fixture = await phoneFixture("accepted-v2");
   const modal = await modalFixture(fixture.api);
   let tree = modal.render();
   assert.equal(fixture.ga4.length, 0);
@@ -256,7 +334,7 @@ for (const eventType of ["direct_call_click", "call_confirmed"]) {
       },
     });
     const response = await api.POST({ json: async () => ({
-      eventType, eventId: "test-intent-1", source: "hero", utmSource: "google",
+      eventType, measurementConsent: true, eventId: "test-intent-1", source: "hero", utmSource: "google",
       utmMedium: "cpc", utmCampaign: "high-intent", gclid: "test-click-id",
     }) });
     assert.equal(response.status, 200);

@@ -3,7 +3,6 @@ import { postCustomerEventToSheet } from "@/lib/customer-events-sheet";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const GOOGLE_SHEETS_WEBHOOK_URL = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
-const IMGBB_API_KEY = process.env.IMGBB_API_KEY;
 const FROM_EMAIL = process.env.FROM_EMAIL || "info@rohrreinigung-kraft.de";
 const RECIPIENT_EMAIL = process.env.RECIPIENT_EMAIL || FROM_EMAIL;
 const RESEND_FROM_EMAIL = `Rohrreinigung Kraft <${FROM_EMAIL}>`;
@@ -15,7 +14,8 @@ interface ContactFormData {
   city: string;
   service: string;
   message: string;
-  images?: string[]; // base64 images
+  images?: unknown[]; // Older form versions may submit photos.
+  measurementConsent?: boolean;
   // Tracking data
   gclid?: string | null;
   gbraid?: string | null;
@@ -33,92 +33,6 @@ interface ContactFormData {
   requestType?: "contact";
 }
 
-interface ImageUploadResult {
-  uploadedUrls: string[];
-  failedCount: number;
-  totalProvided: number;
-  errors: string[];
-}
-
-async function uploadImageToImgBB(
-  base64Image: string,
-  index: number,
-): Promise<{ url: string | null; error: string | null }> {
-  if (!IMGBB_API_KEY) {
-    const error = `[Image ${index + 1}] IMGBB_API_KEY is not configured`;
-    console.error(error);
-    return { url: null, error };
-  }
-
-  try {
-    // Remove data URL prefix if present
-    const base64Data = base64Image.replace(/^data:image\/\w+;base64,/, "");
-
-    const sizeKB = Math.round((base64Data.length * 0.75) / 1024);
-    console.log(
-      `[Image ${index + 1}] Uploading to ImgBB... (size: ~${sizeKB}KB)`,
-    );
-
-    // Use URLSearchParams for more reliable upload
-    const params = new URLSearchParams();
-    params.append("key", IMGBB_API_KEY);
-    params.append("image", base64Data);
-
-    const response = await fetch("https://api.imgbb.com/1/upload", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: params.toString(),
-    });
-
-    const data = await response.json();
-
-    if (data.success && data.data?.url) {
-      console.log(`[Image ${index + 1}] Upload successful: ${data.data.url}`);
-      return { url: data.data.url, error: null };
-    }
-
-    const error = `[Image ${index + 1}] ImgBB error: ${JSON.stringify(data.error || data)}`;
-    console.error(error);
-    return { url: null, error };
-  } catch (error) {
-    const errorMsg = `[Image ${index + 1}] Upload error: ${error instanceof Error ? error.message : String(error)}`;
-    console.error(errorMsg);
-    return { url: null, error: errorMsg };
-  }
-}
-
-async function uploadAllImages(images: string[]): Promise<ImageUploadResult> {
-  const result: ImageUploadResult = {
-    uploadedUrls: [],
-    failedCount: 0,
-    totalProvided: images.length,
-    errors: [],
-  };
-
-  console.log(`[Images] Starting upload of ${images.length} image(s)...`);
-
-  for (let i = 0; i < images.length; i++) {
-    const { url, error } = await uploadImageToImgBB(images[i], i);
-    if (url) {
-      result.uploadedUrls.push(url);
-    } else {
-      result.failedCount++;
-      if (error) result.errors.push(error);
-    }
-  }
-
-  console.log(
-    `[Images] Upload complete: ${result.uploadedUrls.length}/${result.totalProvided} successful`,
-  );
-  if (result.errors.length > 0) {
-    console.log(`[Images] Errors: ${result.errors.join(", ")}`);
-  }
-
-  return result;
-}
-
 function formatDate(): string {
   return new Date().toLocaleString("de-DE", {
     weekday: "long",
@@ -132,24 +46,11 @@ function formatDate(): string {
 
 async function sendEmailViaResend(
   formData: ContactFormData,
-  imageResult: ImageUploadResult,
 ): Promise<boolean> {
   if (!RESEND_API_KEY) {
     console.error("RESEND_API_KEY not configured");
     return false;
   }
-
-  console.log("=== EMAIL CONFIG ===");
-  console.log("FROM:", RESEND_FROM_EMAIL);
-  console.log("TO:", RECIPIENT_EMAIL);
-  console.log(
-    "Images:",
-    imageResult.uploadedUrls.length,
-    "uploaded,",
-    imageResult.failedCount,
-    "failed",
-  );
-  console.log("====================");
 
   const emailHtml = `
 <!DOCTYPE html>
@@ -245,20 +146,6 @@ async function sendEmailViaResend(
                   : ""
               }
 
-              <!-- Images -->
-              ${
-                imageResult.uploadedUrls.length > 0
-                  ? `
-              <div style="background-color: #f8fafc; border-radius: 14px; padding: 14px; margin-bottom: 16px;">
-                <span style="color: #64748b; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 10px;">📷 ${imageResult.uploadedUrls.length} Bild${imageResult.uploadedUrls.length > 1 ? "er" : ""}</span>
-                <div>
-                  ${imageResult.uploadedUrls.map((url, i) => `<a href="${url}" target="_blank" style="display: inline-block; margin: 3px;"><img src="${url}" alt="Bild ${i + 1}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 10px; border: 2px solid #e2e8f0;" /></a>`).join("")}
-                </div>
-              </div>
-              `
-                  : ""
-              }
-
               <!-- Action Button -->
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
@@ -321,22 +208,13 @@ async function sendEmailViaResend(
 
 async function sendToGoogleSheets(
   formData: ContactFormData,
-  imageCount: number,
 ): Promise<{ success: boolean; error?: string }> {
+  const tracking = formData.measurementConsent === true ? formData : undefined;
   let sourceInfo = "Website";
-  if (formData.gclid) {
+  if (tracking?.gclid) {
     sourceInfo = "Google Ads";
-  } else if (formData.source) {
-    sourceInfo = formData.source;
-    if (formData.medium) sourceInfo += ` / ${formData.medium}`;
-  } else if (formData.referrer) {
-    if (formData.referrer.includes("google")) {
-      sourceInfo = "Google (Organic)";
-    } else if (formData.referrer.includes("facebook")) {
-      sourceInfo = "Facebook";
-    } else if (formData.referrer !== "direct") {
-      sourceInfo = `Referral: ${new URL(formData.referrer).hostname}`;
-    }
+  } else if (tracking?.source) {
+    sourceInfo = tracking.medium ? `${tracking.source} / ${tracking.medium}` : tracking.source;
   }
 
   return postCustomerEventToSheet(GOOGLE_SHEETS_WEBHOOK_URL, {
@@ -347,23 +225,23 @@ async function sendToGoogleSheets(
     city: formData.city,
     service: formData.service,
     message: formData.message || "",
-    images: imageCount,
+    images: 0,
     source: sourceInfo,
-    referrer: formData.referrer || "direct",
-    gclid: formData.gclid || null,
-    gbraid: formData.gbraid || null,
-    wbraid: formData.wbraid || null,
+    referrer: tracking?.referrer || "",
+    gclid: tracking?.gclid || null,
+    gbraid: tracking?.gbraid || null,
+    wbraid: tracking?.wbraid || null,
     eventId: formData.eventId || "",
     eventName: "contact_form",
     eventType: "form",
     requestType: formData.requestType || "contact",
     sourceSite: "rohrreinigung-kraft.de",
-    medium: formData.medium || null,
-    campaign: formData.campaign || null,
-    keyword: typeof formData.keyword === "string" ? formData.keyword.trim().slice(0, 160) : null,
-    campaignId: typeof formData.campaignId === "string" && /^\d{1,20}$/.test(formData.campaignId) ? formData.campaignId : null,
-    landingPage: formData.landingPage || null,
-    currentPage: formData.currentPage || null,
+    medium: tracking?.medium || null,
+    campaign: tracking?.campaign || null,
+    keyword: typeof tracking?.keyword === "string" ? tracking.keyword.trim().slice(0, 160) : null,
+    campaignId: typeof tracking?.campaignId === "string" && /^\d{1,20}$/.test(tracking.campaignId) ? tracking.campaignId : null,
+    landingPage: tracking?.landingPage || null,
+    currentPage: tracking?.currentPage || null,
   });
 }
 
@@ -398,39 +276,16 @@ export async function POST(request: NextRequest) {
 
     formData.eventId = eventId;
 
-    // Log tracking data for debugging
-    if (formData.gclid) {
-      console.log(
-        "[Contact Form] Lead from Google Ads - GCLID:",
-        formData.gclid,
-      );
-    }
-    console.log(
-      "[Contact Form] Source:",
-      formData.source || "unknown",
-      "| Medium:",
-      formData.medium || "unknown",
-    );
-
-    // Upload images to ImgBB if provided
-    let imageResult: ImageUploadResult = {
-      uploadedUrls: [],
-      failedCount: 0,
-      totalProvided: 0,
-      errors: [],
-    };
-
     if (formData.images && formData.images.length > 0) {
-      console.log(`[Contact Form] ${formData.images.length} image(s) provided`);
-      imageResult = await uploadAllImages(formData.images);
+      return NextResponse.json(
+        { error: "Bitte senden Sie Ihre Anfrage ohne Fotoanhang." },
+        { status: 400 },
+      );
     }
 
     // Google Sheets is the source of truth. Never acknowledge the request if
     // the dedicated customer-events row was not confirmed.
-    const sheetsResult = await sendToGoogleSheets(
-      formData,
-      imageResult.uploadedUrls.length,
-    );
+    const sheetsResult = await sendToGoogleSheets(formData);
 
     if (!sheetsResult.success) {
       console.error("[Google Sheets] Required write failed:", sheetsResult.error);
@@ -443,7 +298,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const emailSent = await sendEmailViaResend(formData, imageResult);
+    const emailSent = await sendEmailViaResend(formData);
 
     if (!emailSent) {
       console.error(
@@ -461,19 +316,14 @@ export async function POST(request: NextRequest) {
       emailSent,
       warning: emailSent ? null : "email_delivery_failed",
       sheetsSent: sheetsResult.success,
-      imagesUploaded: imageResult.uploadedUrls.length,
-      imagesFailed: imageResult.failedCount,
-      imageErrors: imageResult.errors,
-      // Return tracking info for debugging
-      trackingInfo: {
-        hasGclid: !!formData.gclid,
-        source: formData.source || "direct",
-      },
+      imagesUploaded: 0,
+      imagesFailed: 0,
+      imageErrors: [],
     });
   } catch (error) {
     console.error("Error processing contact form:", error);
     return NextResponse.json(
-      { error: "Ein Fehler ist aufgetreten", details: String(error) },
+      { error: "Ein Fehler ist aufgetreten", details: "Bitte versuchen Sie es erneut." },
       { status: 500 },
     );
   }

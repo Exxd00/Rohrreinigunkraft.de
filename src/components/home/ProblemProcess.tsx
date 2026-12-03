@@ -144,7 +144,7 @@ export default function ProblemProcess() {
                 </div>
                 <h3 className="font-bold text-gray-900 dark:text-white mb-2">Anruf</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Sie schildern das Problem. Wir schätzen grob ein und sagen, wann wir da sind.
+                  Sie schildern das Problem. Wir klären die Verfügbarkeit und die Konditionen für einen Besuch.
                 </p>
                 <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
                   → Keine Verpflichtung
@@ -161,10 +161,10 @@ export default function ProblemProcess() {
                 </div>
                 <h3 className="font-bold text-gray-900 dark:text-white mb-2">Diagnose</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Wir kommen, schauen uns alles an und erklären, was das Problem ist.
+                  Vor Ort schauen wir uns den betroffenen Ablauf an und besprechen, welche Arbeit sinnvoll ist.
                 </p>
                 <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
-                  → Kostenlos. Immer.
+                  → Die erste Einschätzung ist kostenlos.
                 </p>
               </div>
 
@@ -195,7 +195,7 @@ export default function ProblemProcess() {
                 </div>
                 <h3 className="font-bold text-gray-900 dark:text-white mb-2">Entscheidung</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Sie entscheiden, ob wir reinigen. Wenn Sie ablehnen, zahlen Sie nur die vorher vereinbarte Anfahrtspauschale.
+                  Sie entscheiden, ob wir mit der vereinbarten Reinigung beginnen. Zusätzliche Arbeiten stimmen wir gesondert mit Ihnen ab.
                 </p>
                 <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
                   → Sie haben die Kontrolle.
