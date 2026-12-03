@@ -19,4 +19,4 @@ export const emergencySurchargeText =
   `Für Einsätze am Abend (${emergencyPricing.evening.time}) beträgt der Zuschlag ${emergencyPricing.evening.surcharge} €, in der Nacht (${emergencyPricing.night.time}) ${emergencyPricing.night.surcharge} €, am Wochenende oder Feiertag ${emergencyPricing.weekend.surcharge} €. Treffen Zeiträume zusammen, bestätigen wir vor der Terminvereinbarung den für Ihren Besuch geltenden Gesamtzuschlag.`;
 
 export const consumerPriceText =
-  "Die genannten Preise für Verbraucher verstehen sich inklusive gesetzlicher Mehrwertsteuer.";
+  "Alle Preise für Verbraucher enthalten 19 % MwSt. Die mit „ab“ angegebenen Beträge sind Einstiegspreise.";

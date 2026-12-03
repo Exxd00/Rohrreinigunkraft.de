@@ -186,7 +186,7 @@ export const kostenFAQ: FAQItem[] = [
     id: "kosten-13",
     question: "Was kostet Kanalreinigung?",
     shortAnswer: "Kanalreinigung beginnt bei 149 €.",
-    fullAnswer: "Der Orientierungsrahmen für die Kanalreinigung liegt bei 180–350 €. Länge, Zugang und Zustand des Abschnitts bestimmen das Verfahren und den konkreten Preis. Eine als Ergänzung vereinbarte Kameraprüfung kann bei entsprechendem Paket für 50 € hinzugebucht werden.",
+    fullAnswer: "Der Orientierungsrahmen für die Kanalreinigung liegt bei 180–350 €. Länge, Zugang und Zustand des Abschnitts bestimmen das Verfahren und den konkreten Preis. Bei passenden Paketen können Sie eine Kameraprüfung ab 50 € als Zusatzleistung vereinbaren.",
     category: "kosten",
     page: ["preise", "service-kanalreinigung", "faq"],
     keywords: ["kanalreinigung kosten", "kanal reinigen preis"],

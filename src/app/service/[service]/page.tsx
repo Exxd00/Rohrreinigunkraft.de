@@ -35,6 +35,9 @@ interface ServicePageProps {
   params: Promise<{ service: string }>;
 }
 
+const maintenanceSlug = "rohrreinigung-wartung";
+const maintenanceUnit = "pro Einheit und Monat";
+
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
@@ -82,7 +85,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   }
 
   const price = getServicePrice(serviceSlug);
-  const monthlyMaintenance = serviceSlug === "rohrreinigung-wartung";
+  const monthlyMaintenance = serviceSlug === maintenanceSlug;
 
   const relatedServices = getServicesByCategory(service.category)
     .filter((s) => s.slug !== service.slug)
@@ -120,7 +123,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
       "@type": "Offer",
       priceSpecification: {
         "@type": monthlyMaintenance ? "UnitPriceSpecification" : "PriceSpecification",
-        ...(monthlyMaintenance ? { unitText: "pro Einheit und Monat" } : {}),
+        ...(monthlyMaintenance ? { unitText: maintenanceUnit } : {}),
         valueAddedTaxIncluded: true,
         priceCurrency: "EUR",
         minPrice: price,
@@ -205,7 +208,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
             {/* Price badge */}
             <div className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 rounded-xl mb-8">
               {price !== undefined ? (
-                <><span className="text-white/70">Ab</span><span className="text-3xl font-black text-white">{price} €{monthlyMaintenance && <small className="text-sm"> pro Einheit und Monat</small>}</span></>
+                <><span className="text-white/70">Ab</span>{" "}<span className="text-3xl font-black text-white">{price} €{monthlyMaintenance && <small className="text-sm"> {maintenanceUnit}</small>}</span></>
               ) : (
                 <span className="text-xl font-bold text-white">Angebot nach Befund</span>
               )}
@@ -559,16 +562,22 @@ export default async function ServicePage({ params }: ServicePageProps) {
           <div className="container mx-auto px-4">
             <p className="text-sm text-gray-500 text-center mb-4">Weitere Leistungen</p>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-2xl mx-auto">
-              {relatedServices.map((s) => (
-                <Link
-                  key={s.slug}
-                  href={`/service/${s.slug}`}
-                  className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-md transition-all text-center"
-                >
-                  <p className="font-medium text-gray-900 dark:text-white text-sm">{s.name}</p>
-                  <p className="text-primary font-bold text-sm">{getServicePrice(s.slug) !== undefined ? `ab ${getServicePrice(s.slug)}€` : "Preis nach Befund"}</p>
-                </Link>
-              ))}
+              {relatedServices.map((related) => {
+                const startingPrice = getServicePrice(related.slug);
+                const unit = related.slug === maintenanceSlug ? ` ${maintenanceUnit}` : "";
+                return (
+                  <Link
+                    key={related.slug}
+                    href={`/service/${related.slug}`}
+                    className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-md transition-all text-center"
+                  >
+                    <p className="font-medium text-gray-900 dark:text-white text-sm">{related.name}</p>
+                    <p className="text-primary font-bold text-sm">
+                      {startingPrice === undefined ? "Preis nach Befund" : `ab ${startingPrice} €${unit}`}
+                    </p>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>

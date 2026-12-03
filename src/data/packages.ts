@@ -20,7 +20,7 @@ export interface Package {
 
   // التسعير
   priceFrom: number;
-  priceTypical: string;
+  priceTypical?: string;
   pricingNote: string;
 
   // ماذا تشمل؟
@@ -66,7 +66,7 @@ export const packages: Package[] = [
     ],
 
     priceFrom: 99,
-    priceTypical: "120-180",
+    priceTypical: "120–180",
     pricingNote: "Nachts +40€, Wochenende +30€ – wird AM TELEFON gesagt",
 
     includes: [
@@ -76,8 +76,8 @@ export const packages: Package[] = [
       "Ergebnis mit Ihnen besprechen"
     ],
     notIncluded: [
-      "Kamera-Inspektion (optional +50€)",
-      "Ursachenanalyse (optional +80€)",
+      "Zusätzliche Kamera-Inspektion ab 50 €",
+      "Zusätzliche Ursachenanalyse ab 80 €",
       "Präventionsberatung"
     ],
 
@@ -116,7 +116,6 @@ export const packages: Package[] = [
     ],
 
     priceFrom: cameraReportPriceFrom,
-    priceTypical: String(cameraReportPriceFrom),
     pricingNote: "Preis vor Beauftragung",
 
     includes: [
@@ -166,7 +165,7 @@ export const packages: Package[] = [
     ],
 
     priceFrom: 79,
-    priceTypical: "80-150",
+    priceTypical: "80–150",
     pricingNote: "Festpreis nach Diagnose vor Ort",
 
     includes: [
@@ -177,8 +176,8 @@ export const packages: Package[] = [
       "Kurze Tipps zur Vorbeugung"
     ],
     notIncluded: [
-      "Kamera-Inspektion (+50€)",
-      "Schriftliche Dokumentation (+20€)",
+      "Zusätzliche Kamera-Inspektion ab 50 €",
+      "Zusätzliche schriftliche Dokumentation ab 20 €",
       "Weiterführende Diagnostik nach Vereinbarung"
     ],
 
@@ -215,7 +214,7 @@ export const packages: Package[] = [
     ],
 
     priceFrom: 249,
-    priceTypical: "320-450",
+    priceTypical: "320–450",
     pricingNote: "Leistungsumfang vor Arbeitsbeginn",
 
     includes: [
@@ -265,7 +264,7 @@ export const packages: Package[] = [
     ],
 
     priceFrom: 349,
-    priceTypical: "400-600",
+    priceTypical: "400–600",
     pricingNote: "Reinigung und Prüfung nach Befund",
 
     includes: [
@@ -322,7 +321,7 @@ export const packages: Package[] = [
       "Abrechnung pro Objekt vereinbaren"
     ],
     notIncluded: [
-      "Wartungsverträge (separat ab 29€/Einheit)"
+      "Separater Wartungsvertrag ab 29 € pro Einheit und Monat"
     ],
 
     outcome: "Die Konditionen stehen im Rahmenangebot.",
@@ -407,7 +406,7 @@ export const packages: Package[] = [
     ],
 
     priceFrom: 29,
-    priceTypical: "29-49",
+    priceTypical: "29–49",
     pricingNote: "pro Einheit/Monat",
 
     includes: [

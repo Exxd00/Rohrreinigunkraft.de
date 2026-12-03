@@ -70,6 +70,7 @@ const jsonLd = {
         priceSpecification: {
           "@type": "PriceSpecification",
           priceCurrency: "EUR",
+          valueAddedTaxIncluded: true,
           minPrice: company.pricing.services.rohrreinigung.from
         }
       },
@@ -84,7 +85,8 @@ const jsonLd = {
         priceSpecification: {
           "@type": "PriceSpecification",
           priceCurrency: "EUR",
-          minPrice: "149"
+          valueAddedTaxIncluded: true,
+          minPrice: company.pricing.services.kanalreinigung.from
         }
       },
       {
@@ -98,7 +100,8 @@ const jsonLd = {
         priceSpecification: {
           "@type": "PriceSpecification",
           priceCurrency: "EUR",
-          minPrice: "79"
+          valueAddedTaxIncluded: true,
+          minPrice: company.pricing.services.toiletteVerstopft.from
         }
       },
       {
@@ -112,7 +115,8 @@ const jsonLd = {
         priceSpecification: {
           "@type": "PriceSpecification",
           priceCurrency: "EUR",
-          minPrice: "99"
+          valueAddedTaxIncluded: true,
+          minPrice: company.pricing.services.notdienst.from
         }
       },
       {
@@ -126,7 +130,8 @@ const jsonLd = {
         priceSpecification: {
           "@type": "PriceSpecification",
           priceCurrency: "EUR",
-          minPrice: "129"
+          valueAddedTaxIncluded: true,
+          minPrice: company.pricing.services.kameraInspektion.from
         }
       },
       {
@@ -140,7 +145,8 @@ const jsonLd = {
         priceSpecification: {
           "@type": "PriceSpecification",
           priceCurrency: "EUR",
-          minPrice: "69"
+          valueAddedTaxIncluded: true,
+          minPrice: company.pricing.services.abflussreinigung.from
         }
       }
     ],

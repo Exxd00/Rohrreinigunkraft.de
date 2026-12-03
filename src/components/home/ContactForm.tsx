@@ -375,7 +375,7 @@ export default function ContactForm() {
                       Rohrreinigung
                     </p>
                     <p className="font-bold text-gray-900 dark:text-white text-base md:text-lg">
-                      ab {company.pricing.services.rohrreinigung.from}€
+                      ab {company.pricing.services.rohrreinigung.from} €
                     </p>
                   </div>
                   <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-2 md:p-3 text-center">
@@ -383,10 +383,13 @@ export default function ContactForm() {
                       Toilette
                     </p>
                     <p className="font-bold text-gray-900 dark:text-white text-base md:text-lg">
-                      ab {company.pricing.services.toiletteVerstopft.from}€
+                      ab {company.pricing.services.toiletteVerstopft.from} €
                     </p>
                   </div>
                 </div>
+                <p className="mt-2 text-center text-xs text-gray-500 dark:text-gray-400">
+                  Einstiegspreise inkl. 19 % MwSt.
+                </p>
               </div>
 
             </div>

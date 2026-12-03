@@ -45,7 +45,7 @@ export default function PricingPreview() {
                 Was kostet die Reinigung?
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
-                Einstiegspreise für Verbraucher inkl. MwSt. Die Konditionen für Ihren Besuch erfahren Sie vor der Terminbestätigung.
+                Einstiegspreise für Verbraucher inkl. 19 % MwSt. Die Konditionen für Ihren Besuch erfahren Sie vor der Terminbestätigung.
               </p>
             </div>
 

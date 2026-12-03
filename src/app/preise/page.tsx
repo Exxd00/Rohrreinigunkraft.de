@@ -198,12 +198,14 @@ export default function PreisePage() {
 
                     <div className="mb-4">
                       <div className="flex items-baseline gap-1">
-                        <span className="text-sm text-gray-500">ab</span>
-                        <span className="text-3xl font-black text-gray-900 dark:text-white">{pkg.priceFrom}€</span>
+                        <span className="text-sm text-gray-500">ab</span>{" "}
+                        <span className="text-3xl font-black text-gray-900 dark:text-white">{pkg.priceFrom} €</span>
                       </div>
-                      <p className="text-xs text-gray-500">
-                        Orientierungswert: {pkg.priceTypical} €
-                      </p>
+                      {pkg.priceTypical && (
+                        <p className="text-xs text-gray-500">
+                          Je nach Aufwand etwa {pkg.priceTypical} €
+                        </p>
+                      )}
                     </div>
 
                     <div className="space-y-2 mb-4">
