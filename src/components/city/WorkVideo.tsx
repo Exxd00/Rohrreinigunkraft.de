@@ -21,13 +21,13 @@ export default function WorkVideo({ serviceSlug }: { serviceSlug?: string }) {
   return (
     <section
       className="border-y border-slate-200 bg-slate-50 py-12 dark:border-slate-800 dark:bg-slate-900 md:py-16"
-      aria-label="Einblick in unsere Arbeit"
+      aria-label="Einblick ins Rohr"
     >
       <div className="container mx-auto grid max-w-6xl items-center gap-8 px-4 lg:grid-cols-2 lg:gap-12">
         <div>
           <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">
             <Film className="h-4 w-4" aria-hidden="true" />
-            Einblick in unsere Arbeit
+            Einblick ins Rohr
           </p>
           <h2 className="mt-3 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
             {video.shortTitle}: ein Beispiel aus der Praxis
@@ -36,14 +36,14 @@ export default function WorkVideo({ serviceSlug }: { serviceSlug?: string }) {
             {caption}
           </p>
           <p className="mt-4 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-            Firmenaufnahme zur Veranschaulichung. Sie dokumentiert keinen
+            Aufnahme zur Veranschaulichung. Sie dokumentiert keinen
             Einsatz an Ihrem Ort. Das Video startet erst, wenn Sie es abspielen.
           </p>
           <Link
             href="/arbeiten"
             className="mt-5 inline-flex min-h-12 items-center gap-2 font-semibold text-sky-800 underline underline-offset-4 dark:text-sky-300"
           >
-            Weitere Einblicke in unsere Arbeit
+            Weitere Aufnahmen ansehen
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>

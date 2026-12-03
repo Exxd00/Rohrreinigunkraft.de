@@ -117,15 +117,6 @@ export default function AnimatedServiceIcon({ type, index }: AnimatedServiceIcon
           style={{ animationDuration: "2s", animationDelay: `calc(${delay} + 0.5s)` }}
         />
 
-        {/* 24/7 text */}
-        <text
-          x="30"
-          y="38"
-          textAnchor="middle"
-          className="fill-white font-bold text-[8px]"
-        >
-          24/7
-        </text>
       </svg>
     ),
   };

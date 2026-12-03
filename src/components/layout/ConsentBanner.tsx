@@ -2,33 +2,31 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-
-type ConsentChoice = "accepted" | "rejected";
-
-const CONSENT_KEY = "rk_nuernberg_consent";
-
-const updateConsent = (choice: ConsentChoice) => {
-  const granted = choice === "accepted" ? "granted" : "denied";
-  window.gtag?.("consent", "update", {
-    analytics_storage: granted,
-    ad_storage: granted,
-    ad_user_data: granted,
-    ad_personalization: granted,
-  });
-  localStorage.setItem(CONSENT_KEY, choice);
-};
+import { CONSENT_KEY, getMeasurementChoice, saveMeasurementChoice, type MeasurementChoice } from "@/lib/gclid";
 
 export default function ConsentBanner() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    setIsVisible(!localStorage.getItem(CONSENT_KEY));
+    const sync = () => setIsVisible(!getMeasurementChoice());
+    const open = () => setIsVisible(true);
+    const syncOtherTabs = (event: StorageEvent) => {
+      if (event.key === CONSENT_KEY || event.key === null) sync();
+    };
+    sync();
+    window.addEventListener("open-privacy-settings", open);
+    window.addEventListener("storage", syncOtherTabs);
+    return () => {
+      window.removeEventListener("open-privacy-settings", open);
+      window.removeEventListener("storage", syncOtherTabs);
+    };
   }, []);
 
   if (!isVisible) return null;
 
-  const choose = (choice: ConsentChoice) => {
-    updateConsent(choice);
+  const choose = (choice: MeasurementChoice) => {
+    saveMeasurementChoice(choice);
+    window.dispatchEvent(new Event("measurement-choice-changed"));
     setIsVisible(false);
   };
 
@@ -42,8 +40,10 @@ export default function ConsentBanner() {
           Datenschutz-Einstellungen
         </p>
         <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-          Wir verwenden Google Analytics und Google Ads nur mit Ihrer
-          Zustimmung. Notwendige Funktionen der Website bleiben immer aktiv.
+          Mit Ihrer Zustimmung messen wir mit Google Analytics, welche Seiten
+          und Kontaktwege genutzt werden. Für Google Ads ordnen wir Anzeigenklicks
+          und Kampagnen Ihren Anfragen zu. Sie können auch ohne Messung anfragen
+          und Ihre Auswahl unten auf der Seite ändern.
           Mehr dazu in unserer{" "}
           <Link
             href="/datenschutz"
@@ -64,7 +64,7 @@ export default function ConsentBanner() {
         </button>
         <button
           type="button"
-          onClick={() => choose("accepted")}
+          onClick={() => choose("accepted-v2")}
           className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90"
         >
           Zustimmen

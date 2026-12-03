@@ -79,7 +79,7 @@ export const localServices = [
       "Ziel ist zunächst, den akuten Rückstau zu beseitigen. Falls ein Schaden bleibt, erklären wir die nächsten Schritte getrennt vom Notdiensteinsatz. Eine pauschale Ankunftsgarantie aus einer Kilometerangabe gibt es nicht.",
     stop: "Bei Gefahr durch Strom, stark eindringendes Wasser oder eine gefährdete Person Abstand halten und 112 verständigen. Einen überfluteten Keller nicht betreten.",
     scope:
-      "Akute Verstopfung und Abwasserrückstau; telefonische Aufnahme rund um die Uhr",
+      "Akute Verstopfung und Abwasserrückstau; Termin und Einsatzbereitschaft nach Rücksprache",
     related: [
       "rueckstau-notdienst",
       "toilette-laeuft-ueber",
@@ -118,7 +118,7 @@ export const localServices = [
     method:
       "Prüfabschnitt, Verfahren und Voraussetzungen werden vorab abgestimmt. Eine erforderliche Reinigung oder Kamerabefahrung ist ein eigener Bestandteil des Angebots und wird nicht stillschweigend vorausgesetzt.",
     result:
-      "Vereinbart werden ein nachvollziehbarer Befund und der passende Dokumentationsumfang. Eine behördliche Anerkennung versprechen wir erst nach Klärung der konkreten Anforderung.",
+      "Vereinbart werden ein nachvollziehbarer Befund und der passende Dokumentationsumfang. Bei einem behördlichen Nachweis klären wir das geforderte Verfahren und die Qualifikation des ausführenden Betriebs vor dem Auftrag.",
     stop: "Aus dem Wohnort allein lässt sich keine allgemeine Prüfpflicht oder Frist ableiten. Maßgeblich sind die für Ihre Anlage geltenden Vorgaben und die zuständige Stelle.",
     scope:
       "Private Grundstücksentwässerung nach Prüfung des geforderten Nachweises",

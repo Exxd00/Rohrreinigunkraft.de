@@ -1,4 +1,5 @@
 import TrackedPhoneLink from "@/components/ui/tracked-phone-link";
+import { consumerPriceText } from "@/data/assessment-pricing";
 import { getServicePrice } from "@/lib/service-pricing";
 import ServiceEvidence from "@/components/city/ServiceEvidence";
 import { getServiceHeroCopy } from "@/data/hero-copy";
@@ -16,7 +17,6 @@ import {
   ArrowRight,
   CheckCircle,
   Clock,
-  Star,
   AlertTriangle,
   XCircle,
   Lightbulb,
@@ -82,6 +82,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   }
 
   const price = getServicePrice(serviceSlug);
+  const monthlyMaintenance = serviceSlug === "rohrreinigung-wartung";
 
   const relatedServices = getServicesByCategory(service.category)
     .filter((s) => s.slug !== service.slug)
@@ -117,21 +118,16 @@ export default async function ServicePage({ params }: ServicePageProps) {
     serviceType: service.name,
     ...(price !== undefined ? { offers: {
       "@type": "Offer",
-      availability: "https://schema.org/InStock",
       priceSpecification: {
-        "@type": "PriceSpecification",
+        "@type": monthlyMaintenance ? "UnitPriceSpecification" : "PriceSpecification",
+        ...(monthlyMaintenance ? { unitText: "pro Einheit und Monat" } : {}),
+        valueAddedTaxIncluded: true,
         priceCurrency: "EUR",
         minPrice: price,
       },
     },
     } : {}),
-    termsOfService: "Festpreis nach kostenloser Ersteinschätzung vor Ort",
-    hoursAvailable: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "00:00",
-      closes: "23:59"
-    }
+    termsOfService: "Preise für Verbraucher inklusive gesetzlicher Mehrwertsteuer. Besuchskonditionen vor der Terminbestätigung, Preis der Arbeiten vor Beauftragung."
   };
 
   // FAQ Schema if enhanced content exists
@@ -180,17 +176,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
               <span className="text-white/70">{service.name}</span>
             </div>
 
-            {/* Availability badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/20 border border-emerald-500/30 rounded-full mb-4">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span className="text-sm font-medium text-emerald-300">
-                24/7 telefonisch erreichbar
-              </span>
-            </div>
-
             {/* Main Headline */}
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
               {`${service.name} in Nürnberg`}
@@ -220,12 +205,16 @@ export default async function ServicePage({ params }: ServicePageProps) {
             {/* Price badge */}
             <div className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 rounded-xl mb-8">
               {price !== undefined ? (
-                <><span className="text-white/70">Ab</span><span className="text-3xl font-black text-white">{price}€</span></>
+                <><span className="text-white/70">Ab</span><span className="text-3xl font-black text-white">{price} €{monthlyMaintenance && <small className="text-sm"> pro Einheit und Monat</small>}</span></>
               ) : (
                 <span className="text-xl font-bold text-white">Angebot nach Befund</span>
               )}
               <span className="text-white/70">• Festpreis nach Diagnose</span>
             </div>
+
+            {price !== undefined && (
+              <p className="mb-6 text-sm text-white/75">{consumerPriceText} Die Konditionen für den Besuch klären wir vor der Terminbestätigung.</p>
+            )}
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
@@ -247,16 +236,14 @@ export default async function ServicePage({ params }: ServicePageProps) {
               </Link>
             </div>
 
-            {/* Rating */}
-            <div className="flex items-center justify-center gap-2 mt-6">
-              <div className="flex">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="w-5 h-5 fill-amber-400 text-amber-400" />
-                ))}
-              </div>
-              <span className="text-white/90 font-medium">{company.rating.displayText}</span>
-              <span className="text-white/60">({company.rating.reviewCount} Bewertungen)</span>
-            </div>
+            <a
+              href={company.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-block text-sm text-white/80 underline underline-offset-4 hover:text-white"
+            >
+              Bewertungen auf Google ansehen
+            </a>
           </div>
         </div>
       </section>
@@ -356,7 +343,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                         alt="Geöffneter Revisionsschacht mit eingeführtem Kamerakabel."
                         className="h-auto w-full rounded-xl" />
                       <figcaption className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                        Über den offenen Revisionsschacht führen wir die Kamera in die Leitung.
+                        Über diesen Zugang lässt sich eine Kamera in die Leitung führen.
                       </figcaption>
                     </figure>
                     <figure>

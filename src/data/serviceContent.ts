@@ -1,4 +1,4 @@
-import { cameraReportPriceFrom } from "./assessment-pricing";
+import { cameraReportPriceFrom, emergencySurchargeText } from "./assessment-pricing";
 import { company } from "./company";
 
 /**
@@ -46,7 +46,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
   "toilette-verstopft": {
     slug: "toilette-verstopft",
     heroHeadline: "Toilette verstopft?",
-    heroSubheadline: "Wir lösen das Problem – Sie wissen vorher, was es kostet.",
+    heroSubheadline: "Wir besprechen die passende Hilfe und den Preis vor Arbeitsbeginn.",
     consequences: {
       title: "Was passiert, wenn Sie warten?",
       items: [
@@ -56,7 +56,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         "Verstopfung kann tiefer wandern und teurer werden",
         "Bei Mehrfamilienhaus: Nachbarn betroffen",
       ],
-      urgentWarning: "Bei drohendem Überlauf: Sofort handeln! Wasserschäden kosten ein Vielfaches der Reinigung."
+      urgentWarning: "Bei drohendem Überlauf: Sofort handeln! Benutzen Sie betroffene Abläufe vorerst nicht."
     },
     whenSerious: {
       title: "Wann ist es ernst?",
@@ -86,9 +86,8 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     diyTips: {
       title: "Was können Sie selbst versuchen?",
       canTry: [
-        "Pümpel (Saugglocke) mehrmals kräftig anwenden",
-        "Heißes (nicht kochendes!) Wasser mit Spülmittel",
-        "5-10 Minuten warten und nochmal spülen",
+        "Einen Pümpel nur ohne vorherigen Einsatz chemischer Reiniger und bei leichtem Rückstau verwenden",
+        "Bei steigendem Wasser nicht erneut spülen",
       ],
       dontDo: [
         "KEINE chemischen Rohrreiniger – schädigen Rohre und Umwelt",
@@ -110,15 +109,15 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     faq: [
       {
         question: "Wie lange dauert die Entstopfung einer Toilette?",
-        answer: "Eine normale Toilettenverstopfung ist in 15-30 Minuten behoben. Bei tiefsitzenden Problemen kann es bis zu einer Stunde dauern."
+        answer: "Die Dauer hängt von Lage und Ursache der Blockade ab. Nach der ersten Einschätzung klären wir mit Ihnen den voraussichtlichen Aufwand."
       },
       {
         question: "Kann die Verstopfung wiederkommen?",
-        answer: "Wenn die Ursache beseitigt ist, nicht. Bei wiederkehrenden Verstopfungen empfehlen wir eine Kamera-Inspektion, um das tiefere Problem zu finden."
+        answer: "Verstopfungen können erneut auftreten. Bei wiederkehrenden Beschwerden kann eine Kameraaufnahme Hinweise auf tiefer liegende Ursachen geben."
       },
       {
         question: "Machen Sie auch am Sonntag Toiletten frei?",
-        answer: "Ja, unser 24/7 Notdienst ist auch sonntags und an Feiertagen erreichbar. Notdienst-Zuschläge werden vorher kommuniziert."
+        answer: "Ob ein Einsatz an einem Sonn- oder Feiertag möglich ist und welche Zuschläge gelten, erfahren Sie bei der Terminvereinbarung."
       },
     ]
   },
@@ -126,17 +125,17 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
   "rohrreinigung-notdienst": {
     slug: "rohrreinigung-notdienst",
     heroHeadline: "Rohr-Notfall?",
-    heroSubheadline: "24/7 telefonisch erreichbar – Ankunft nach Verfügbarkeit.",
+    heroSubheadline: "Verfügbarkeit und mögliche Ankunft telefonisch klären.",
     consequences: {
       title: "Warum jetzt handeln?",
       items: [
-        "Wasserschäden werden mit jeder Minute teurer",
+        "Austretendes Wasser kann Böden und Wände schädigen",
         "Durchnässte Böden und Wände können Schimmel bilden",
         "Abwasser enthält Bakterien – Gesundheitsrisiko",
-        "Bei Mehrfamilienhäusern: Haftung gegenüber Nachbarn",
-        "Versicherungen zahlen nur bei schnellem Handeln",
+        "In Mehrfamilienhäusern können weitere Wohnungen betroffen sein",
+        "Dokumentation kann für Eigentümer und Versicherung hilfreich sein",
       ],
-      urgentWarning: "Jede Minute zählt! Wasserschäden können 10x teurer sein als die Rohrreinigung."
+      urgentWarning: "Betreten Sie keine überfluteten Räume. Bei unmittelbarer Gefahr für Menschen wählen Sie 112."
     },
     whenSerious: {
       title: "Das ist ein Notfall:",
@@ -166,33 +165,33 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     diyTips: {
       title: "Sofortmaßnahmen bis wir da sind",
       canTry: [
-        "Hauptwasserhahn abdrehen",
+        "Wasserzulauf nur dann stoppen, wenn das gefahrlos möglich ist",
         "Betroffene Abflüsse nicht mehr benutzen",
-        "Handtücher/Lappen auslegen um Ausbreitung zu stoppen",
-        "Fenster öffnen bei Geruch",
-        "Fotos für Versicherung machen",
+        "Überflutete Räume und elektrische Anlagen meiden",
+        "Bei Verdacht auf Erdgas das Gebäude verlassen und den Gasnetzbetreiber von draußen verständigen",
+        "Beobachtungen von einem sicheren Ort aus notieren",
       ],
       dontDo: [
         "Nicht weiter spülen oder Wasser laufen lassen",
         "Keine elektrischen Geräte im Wasser betreiben",
         "Nicht selbst an Rohren herumschrauben",
       ],
-      callWhen: "Bei jedem Anzeichen von Überlauf oder Rückstau – sofort anrufen!"
+      callWhen: "Bei Rückstau oder Wasseraustritt können Sie die Situation telefonisch schildern. Bei unmittelbarer Gefahr für Menschen wählen Sie 112."
     },
     process: {
       title: "Unser Notdienst-Ablauf",
       steps: [
-        { step: 1, title: "Sofort-Annahme", description: "24/7 persönlich erreichbar – kein Callcenter." },
+        { step: 1, title: "Anfrage", description: "Schildern Sie die Störung und nennen Sie Ihre Adresse." },
         { step: 2, title: "Ankunft klären", description: "Adresse, Verkehr und aktuelle Verfügbarkeit bestimmen die Ankunftszeit." },
         { step: 3, title: "Schadenbegrenzung", description: "Erst das Wasser stoppen, dann Ursache finden." },
         { step: 4, title: "Festpreis", description: "Auch im Notfall: Preis vor Arbeitsbeginn." },
-        { step: 5, title: "Dokumentation", description: "Fotos und Bericht für Ihre Versicherung." },
+        { step: 5, title: "Dokumentation", description: "Befund und vereinbarte Dokumentation besprechen." },
       ]
     },
     faq: [
       {
         question: "Ist der Notdienst nachts teurer?",
-        answer: "Die Grundpreise bleiben gleich. Nachts (22-6 Uhr) +40€, Wochenende +30€, Abends +20€. Diese Zuschläge nennen wir VORHER am Telefon."
+        answer: emergencySurchargeText
       },
       {
         question: "Wie schnell können Sie da sein?",
@@ -218,7 +217,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         "Gesundheitsrisiko durch Bakterien und Keime",
         "Geruchsbelästigung in der gesamten Umgebung",
       ],
-      urgentWarning: "Ein verstopfter Kanal betrifft oft das ganze Haus. Schnelles Handeln verhindert teure Folgeschäden."
+      urgentWarning: "Ein verstopfter Kanal betrifft oft das ganze Haus. Nutzen Sie betroffene Anschlüsse bis zur Klärung nicht weiter."
     },
     whenSerious: {
       title: "Anzeichen für Kanalprobleme",
@@ -248,7 +247,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     diyTips: {
       title: "Können Sie selbst etwas tun?",
       canTry: [
-        "Revisionsschacht öffnen und Wasserstand prüfen",
+        "Die Lage eines vorhandenen Revisionsschachts aus sicherer Entfernung beschreiben",
         "Keine weiteren Abflüsse benutzen",
         "Dokumentieren Sie die Situation (Fotos)",
       ],
@@ -265,22 +264,22 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         { step: 1, title: "Bestandsaufnahme", description: "Wir prüfen Schächte und Zugänge." },
         { step: 2, title: "Kamera (optional)", description: "Bei Bedarf Inspektion zur Ursachenfindung." },
         { step: 3, title: "Festpreis", description: "Sie wissen den Preis, bevor wir starten." },
-        { step: 4, title: "Hochdruck-Spülung", description: "Bis 200 bar – löst alle Ablagerungen." },
+        { step: 4, title: "Hochdruck-Spülung", description: "Die Spültechnik richtet sich nach Rohrmaterial, Zugänglichkeit und Befund." },
         { step: 5, title: "Kontrolle", description: "Abschließende Prüfung des Abflusses." },
       ]
     },
     faq: [
       {
         question: "Wie oft sollte der Kanal gereinigt werden?",
-        answer: "Bei Wohnhäusern empfehlen wir alle 2-3 Jahre eine präventive Reinigung. Bei Gastronomie/Gewerbe: häufiger je nach Nutzung."
+        answer: "Ein sinnvolles Intervall richtet sich nach Nutzung, Leitungszustand und früheren Befunden."
       },
       {
         question: "Kann Hochdruck meine Rohre beschädigen?",
-        answer: "Nein, wenn professionell durchgeführt. Wir passen den Druck an den Rohrzustand an."
+        answer: "Vorgeschädigte Leitungen können empfindlich sein. Druck und Verfahren müssen zu Material und Zustand passen."
       },
       {
         question: "Reinigen Sie auch bei Wohnungseigentümergemeinschaften?",
-        answer: "Ja, wir arbeiten regelmäßig mit WEGs und Hausverwaltungen. Wir bieten auch Wartungsverträge an."
+        answer: "Für WEGs und Hausverwaltungen können Sie Angebote für einzelne Einsätze und regelmäßige Wartung anfragen."
       },
     ]
   },
@@ -298,7 +297,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         "Früherkennung von Schäden spart Kosten",
         "Wichtig vor Hauskauf oder Sanierung",
       ],
-      urgentWarning: "Bei wiederkehrenden Verstopfungen ist eine Inspektion Pflicht – sonst behandeln Sie nur Symptome."
+      urgentWarning: "Bei wiederkehrenden Verstopfungen kann eine Inspektion helfen, die Ursache einzugrenzen."
     },
     whenSerious: {
       title: "Wann eine Inspektion empfohlen wird",
@@ -360,7 +359,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       },
       {
         question: "Wie weit kann die Kamera ins Rohr?",
-        answer: "Unsere Kamerasysteme können bis zu 60 Meter ins Rohrsystem fahren."
+        answer: "Die erreichbare Strecke hängt vom Rohrdurchmesser, Verlauf, Zustand und gewählten Zugang ab. Nennen Sie bei der Anfrage die gewünschte Untersuchungslänge."
       },
     ]
   },
@@ -378,7 +377,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         "Bei Küche: Hygieneproblem mit Lebensmitteln",
         "Verstopfung wandert tiefer – wird teurer",
       ],
-      urgentWarning: "Je länger Sie warten, desto weiter wandert die Verstopfung ins System."
+      urgentWarning: "Wenn Wasser zurückstaut, verwenden Sie den betroffenen Anschluss vorerst nicht."
     },
     whenSerious: {
       title: "Wann sollten Sie handeln?",
@@ -408,8 +407,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     diyTips: {
       title: "Erste Hilfe für leichte Fälle",
       canTry: [
-        "Heißes Wasser mit Spülmittel einwirken lassen",
-        "Pümpel (Saugglocke) verwenden",
+        "Pümpel bei einer leichten Blockade nur einsetzen, wenn kein chemischer Reiniger im Ablauf ist",
         "Siphon unter dem Waschbecken reinigen",
         "Haarsieb regelmäßig leeren",
       ],
@@ -433,7 +431,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     faq: [
       {
         question: "Muss der ganze Abfluss freigelegt werden?",
-        answer: "Nein, in den meisten Fällen reicht eine Reinigung über den bestehenden Zugang. Wir beschädigen nichts."
+        answer: "Häufig ist eine Reinigung über einen vorhandenen Zugang möglich. Falls weitere Arbeiten nötig werden, klären wir Umfang und Kosten vorab."
       },
       {
         question: "Hilft ein chemischer Rohrreiniger?",
@@ -441,7 +439,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       },
       {
         question: "Wie kann ich Verstopfungen vorbeugen?",
-        answer: "Haarsiebe verwenden, kein Fett in den Abfluss, regelmäßig heißes Wasser durchlaufen lassen."
+        answer: "Haarsiebe verwenden und Speisereste oder Fett getrennt entsorgen."
       },
     ]
   },
@@ -459,7 +457,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         "Ohne Behandlung: Rohrschäden möglich",
         "Hygienische Probleme für die ganze Familie",
       ],
-      urgentWarning: "Je länger Sie warten, desto komplizierter wird die Reinigung. Früh handeln spart Geld."
+      urgentWarning: "Beobachten Sie, ob mehrere Anschlüsse betroffen sind. Vermeiden Sie bei Rückstau weiteren Zulauf."
     },
     whenSerious: {
       title: "Wann ist professionelle Hilfe nötig?",
@@ -467,7 +465,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         "Wasser läuft langsamer ab als normal",
         "Gluckernde Geräusche aus Abflüssen",
         "Unangenehmer Geruch trotz Reinigung",
-        "Das Problem kehrt immer wieder",
+        "Das Problem tritt wiederholt auf",
       ],
       callImmediately: [
         "Wasser tritt aus Rohren aus",
@@ -489,8 +487,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     diyTips: {
       title: "Was Sie selbst versuchen können",
       canTry: [
-        "Pümpel bei einfachen Verstopfungen",
-        "Heißes Wasser mit Spülmittel",
+        "Pümpel bei einer leichten Blockade nur einsetzen, wenn kein chemischer Reiniger im Ablauf ist",
         "Haarsiebe regelmäßig leeren",
         "Siphon reinigen (unter Waschbecken)",
       ],
@@ -518,11 +515,11 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       },
       {
         question: "Wie lange dauert eine Rohrreinigung?",
-        answer: "Die meisten Verstopfungen sind in 15-45 Minuten behoben. Komplexe Fälle bis zu 2 Stunden."
+        answer: "Der Aufwand hängt von der Lage der Blockade und den Arbeitszugängen ab. Nach der Ersteinschätzung lässt er sich konkreter benennen."
       },
       {
         question: "Kann ich die Verstopfung selbst lösen?",
-        answer: "Bei leichten Verstopfungen können Sie einen Pümpel versuchen. Bei tieferen Problemen lieber uns anrufen."
+        answer: "Bei einem einzelnen leicht verstopften Ablauf können Sie einen Pümpel versuchen, sofern kein chemischer Reiniger eingefüllt wurde. Bei tieferen Problemen lieber uns anrufen."
       },
     ]
   },
@@ -530,7 +527,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
   "dusche-verstopft": {
     slug: "dusche-verstopft",
     heroHeadline: "Dusche verstopft?",
-    heroSubheadline: "Schnelle Hilfe – das Wasser fließt wieder ab.",
+    heroSubheadline: "Den betroffenen Duschablauf prüfen lassen.",
     consequences: {
       title: "Was passiert bei verstopfter Dusche?",
       items: [
@@ -560,7 +557,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     causes: {
       title: "Warum ist die Dusche verstopft?",
       common: [
-        { cause: "Haare – die #1 Ursache!", solution: "Spirale + Haarsieb empfohlen" },
+        { cause: "Haare im Ablauf", solution: "Spirale + Haarsieb empfohlen" },
         { cause: "Seifenreste und Shampoo", solution: "Hochdruck-Spülung" },
         { cause: "Kalkablagerungen", solution: "Mechanische Reinigung" },
         { cause: "Verstopfte Ablaufrinne", solution: "Rinne reinigen" },
@@ -571,9 +568,8 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       title: "Das können Sie versuchen",
       canTry: [
         "Haare sichtbar entfernen",
-        "Pümpel bei leichten Verstopfungen",
+        "Pümpel bei einer leichten Blockade nur einsetzen, wenn kein chemischer Reiniger im Ablauf ist",
         "Ablaufgitter abnehmen und reinigen",
-        "Heißes Wasser einwirken lassen",
       ],
       dontDo: [
         "KEINE Chemie – schädigt Rohre und Fugen",
@@ -603,7 +599,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       },
       {
         question: "Was kostet die Duschreinigung?",
-        answer: "Ab 79€. Der genaue Preis nach kostenloser Ersteinschätzung vor Ort."
+        answer: "Der Paketpreis für eine Standard-Reinigung beginnt bei 79 €. Ob diese Leistung für Ihren Ablauf passt, klären wir vor der Beauftragung."
       },
     ]
   },
@@ -653,7 +649,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       canTry: [
         "Ablaufgitter entfernen und reinigen",
         "Sichtbaren Schmutz entfernen",
-        "Mit viel Wasser durchspülen",
+        "Bei stehendem Wasser keinen weiteren Zulauf verursachen",
         "Siphon (falls zugänglich) prüfen",
       ],
       dontDo: [
@@ -684,7 +680,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       },
       {
         question: "Reinigen Sie auch in Tiefgaragen?",
-        answer: "Ja, wir reinigen alle Arten von Bodenabläufen – Keller, Garage, Bad, Gewerbe."
+        answer: "Beschreiben Sie, ob der Bodenablauf im Keller, Bad, Gewerbe oder in der Garage liegt. Wir klären das geeignete Vorgehen anhand von Aufbau und Nutzung."
       },
     ]
   },
@@ -692,7 +688,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
   "waschbecken-verstopft": {
     slug: "waschbecken-verstopft",
     heroHeadline: "Waschbecken verstopft?",
-    heroSubheadline: "Schnelle Hilfe – das Wasser fließt wieder.",
+    heroSubheadline: "Den betroffenen Ablauf prüfen lassen.",
     consequences: {
       title: "Was passiert bei verstopftem Waschbecken?",
       items: [
@@ -702,7 +698,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         "Bakterien vermehren sich im stehenden Wasser",
         "Verstopfung kann tiefer wandern",
       ],
-      urgentWarning: "Je länger Sie warten, desto weiter wandert die Verstopfung ins Rohrsystem."
+      urgentWarning: "Wiederkehrende Probleme oder mehrere betroffene Anschlüsse können auf eine tiefer liegende Ursache hindeuten."
     },
     whenSerious: {
       title: "Wann brauchen Sie Hilfe?",
@@ -710,7 +706,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         "Wasser läuft nur noch sehr langsam ab",
         "Blubbergeräusche beim Ablaufen",
         "Schlechter Geruch trotz Reinigung",
-        "Wasser steigt beim Wasserlassen",
+        "Wasser steigt bei Nutzung des Waschbeckens",
       ],
       callImmediately: [
         "Wasser läuft gar nicht mehr ab",
@@ -732,9 +728,8 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     diyTips: {
       title: "Das können Sie selbst versuchen",
       canTry: [
-        "Siphon abschrauben und reinigen",
-        "Pümpel bei leichten Verstopfungen",
-        "Heißes Wasser einwirken lassen",
+        "Prüfen, ob benachbarte Abläufe ebenfalls betroffen sind",
+        "Pümpel bei einer leichten Blockade nur einsetzen, wenn kein chemischer Reiniger im Ablauf ist",
         "Haarsieb installieren",
       ],
       dontDo: [
@@ -757,7 +752,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     faq: [
       {
         question: "Kann ich den Siphon selbst reinigen?",
-        answer: "Ja, mit einer Schüssel darunter abschrauben, reinigen und wieder anschrauben. Wenn das nicht hilft, rufen Sie uns."
+        answer: "Bei Rückstau oder bereits eingefülltem Rohrreiniger lassen Sie angeschlossene Bauteile geschlossen. Beschreiben Sie die zugängliche Stelle und ob Wasser austritt."
       },
       {
         question: "Warum riecht es aus dem Waschbecken?",
@@ -765,7 +760,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       },
       {
         question: "Was kostet die Reinigung?",
-        answer: "Ab 79€. Der genaue Preis nach kostenloser Ersteinschätzung vor Ort."
+        answer: "Der Paketpreis für eine Standard-Reinigung beginnt bei 79 €. Ob diese Leistung für Ihren Ablauf passt, klären wir vor der Beauftragung."
       },
     ]
   },

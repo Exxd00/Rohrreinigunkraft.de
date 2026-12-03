@@ -101,7 +101,7 @@ export function LocalHero({
               ))}
             </ul>
             <p className="mt-5 border-t border-white/15 pt-4 text-xs leading-relaxed text-slate-300">
-              Telefonische Notdienstaufnahme rund um die Uhr. Die Ankunftszeit
+              Dringende Einsätze klären wir telefonisch. Die Ankunftszeit
               hängt von Adresse, Verkehr und Verfügbarkeit ab.
             </p>
           </aside>

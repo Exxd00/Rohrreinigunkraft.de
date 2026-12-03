@@ -36,7 +36,7 @@ const createService = (
   slug,
   category,
   shortDescription,
-  longDescription: longDescription || `${shortDescription} Professionelle Durchführung mit modernster Technik. Schnelle Anfahrt und faire Preise. 24/7 Notdienst verfügbar.`,
+  longDescription: longDescription || `${shortDescription} Für einen Termin klären wir Zugang, Verfahren und Preis mit Ihnen.`,
   features,
   icon,
 });
@@ -48,7 +48,7 @@ export const services: Service[] = [
     "rohrreinigung",
     "Rohrreinigung",
     "Professionelle Beseitigung von Rohrverstopfungen",
-    ["Schnelle Beseitigung aller Verstopfungen", "Moderne Hochdruckreinigung", "Schonende Methoden für alle Rohrtypen", "24/7 Notdienst verfügbar", "Festpreisgarantie nach Besichtigung"],
+    ["Ursache der Blockade eingrenzen", "Moderne Hochdruckreinigung", "Verfahren auf Material und Zustand abstimmen", "Notdienst nach Verfügbarkeit", "Preis vor Arbeitsbeginn"],
     "pipe"
   ),
   createService(
@@ -56,7 +56,7 @@ export const services: Service[] = [
     "toilette-verstopft",
     "Rohrreinigung",
     "Schnelle Hilfe bei verstopfter Toilette",
-    ["Verfügbarkeit und Ankunft telefonisch klären", "Hygienische Arbeitsweise", "Professionelle Ausrüstung", "Keine Folgeschäden", "Faire Preise"],
+    ["Verfügbarkeit und Ankunft telefonisch klären", "Hygienische Arbeitsweise", "Professionelle Ausrüstung", "Rohrzustand berücksichtigen", "Faire Preise"],
     "toilet"
   ),
   createService(
@@ -64,7 +64,7 @@ export const services: Service[] = [
     "waschbecken-verstopft",
     "Rohrreinigung",
     "Professionelle Reinigung verstopfter Waschbecken",
-    ["Effektive Beseitigung von Haaren und Ablagerungen", "Reinigung des Siphons", "Prüfung der Abflussleitungen", "Vorbeugende Tipps", "Kurze Anfahrtszeit"],
+    ["Effektive Beseitigung von Haaren und Ablagerungen", "Reinigung des Siphons", "Prüfung der Abflussleitungen", "Vorbeugende Tipps", "Termin abstimmen"],
     "sink"
   ),
   createService(
@@ -72,7 +72,7 @@ export const services: Service[] = [
     "badewanne-verstopft",
     "Rohrreinigung",
     "Schnelle Entstopfung der Badewanne",
-    ["Professionelle Haarentfernung", "Reinigung des Ablaufsystems", "Keine Chemikalien nötig", "Schnelle Durchführung", "Langfristige Lösung"],
+    ["Professionelle Haarentfernung", "Reinigung des Ablaufsystems", "Keine Chemikalien nötig", "Schnelle Durchführung", "Hinweise zur weiteren Nutzung"],
     "bathtub"
   ),
   createService(
@@ -88,7 +88,7 @@ export const services: Service[] = [
     "kueche-abfluss-verstopft",
     "Rohrreinigung",
     "Küchenabfluss schnell entstopfen",
-    ["Entfernung von Fettablagerungen", "Reinigung des gesamten Abflusssystems", "Umweltfreundliche Methoden", "Geruchsbeseitigung", "Vorbeugende Beratung"],
+    ["Entfernung von Fettablagerungen", "Reinigung des gesamten Abflusssystems", "Methode nach Rohrmaterial", "Geruchsbeseitigung", "Vorbeugende Beratung"],
     "kitchen"
   ),
   createService(
@@ -112,7 +112,7 @@ export const services: Service[] = [
     "grundleitung-verstopft",
     "Rohrreinigung",
     "Reinigung verstopfter Grundleitungen",
-    ["Spezialausrüstung für Grundleitungen", "Hochdruck-Spülung", "Wurzelentfernung", "Kamerainspektion möglich", "Langfristige Lösungen"],
+    ["Spezialausrüstung für Grundleitungen", "Hochdruck-Spülung", "Wurzelentfernung", "Kamerainspektion möglich", "Ursache und Vorsorge besprechen"],
     "foundation"
   ),
   createService(
@@ -144,7 +144,7 @@ export const services: Service[] = [
     "bodenablauf-verstopft",
     "Rohrreinigung",
     "Bodenablauf im Keller oder Bad entstopfen",
-    ["Reinigung aller Bodenabläufe", "Keller und Garagen", "Badezimmer", "Hochdruckreinigung", "Geruchsbeseitigung"],
+    ["Reinigung zugänglicher Bodenabläufe", "Keller und Garagen", "Badezimmer", "Hochdruckreinigung", "Geruchsbeseitigung"],
     "floor"
   ),
   createService(
@@ -152,7 +152,7 @@ export const services: Service[] = [
     "hebeanlage-verstopft",
     "Rohrreinigung",
     "Hebeanlage reinigen und entstopfen",
-    ["Spezialreinigung", "Pumpenprüfung", "Wartung inklusive", "24/7 Notdienst", "Professionelle Ausrüstung"],
+    ["Spezialreinigung", "Pumpenprüfung", "Wartungsumfang abstimmen", "Notdienst nach Verfügbarkeit", "Professionelle Ausrüstung"],
     "pump"
   ),
   createService(
@@ -176,7 +176,7 @@ export const services: Service[] = [
     "standrohr-verstopft",
     "Rohrreinigung",
     "Standrohr entstopfen",
-    ["Spezialreinigung", "Hochdruckreinigung", "Kamerainspektion", "Professionelle Ausrüstung", "Langfristige Lösung"],
+    ["Spezialreinigung", "Hochdruckreinigung", "Kamerainspektion", "Professionelle Ausrüstung", "Hinweise zur weiteren Nutzung"],
     "standpipe"
   ),
   createService(
@@ -184,7 +184,7 @@ export const services: Service[] = [
     "kupferrohr-verstopft",
     "Rohrreinigung",
     "Kupferrohre schonend reinigen",
-    ["Schonende Reinigung", "Kein Schaden am Material", "Spezialwerkzeug", "Professionelle Durchführung", "Langfristige Ergebnisse"],
+    ["Schonende Reinigung", "Material und Vorschäden berücksichtigen", "Spezialwerkzeug", "Professionelle Durchführung", "Befund und nächste Schritte"],
     "copper"
   ),
   createService(
@@ -192,7 +192,7 @@ export const services: Service[] = [
     "kunststoffrohr-verstopft",
     "Rohrreinigung",
     "Kunststoffrohre reinigen",
-    ["Für alle Kunststofftypen", "Schonende Methoden", "Hochdruckreinigung", "Keine Beschädigungen", "Effektive Reinigung"],
+    ["Kunststofftyp berücksichtigen", "Schonende Methoden", "Hochdruckreinigung", "Zustand vorab prüfen", "Effektive Reinigung"],
     "plastic"
   ),
   createService(
@@ -210,7 +210,7 @@ export const services: Service[] = [
     "kanalreinigung",
     "Kanalreinigung",
     "Professionelle Reinigung von Kanalsystemen",
-    ["Hochdruck-Spültechnik", "Kamerainspektion inklusive", "Entfernung aller Ablagerungen", "Dokumentation des Zustands", "Regelmäßige Wartungsverträge"],
+    ["Hochdruck-Spültechnik", "Kamerainspektion nach Vereinbarung", "Ablagerungen im vereinbarten Abschnitt lösen", "Dokumentation des Zustands", "Regelmäßige Wartungsverträge"],
     "canal"
   ),
   createService(
@@ -242,15 +242,15 @@ export const services: Service[] = [
     "wurzelentfernung",
     "Kanalreinigung",
     "Entfernung von Wurzeleinwuchs",
-    ["Mechanische Wurzelfräse", "Schonung der Rohre", "Prävention von Neueinwuchs", "Kameraprüfung danach", "Beratung zu Sanierung"],
+    ["Mechanische Wurzelfräse", "Schonung der Rohre", "Prävention von Neueinwuchs", "Kameraprüfung nach Vereinbarung", "Beratung zu Sanierung"],
     "tree"
   ),
   createService(
     "Fettabscheider Reinigung",
     "fettabscheider-reinigung",
     "Kanalreinigung",
-    "Professionelle Fettabscheider-Wartung",
-    ["Gesetzeskonforme Reinigung", "Fachgerechte Entsorgung", "Dokumentation", "Wartungsverträge", "Schnelle Notfallreinigung"],
+    "Reinigung eines Fettabscheiders anfragen",
+    ["Anlagentyp und Größe nennen", "Ausführenden Betrieb und Entsorgung klären", "Benötigte Nachweise vereinbaren"],
     "grease"
   ),
   createService(
@@ -258,7 +258,7 @@ export const services: Service[] = [
     "kanalspuelung",
     "Kanalreinigung",
     "Professionelle Kanalspülung mit Hochdruck",
-    ["Bis 200 bar Druck", "Für alle Rohrdurchmesser", "Gründliche Reinigung", "Dokumentation", "Regelmäßige Wartung"],
+    ["Spüldruck auf den Abschnitt abstimmen", "Durchmesser und Zugang prüfen", "Gründliche Reinigung", "Dokumentation", "Regelmäßige Wartung"],
     "flush"
   ),
   createService(
@@ -282,7 +282,7 @@ export const services: Service[] = [
     "sinkkastenreinigung",
     "Kanalreinigung",
     "Reinigung von Sinkkästen und Gullis",
-    ["Laubentfernung", "Schlammentsorgung", "Hochdruckspülung", "Regelmäßige Wartung", "Stadtweite Dienstleistung"],
+    ["Laubentfernung", "Schlammentsorgung", "Hochdruckspülung", "Regelmäßige Wartung", "Zuständigkeit für den Ablauf klären"],
     "gully"
   ),
   createService(
@@ -298,23 +298,23 @@ export const services: Service[] = [
     "hofablauf-reinigen",
     "Kanalreinigung",
     "Reinigung von Hofabläufen",
-    ["Laub und Schmutz entfernen", "Hochdruckspülung", "Regelmäßige Wartung", "Schnelle Anfahrt", "Faire Preise"],
+    ["Laub und Schmutz entfernen", "Hochdruckspülung", "Regelmäßige Wartung", "Ankunft telefonisch abstimmen", "Faire Preise"],
     "yard"
   ),
   createService(
     "Sammelgrube leeren",
     "sammelgrube-leeren",
     "Kanalreinigung",
-    "Entleerung von Sammelgruben",
-    ["Fachgerechte Entsorgung", "Alle Grubengrößen", "Schnelle Durchführung", "Regelmäßige Wartung", "Dokumentation"],
+    "Entleerung einer Sammelgrube anfragen",
+    ["Grubengröße und Zufahrt nennen", "Zuständiges Entsorgungsunternehmen klären", "Termin und Nachweise bestätigen lassen"],
     "tank"
   ),
   createService(
     "Klärgrube leeren",
     "klaergrube-leeren",
     "Kanalreinigung",
-    "Professionelle Klärgrubenentleerung",
-    ["Fachgerechte Entsorgung", "Alle Grubentypen", "Regelmäßige Wartung", "Schnelle Terminvergabe", "Dokumentation"],
+    "Entleerung einer Klärgrube anfragen",
+    ["Anlagentyp und bisherige Entleerung nennen", "Zuständiges Entsorgungsunternehmen klären", "Zufahrt und Nachweise abstimmen"],
     "septic"
   ),
   createService(
@@ -332,15 +332,15 @@ export const services: Service[] = [
     "abflussreinigung",
     "Abflussreinigung",
     "Schnelle und gründliche Abflussreinigung",
-    ["Alle Abflusstypen", "Schnelle Durchführung", "Gründliche Reinigung", "Keine versteckten Kosten", "Zufriedenheitsgarantie"],
+    ["Art des Ablaufs klären", "Schnelle Durchführung", "Gründliche Reinigung", "Keine versteckten Kosten", "Ergebnis besprechen"],
     "drain"
   ),
   createService(
     "Abfluss verstopft",
     "abfluss-verstopft",
     "Abflussreinigung",
-    "Soforthilfe bei verstopftem Abfluss",
-    ["Soforthilfe", "Alle Abflusstypen", "Professionelle Ausrüstung", "Saubere Arbeitsweise", "Faire Preise"],
+    "Hilfe bei verstopftem Abfluss",
+    ["Dringlichkeit klären", "Art des Ablaufs klären", "Professionelle Ausrüstung", "Saubere Arbeitsweise", "Faire Preise"],
     "blocked"
   ),
   createService(
@@ -348,7 +348,7 @@ export const services: Service[] = [
     "abfluss-stinkt",
     "Abflussreinigung",
     "Beseitigung von Geruchsproblemen",
-    ["Ursachenforschung", "Gründliche Reinigung", "Geruchsbeseitigung", "Prüfung des Systems", "Langfristige Lösung"],
+    ["Ursachenforschung", "Gründliche Reinigung", "Geruchsbeseitigung", "Prüfung des Systems", "Hinweise zur weiteren Nutzung"],
     "smell"
   ),
   createService(
@@ -356,7 +356,7 @@ export const services: Service[] = [
     "abflussreinigung-hochdruck",
     "Abflussreinigung",
     "Hochdruck-Spülung für hartnäckige Verstopfungen",
-    ["Bis 200 bar Druck", "Effektiv gegen alle Verstopfungen", "Rohre werden geschont", "Schnelle Durchführung", "Professionelle Ausrüstung"],
+    ["Spüldruck auf den Abschnitt abstimmen", "Eignung für die Ablagerung prüfen", "Rohrzustand berücksichtigen", "Schnelle Durchführung", "Professionelle Ausrüstung"],
     "highpressure"
   ),
   createService(
@@ -372,7 +372,7 @@ export const services: Service[] = [
     "abflussreinigung-chemisch",
     "Abflussreinigung",
     "Chemische Abflussreinigung bei Bedarf",
-    ["Für spezielle Fälle", "Umweltfreundliche Mittel", "Fachgerechte Anwendung", "Effektiv gegen Fett", "Professionelle Durchführung"],
+    ["Für spezielle Fälle", "Eignung des Mittels für Material und Ablauf prüfen", "Fachgerechte Anwendung", "Effektiv gegen Fett", "Professionelle Durchführung"],
     "chemical"
   ),
   createService(
@@ -380,7 +380,7 @@ export const services: Service[] = [
     "rohrreinigung-spirale",
     "Abflussreinigung",
     "Mechanische Reinigung mit Rohrreinigungsspirale",
-    ["Flexibel einsetzbar", "Für alle Rohrgrößen", "Effektive Entstopfung", "Schnelle Durchführung", "Faire Preise"],
+    ["Flexibel einsetzbar", "Rohrdurchmesser klären", "Effektive Entstopfung", "Schnelle Durchführung", "Faire Preise"],
     "coil"
   ),
   createService(
@@ -388,7 +388,7 @@ export const services: Service[] = [
     "elektromechanische-reinigung",
     "Abflussreinigung",
     "Elektrisch betriebene Rohrreinigung",
-    ["Für hartnäckige Verstopfungen", "Leistungsstarke Geräte", "Alle Rohrgrößen", "Professionelle Ausrüstung", "Schnelle Ergebnisse"],
+    ["Für hartnäckige Verstopfungen", "Leistungsstarke Geräte", "Zugänglichen Durchmesser prüfen", "Professionelle Ausrüstung", "Schnelle Ergebnisse"],
     "electric"
   ),
 
@@ -397,64 +397,64 @@ export const services: Service[] = [
     "Rohrreinigung Notdienst",
     "rohrreinigung-notdienst",
     "Notdienst",
-    "24/7 Notdienst für alle Rohrverstopfungen",
-    ["24 Stunden, 7 Tage", "Schnelle Anfahrt", "Sofortige Hilfe", "Alle Notfälle", "Kompetente Fachleute"],
+    "Anfrage bei dringenden Rohrverstopfungen",
+    ["Problem und Adresse schildern", "Verfügbarkeit erfragen", "Mögliche Ankunft abstimmen", "Kosten vor Beauftragung klären"],
     "emergency"
   ),
   createService(
     "Notdienst Nacht",
     "notdienst-nacht",
     "Notdienst",
-    "Nächtlicher Notdienst verfügbar",
-    ["Verfügbar von 22-6 Uhr", "Schnelle Reaktionszeit", "Vollständige Ausrüstung", "Erfahrene Techniker", "Faire Nachtpreise"],
+    "Notdienst für die Nacht anfragen",
+    ["Störung und Zugang beschreiben", "Terminbestätigung abwarten", "Nachtzuschlag vorab klären"],
     "night"
   ),
   createService(
     "Notdienst Wochenende",
     "notdienst-wochenende",
     "Notdienst",
-    "Notdienst am Wochenende und Feiertagen",
-    ["Samstag und Sonntag", "Alle Feiertage", "Keine Einschränkungen", "Volle Einsatzbereitschaft", "Schnelle Hilfe"],
+    "Notdienst am Wochenende oder Feiertag anfragen",
+    ["Betroffene Anschlüsse nennen", "Verfügbarkeit erfragen", "Zeitabhängige Zuschläge vorab klären"],
     "weekend"
   ),
   createService(
     "Rohrbruch Notdienst",
     "rohrbruch-notdienst",
     "Notdienst",
-    "Soforthilfe bei Rohrbruch",
-    ["Sofortige Schadenslokalisierung", "Notreparaturen", "Schadensminimierung", "Koordination mit Versicherung", "Folgemaßnahmen"],
+    "Dringenden Rohrschaden melden",
+    ["Wasser- und Abwasserleitung unterscheiden", "Zuständiges Unternehmen klären", "Sanitärreparatur gesondert beauftragen"],
     "burst"
   ),
   createService(
     "Wasserrohrbruch",
     "wasserrohrbruch",
     "Notdienst",
-    "Schnelle Hilfe bei Wasserrohrbruch",
-    ["Sofortige Wasserstopp", "Professionelle Reparatur", "Schadensdokumentation", "Trocknungsberatung", "24/7 verfügbar"],
+    "Anfrage bei vermutetem Wasserrohrbruch",
+    ["Leckage aus sicherem Abstand beschreiben", "Zuständigkeit für Trinkwasserleitungen klären", "Ausführenden Installationsbetrieb bestätigen lassen"],
     "water"
   ),
   createService(
     "Überschwemmung Notdienst",
     "ueberschwemmung-notdienst",
     "Notdienst",
-    "Soforthilfe bei Überschwemmung",
-    ["Schnelle Reaktion", "Wasserabsaugung", "Ursachenbeseitigung", "Trocknungsmaßnahmen", "Schadensminimierung"],
+    "Rückstau oder Wassereintritt melden",
+    ["Überflutete Bereiche meiden", "Bei unmittelbarer Gefahr für Menschen 112 wählen", "Wassereintritt von einem sicheren Ort beschreiben"],
     "flood"
   ),
   createService(
     "Keller überflutet",
     "keller-ueberflutet",
     "Notdienst",
-    "Hilfe bei überfluteten Kellern",
-    ["Sofortige Wasserbeseitigung", "Pumpeneinsatz", "Ursachensuche", "Trocknungsberatung", "24/7 Einsatzbereitschaft"],
+    "Wassereintritt im Keller melden",
+    ["Überfluteten Keller nicht betreten", "Bei unmittelbarer Gefahr für Menschen 112 wählen", "Betroffene Abläufe und Höhe des Wasserstands beschreiben, falls gefahrlos erkennbar"],
     "basement"
   ),
   createService(
     "Rückstau Notdienst",
     "rueckstau-notdienst",
     "Notdienst",
-    "Soforthilfe bei Kanalrückstau",
-    ["Schnelle Beseitigung", "Ursachenforschung", "Rückstauklappe prüfen", "Präventionsberatung", "24/7 verfügbar"],
+    "Kanalrückstau melden",
+    ["Betroffene Anschlüsse nicht weiter nutzen", "Weitere betroffene Etagen nennen", "Zugang und Verfügbarkeit klären"],
     "backflow"
   ),
   createService(
@@ -462,7 +462,7 @@ export const services: Service[] = [
     "toilette-laeuft-ueber",
     "Notdienst",
     "Notdienst bei überlaufender Toilette",
-    ["Sofortige Hilfe", "Hygienische Arbeitsweise", "Schnelle Anfahrt", "Professionelle Ausrüstung", "Faire Preise"],
+    ["Verfügbarkeit anfragen", "Hygienische Arbeitsweise", "Ankunft telefonisch abstimmen", "Professionelle Ausrüstung", "Faire Preise"],
     "overflow"
   ),
   createService(
@@ -470,7 +470,7 @@ export const services: Service[] = [
     "abwasser-tritt-aus",
     "Notdienst",
     "Notdienst bei austretendem Abwasser",
-    ["Schnelle Reaktion", "Hygienemaßnahmen", "Ursachenbeseitigung", "Reinigung", "24/7 Bereitschaft"],
+    ["Termin nach Dringlichkeit abstimmen", "Hygienemaßnahmen", "Ursachenbeseitigung", "Reinigung", "Dringlichkeit melden"],
     "sewage"
   ),
 
@@ -487,8 +487,8 @@ export const services: Service[] = [
     "Dichtheitsprüfung",
     "dichtheitspruefung",
     "Inspektion",
-    "Prüfung der Rohrleitungen auf Dichtheit",
-    ["Normgerechte Prüfung", "Offizielles Protokoll", "Schadensidentifikation", "Beratung bei Mängeln", "Behördenkonforme Dokumentation"],
+    "Dichtheitsprüfung nach Prüfzweck anfragen",
+    ["Anforderung der zuständigen Stelle nennen", "Prüfverfahren und Umfang klären", "Ausführenden Betrieb und erforderliche Nachweise bestätigen lassen"],
     "leak"
   ),
   createService(
@@ -496,14 +496,14 @@ export const services: Service[] = [
     "leckortung",
     "Inspektion",
     "Präzise Ortung von Leckagen",
-    ["Zerstörungsfreie Ortung", "Präzise Lokalisierung", "Verschiedene Verfahren", "Minimale Folgeschäden", "Schnelle Ergebnisse"],
+    ["Geeignetes Ortungsverfahren klären", "Präzise Lokalisierung", "Verschiedene Verfahren", "Minimale Folgeschäden", "Schnelle Ergebnisse"],
     "location"
   ),
   createService(
     "Zustandserfassung",
     "zustandserfassung",
     "Inspektion",
-    "Vollständige Erfassung des Rohrzustands",
+    "Zustand zugänglicher Leitungsabschnitte dokumentieren",
     ["Komplette Systemerfassung", "Detaillierter Bericht", "Fotodokumentation", "Sanierungsplanung", "Kostenschätzung"],
     "report"
   ),
@@ -512,7 +512,7 @@ export const services: Service[] = [
     "rohrortung",
     "Inspektion",
     "Ortung unterirdischer Rohrleitungen",
-    ["Präzise Ortung", "Verschiedene Techniken", "Dokumentation", "Schadensvermeidung", "Schnelle Ergebnisse"],
+    ["Präzise Ortung", "Verschiedene Techniken", "Dokumentation", "Vorschäden berücksichtigen", "Schnelle Ergebnisse"],
     "locate"
   ),
   createService(
@@ -520,7 +520,7 @@ export const services: Service[] = [
     "kanalbefahrung",
     "Inspektion",
     "TV-Befahrung des Kanalsystems",
-    ["Modernste Kameratechnik", "Alle Rohrgrößen", "Detaillierte Dokumentation", "Video-Aufzeichnung", "Expertenanalyse"],
+    ["Kamerabefahrung nach Zugänglichkeit", "Zugänglichen Durchmesser prüfen", "Detaillierte Dokumentation", "Video-Aufzeichnung", "Expertenanalyse"],
     "tvsurvey"
   ),
   createService(
@@ -535,8 +535,8 @@ export const services: Service[] = [
     "Dichtigkeitsprüfung Abwasser",
     "dichtigkeitspruefung-abwasser",
     "Inspektion",
-    "Dichtheitsprüfung von Abwasserleitungen",
-    ["Nach DIN 1986", "Protokollerstellung", "Behördenkonforme Prüfung", "Schadenserkennung", "Sanierungsberatung"],
+    "Prüfung der Abwasserleitung nach Vorgabe anfragen",
+    ["Geforderten Nachweis benennen", "Prüfabschnitt bestimmen", "Ausführung und Protokoll vor Beauftragung abklären"],
     "sewertest"
   ),
 
@@ -545,16 +545,16 @@ export const services: Service[] = [
     "Rohrsanierung",
     "rohrsanierung",
     "Sanierung",
-    "Grabenlose Rohrsanierung",
-    ["Grabenlose Sanierung", "Inliner-Verfahren", "Minimale Beeinträchtigung", "Lange Lebensdauer", "Kostenersparnis"],
+    "Eignung einer grabenlosen Rohrsanierung prüfen",
+    ["Grabenlose Sanierung", "Inliner-Verfahren", "Zugang und Auswirkungen vorab klären", "Materialwahl nach Leitungszustand", "Kostenrahmen abstimmen", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
     "repair"
   ),
   createService(
     "Kanalsanierung",
     "kanalsanierung",
     "Sanierung",
-    "Professionelle Sanierung des Kanalsystems",
-    ["Verschiedene Sanierungsverfahren", "Individuelle Lösungen", "Langzeitgarantie", "Fachgerechte Ausführung", "Dokumentation"],
+    "Mögliche Sanierung des Kanalsystems klären",
+    ["Verschiedene Sanierungsverfahren", "Individuelle Lösungen", "Befund und Leistungsumfang erläutern", "Dokumentation", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
     "construction"
   ),
   createService(
@@ -562,7 +562,7 @@ export const services: Service[] = [
     "inliner-sanierung",
     "Sanierung",
     "Schlauchrelining für Rohrleitungen",
-    ["Rohr-im-Rohr-Verfahren", "Keine Grabungsarbeiten", "Schnelle Durchführung", "50+ Jahre Lebensdauer", "Für alle Rohrtypen"],
+    ["Rohr-im-Rohr-Verfahren", "Grabenlose Option nach Befund", "Material und Einsatzbedingungen prüfen", "Rohrtyp und Zustand prüfen", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
     "liner"
   ),
   createService(
@@ -570,7 +570,7 @@ export const services: Service[] = [
     "partielle-reparatur",
     "Sanierung",
     "Punktuelle Reparatur von Rohrschäden",
-    ["Gezielte Reparatur", "Kostengünstig", "Schnelle Durchführung", "Verschiedene Verfahren", "Für alle Rohrtypen"],
+    ["Gezielte Reparatur", "Verschiedene Verfahren", "Rohrtyp und Zustand prüfen", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
     "partial"
   ),
   createService(
@@ -578,7 +578,7 @@ export const services: Service[] = [
     "kurzliner",
     "Sanierung",
     "Punktuelle Sanierung mit Kurzliner",
-    ["Für lokale Schäden", "Keine Grabung nötig", "Schnelle Aushärtung", "Kosteneffizient", "Langlebig"],
+    ["Für lokale Schäden", "Zugänglichkeit prüfen", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
     "shortliner"
   ),
   createService(
@@ -586,7 +586,7 @@ export const services: Service[] = [
     "schlauchlining",
     "Sanierung",
     "Komplettsanierung mit Schlauchliner",
-    ["Komplette Rohrerneuerung", "Grabenlos", "Für lange Strecken", "Hohe Belastbarkeit", "50+ Jahre Haltbarkeit"],
+    ["Eignung des betroffenen Abschnitts prüfen", "Grabenlos", "Für lange Strecken", "Hohe Belastbarkeit", "Eignung und Materialdaten prüfen", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
     "sliplining"
   ),
   createService(
@@ -594,7 +594,7 @@ export const services: Service[] = [
     "rohrauskleidung",
     "Sanierung",
     "Auskleidung beschädigter Rohre",
-    ["Epoxidharz-Beschichtung", "Für alle Materialien", "Korrosionsschutz", "Lange Haltbarkeit", "Professionelle Ausführung"],
+    ["Epoxidharz-Beschichtung", "Materialeignung prüfen", "Korrosionsschutz", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
     "lining"
   ),
   createService(
@@ -602,7 +602,7 @@ export const services: Service[] = [
     "muffensanierung",
     "Sanierung",
     "Sanierung undichter Rohrverbindungen",
-    ["Abdichtung von Muffen", "Ohne Grabung", "Dauerhafte Lösung", "Schnelle Durchführung", "Kosteneffizient"],
+    ["Abdichtung von Muffen", "Grabenlose Ausführung prüfen", "Nächste Schritte bei erneutem Befund", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
     "joint"
   ),
   createService(
@@ -610,7 +610,7 @@ export const services: Service[] = [
     "rissreparatur",
     "Sanierung",
     "Reparatur von Rohrrissen",
-    ["Präzise Reparatur", "Grabenlos möglich", "Verschiedene Verfahren", "Langlebige Lösung", "Dokumentation"],
+    ["Präzise Reparatur", "Grabenlos möglich", "Verschiedene Verfahren", "Langlebige Lösung", "Dokumentation", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
     "crack"
   ),
   createService(
@@ -618,7 +618,7 @@ export const services: Service[] = [
     "rohrbruch-sanierung",
     "Sanierung",
     "Sanierung nach Rohrbruch",
-    ["Komplette Instandsetzung", "Grabenlose Optionen", "Schnelle Durchführung", "Garantie", "Schadensdokumentation"],
+    ["Komplette Instandsetzung", "Grabenlose Optionen", "Abnahme und Dokumentation", "Schadensdokumentation", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
     "burstsanierung"
   ),
 
@@ -628,7 +628,7 @@ export const services: Service[] = [
     "rohrreinigung-wartung",
     "Wartung",
     "Regelmäßige Wartung der Rohrleitungen",
-    ["Vorbeugende Reinigung", "Wartungsverträge", "Regelmäßige Termine", "Kostenersparnis", "Dokumentation"],
+    ["Vorbeugende Reinigung", "Wartungsverträge", "Regelmäßige Termine", "Kostenrahmen abstimmen", "Dokumentation"],
     "maintenance"
   ),
   createService(
@@ -644,7 +644,7 @@ export const services: Service[] = [
     "wartungsvertrag",
     "Wartung",
     "Individuelle Wartungsverträge",
-    ["Flexible Intervalle", "Fixpreise", "Priorität bei Notfällen", "Dokumentation", "Kostenersparnis"],
+    ["Flexible Intervalle", "Fixpreise", "Priorität bei Notfällen", "Dokumentation", "Kostenrahmen abstimmen"],
     "contract"
   ),
   createService(
@@ -667,8 +667,8 @@ export const services: Service[] = [
     "Fettabscheider Wartung",
     "fettabscheider-wartung",
     "Wartung",
-    "Regelmäßige Fettabscheiderwartung",
-    ["Gesetzeskonforme Wartung", "Dokumentation", "Entsorgung inklusive", "Flexible Intervalle", "Professionelle Ausführung"],
+    "Wartung eines Fettabscheiders anfragen",
+    ["Betriebsbuch und Anlagentyp bereithalten", "Wartung, Entleerung und Prüfung unterscheiden", "Ausführung und Nachweise vorab bestätigen lassen"],
     "greasemaint"
   ),
   createService(
@@ -686,7 +686,7 @@ export const services: Service[] = [
     "industriereinigung",
     "Spezialreinigung",
     "Rohrreinigung für Industriebetriebe",
-    ["Große Rohrdurchmesser", "Spezialausrüstung", "Flexible Termine", "Minimale Produktionsunterbrechung", "Professionelle Dokumentation"],
+    ["Große Rohrdurchmesser", "Spezialausrüstung", "Flexible Termine", "Auswirkungen auf die Produktion abstimmen", "Professionelle Dokumentation"],
     "industry"
   ),
   createService(
@@ -702,7 +702,7 @@ export const services: Service[] = [
     "hotel-rohrreinigung",
     "Spezialreinigung",
     "Rohrreinigung für Hotels",
-    ["Diskrete Durchführung", "Minimale Störung", "Schnelle Bearbeitung", "24/7 verfügbar", "Professioneller Service"],
+    ["Diskrete Durchführung", "Zugang mit dem Betrieb abstimmen", "Schnelle Bearbeitung", "Termin nach Verfügbarkeit", "Professioneller Service"],
     "hotel"
   ),
   createService(
@@ -710,7 +710,7 @@ export const services: Service[] = [
     "krankenhaus-rohrreinigung",
     "Spezialreinigung",
     "Rohrreinigung für Krankenhäuser",
-    ["Höchste Hygienestandards", "Diskrete Durchführung", "Flexible Termine", "Schnelle Reaktionszeit", "Dokumentation"],
+    ["Hygienevorgaben des Objekts klären", "Diskrete Durchführung", "Flexible Termine", "Einsatzfenster abstimmen", "Dokumentation"],
     "hospital"
   ),
   createService(
@@ -734,23 +734,23 @@ export const services: Service[] = [
     "altenheim-rohrreinigung",
     "Spezialreinigung",
     "Rohrreinigung für Altenheime",
-    ["Sensible Durchführung", "Minimale Störung", "Höchste Hygienestandards", "Flexible Termine", "Professioneller Service"],
+    ["Sensible Durchführung", "Zugang mit dem Betrieb abstimmen", "Hygienevorgaben des Objekts klären", "Flexible Termine", "Professioneller Service"],
     "elderly"
   ),
   createService(
     "Tankstelle Rohrreinigung",
     "tankstelle-rohrreinigung",
     "Spezialreinigung",
-    "Rohrreinigung für Tankstellen",
-    ["Ölabscheider Reinigung", "Schnelle Durchführung", "Außerhalb der Geschäftszeiten", "Dokumentation", "Professionelle Entsorgung"],
+    "Abflussreinigung auf Tankstellengeländen anfragen",
+    ["Zugang und betriebliche Freigabe klären", "Arbeiten am Abscheider gesondert prüfen", "Ausführung und Entsorgungsnachweise vereinbaren"],
     "gasstation"
   ),
   createService(
     "Autowerkstatt Rohrreinigung",
     "autowerkstatt-rohrreinigung",
     "Spezialreinigung",
-    "Rohrreinigung für Autowerkstätten",
-    ["Ölabscheider Wartung", "Fettentfernung", "Flexible Termine", "Wartungsverträge", "Professioneller Service"],
+    "Entwässerung einer Autowerkstatt prüfen lassen",
+    ["Betroffene Leitung und Abscheidertyp nennen", "Wartung und Entsorgung mit dem zuständigen Betrieb klären", "Zugang und Dokumentation vereinbaren"],
     "workshop"
   ),
   createService(
@@ -758,7 +758,7 @@ export const services: Service[] = [
     "supermarkt-rohrreinigung",
     "Spezialreinigung",
     "Rohrreinigung für Supermärkte",
-    ["Außerhalb der Öffnungszeiten", "Schnelle Durchführung", "Alle Abflusssysteme", "Wartungsverträge", "Faire Preise"],
+    ["Außerhalb der Öffnungszeiten", "Schnelle Durchführung", "Betroffenes Abflusssystem bestimmen", "Wartungsverträge", "Faire Preise"],
     "supermarket"
   ),
 ];

@@ -14,7 +14,7 @@ import VideoShowcase from "@/components/home/VideoShowcase";
 import Gallery from "@/components/home/Gallery";
 import CTASection from "@/components/home/CTASection";
 import EmergencyGuide from "@/components/home/EmergencyGuide";
-import { company, testimonials } from "@/data/company";
+import { company } from "@/data/company";
 
 export const metadata: Metadata = { alternates: { canonical: "https://rohrreinigung-kraft.de/" } };
 
@@ -29,7 +29,7 @@ const jsonLd = {
   url: "https://rohrreinigung-kraft.de",
   logo: "https://rohrreinigung-kraft.de/logo.png",
   image: [
-    "https://rohrreinigung-kraft.de/og-image.jpg",
+    "https://rohrreinigung-kraft.de/work/kamerabefahrung.jpg",
     "https://rohrreinigung-kraft.de/logo.png"
   ],
   telephone: company.contact.phone,
@@ -46,48 +46,14 @@ const jsonLd = {
 
   areaServed: serviceAreaSchema,
 
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "00:00",
-      closes: "23:59",
-    }
-  ],
-
-  priceRange: "€€",
   currenciesAccepted: "EUR",
-  paymentAccepted: "Cash, Credit Card, EC-Karte, Rechnung",
-
-  knowsLanguage: ["de", "en"],
-
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      telephone: company.contact.phone,
-      contactType: "customer service",
-      areaServed: "DE",
-      availableLanguage: ["German", "English"],
-      hoursAvailable: {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: "00:00",
-        closes: "23:59"
-      }
-    },
-    {
-      "@type": "ContactPoint",
-      telephone: company.contact.phone,
-      contactType: "emergency",
-      areaServed: "DE",
-      availableLanguage: ["German", "English"]
-    }
-  ],
-
-  sameAs: [
-    "https://g.page/rohrreinigung-kraft",
-    "https://www.gelbeseiten.de/gsbiz/57c4739e-9c15-49d8-9a90-eca1cb4fdc82"
-  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: company.contact.phone,
+    contactType: "customer service",
+    areaServed: serviceAreaSchema,
+  },
+  sameAs: [company.googleReviewsUrl, company.socialLinks.gelbeSeiten],
 
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -98,7 +64,7 @@ const jsonLd = {
         itemOffered: {
           "@type": "Service",
           name: "Rohrreinigung",
-          description: "Professionelle Beseitigung von Rohrverstopfungen aller Art",
+          description: "Reinigung verstopfter Rohrleitungen",
           url: "https://rohrreinigung-kraft.de/service/rohrreinigung"
         },
         priceSpecification: {
@@ -126,7 +92,7 @@ const jsonLd = {
         itemOffered: {
           "@type": "Service",
           name: "Toilette verstopft",
-          description: "Schnelle Soforthilfe bei verstopfter Toilette",
+          description: "Reinigung bei verstopfter Toilette",
           url: "https://rohrreinigung-kraft.de/service/toilette-verstopft"
         },
         priceSpecification: {
@@ -139,8 +105,8 @@ const jsonLd = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Notdienst 24/7",
-          description: "Rund um die Uhr erreichbar für Notfälle - auch nachts und am Wochenende",
+          name: "Rohrreinigungsnotdienst",
+          description: "Einsatz bei akutem Rückstau nach telefonischer Abstimmung",
           url: "https://rohrreinigung-kraft.de/service/rohrreinigung-notdienst"
         },
         priceSpecification: {
@@ -180,16 +146,6 @@ const jsonLd = {
     ],
   },
 
-  slogan: "Rohrreinigung für Nürnberg und Umgebung - 24/7 Notdienstaufnahme",
-
-  foundingDate: "2014",
-
-  numberOfEmployees: {
-    "@type": "QuantitativeValue",
-    minValue: "2",
-    maxValue: "5"
-  },
-
   isPartOf: {
     "@type": "AdministrativeArea",
     name: "Mittelfranken",
@@ -207,7 +163,7 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      {/* Main Business Schema with Reviews - Single unified schema */}
+      {/* Service catalogue for the business identified in the layout */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

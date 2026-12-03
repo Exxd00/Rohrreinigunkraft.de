@@ -99,19 +99,8 @@ export default function CallConfirmModal({
 
             {/* Subtitle */}
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-              Unser Team ist jetzt erreichbar
+              Verfügbarkeit und Termin klären Sie telefonisch.
             </p>
-
-            {/* Availability */}
-            <div className="flex items-center justify-center gap-2 mb-4 text-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-              </span>
-              <span className="text-green-600 dark:text-green-400 font-medium">
-                24/7 erreichbar
-              </span>
-            </div>
 
             {/* Buttons */}
             <div className="space-y-2">
@@ -140,7 +129,7 @@ export default function CallConfirmModal({
             {/* Phone Number */}
             <div className="mb-4 pt-2">
               <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">
-                Sie werden verbunden mit:
+                Rufnummer für Ihre Anfrage
               </p>
               <div className="text-2xl font-bold text-primary dark:text-[#3AB0FF]">
                 {company.contact.phoneDisplay}
@@ -164,7 +153,7 @@ export default function CallConfirmModal({
               <div className="flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 text-orange-500 shrink-0" />
                 <span className="text-sm text-gray-700 dark:text-gray-300">
-                  24/7 Notdienst
+                  Notdiensteinsatz anfragen
                 </span>
               </div>
             </div>

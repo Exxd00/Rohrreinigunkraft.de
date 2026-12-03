@@ -36,7 +36,7 @@ const quickServices = [
   { name: "Rohrreinigung", slug: "rohrreinigung" },
   { name: "Kanalreinigung", slug: "kanalreinigung" },
   { name: "Abflussreinigung", slug: "abflussreinigung" },
-  { name: "Notdienst 24/7", slug: "rohrreinigung-notdienst" },
+  { name: "Notdienst", slug: "rohrreinigung-notdienst" },
   { name: "TV-Inspektion", slug: "kamera-inspektion" },
 ];
 const darkHeroPages = ["/", "/service", "/preise", "/hausverwaltung", "/faq"];
@@ -245,7 +245,7 @@ export default function Header() {
                         Jetzt anrufen
                       </Button>
                       <p className="mt-2 text-center text-xs text-slate-600 dark:text-slate-400">
-                        24/7 telefonische Notdienstaufnahme
+                        Verfügbarkeit telefonisch klären
                       </p>
                     </div>
                   </div>

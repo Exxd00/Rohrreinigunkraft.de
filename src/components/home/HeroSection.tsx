@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Phone,
   CheckCircle,
-  Star,
   MapPin,
   Shield,
   Clock,
@@ -41,19 +40,6 @@ export default function HeroSection() {
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto">
-
-            {/* Availability Badge */}
-            <div className="flex justify-center mb-4">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/20 border border-emerald-500/30 rounded-full">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span className="text-sm font-medium text-emerald-300">
-                  24/7 telefonisch erreichbar
-                </span>
-              </div>
-            </div>
 
             {/* MAIN HEADLINE - Differentiating */}
             <div className="text-center mb-6">
@@ -124,19 +110,6 @@ export default function HeroSection() {
 
             {/* TRUST INDICATORS */}
             <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8 mb-8">
-              <div className="flex items-center gap-2">
-                <div className="flex">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className="w-4 h-4 md:w-5 md:h-5 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <span className="text-white font-semibold text-sm md:text-base">
-                  {company.rating.displayText}
-                </span>
-                <span className="text-white/60 text-xs md:text-sm">
-                  ({company.rating.reviewCount} Bewertungen)
-                </span>
-              </div>
               <div className="flex items-center gap-2 text-white/80">
                 <MapPin className="w-4 h-4 text-primary" />
                 <span className="text-sm">Nürnberg • Fürth • Erlangen • Umgebung</span>

@@ -4,6 +4,7 @@ import { postCustomerEventToSheet } from "@/lib/customer-events-sheet";
 const GOOGLE_SHEETS_WEBHOOK_URL = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
 
 interface PhoneEventData {
+  measurementConsent?: boolean;
   eventType: "direct_call_click" | "call_confirmed";
   eventId?: string;
   source?: string;
@@ -26,6 +27,9 @@ const clean = (value: unknown, maxLength = 240) =>
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as PhoneEventData;
+    if (body.measurementConsent !== true) {
+      return NextResponse.json({ success: true, recorded: false });
+    }
 
     if (
       body.eventType !== "direct_call_click" &&

@@ -6,7 +6,7 @@ Professionelle Rohrreinigung & Kanalreinigung in Mittelfranken.
 
 ## Über das Projekt
 
-Rohrreinigung Kraft ist ein lokaler Fachbetrieb für Rohrreinigung und Kanalreinigung in Mittelfranken. Das Servicegebiet umfasst Nürnberg und einen Umkreis von 60 km.
+Die Website beschreibt Rohr- und Kanalreinigung in Nürnberg und Umgebung.
 
 ### Hauptstädte
 
@@ -16,7 +16,7 @@ Rohrreinigung Kraft ist ein lokaler Fachbetrieb für Rohrreinigung und Kanalrein
 
 ### Servicegebiet
 
-60 km Umkreis von Nürnberg, inkl. Schwabach, Roth, Ansbach, Forchheim, Neumarkt i.d.OPf. und viele weitere Städte.
+Die Ortsseiten verwenden einen geografischen Radius von 30 km um Nürnberg Hauptbahnhof. Die konkrete Einsatzadresse wird vor der Zusage geprüft. Die Abdeckung ist in `src/data/service-area.ts` definiert.
 
 ## Technologie
 
@@ -46,8 +46,4 @@ bun run build
 
 ## Google Ads
 
-Die Google Ads Kampagnen-Dateien befinden sich im Ordner `google_ads_editor/` und sind für den Import in Google Ads Editor vorbereitet:
-
-- Targeting: Nürnberg + 60 km Umkreis
-- Fokus: Mittelfranken
-- Kampagnen: Notdienst, Rohrreinigung Nürnberg, Fürth/Erlangen, High-Value Services
+Die Berichte unter `/admin/google-ads` betreffen das Nürnberger Kundenkonto. Anzeigen, geografische Ausrichtung und Budgets werden im Google-Ads-Konto verwaltet. Änderungen an den Ortsseiten ändern diese Einstellungen nicht.

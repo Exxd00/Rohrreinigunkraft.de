@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -18,18 +18,26 @@ import { trackThankYouPage, trackPhoneClick } from "@/lib/tracking";
 export default function ThankYouPage() {
   const router = useRouter();
   const [isValid, setIsValid] = useState(false);
+  const checked = useRef(false);
 
   useEffect(() => {
+    if (checked.current) return;
+    checked.current = true;
     // Check if user came from form submission
-    const formSubmitted = sessionStorage.getItem("form_submitted");
+    let formSubmitted: string | null;
+    try {
+      formSubmitted = sessionStorage.getItem("form_submitted");
+    } catch {
+      router.replace("/");
+      return;
+    }
 
     if (formSubmitted === "true") {
       setIsValid(true);
       const eventId =
         sessionStorage.getItem("kraft_form_event_id") || undefined;
-      if (sessionStorage.getItem("kraft_thank_you_tracked") !== eventId) {
+      if (eventId) {
         trackThankYouPage(eventId);
-        sessionStorage.setItem("kraft_thank_you_tracked", eventId || "tracked");
       }
       // Clear the flag after successful access
       sessionStorage.removeItem("form_submitted");
@@ -139,7 +147,7 @@ export default function ThankYouPage() {
                     Dringender Notfall?
                   </p>
                   <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
-                    Rufen Sie uns direkt an für sofortige Hilfe
+                    Klären Sie dringende Fragen telefonisch
                   </p>
                   <a
                     href={`tel:${company.contact.phone}`}
@@ -182,7 +190,7 @@ export default function ThankYouPage() {
 
         {/* Footer */}
         <p className="text-center text-sm text-gray-500 dark:text-gray-400 mt-6">
-          {company.name} &middot; 24/7 Notdienst in Mittelfranken
+          {company.name} &middot; Rohrreinigung in Nürnberg und Umgebung
         </p>
       </div>
     </main>

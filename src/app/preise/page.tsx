@@ -1,5 +1,5 @@
 import TrackedPhoneLink from "@/components/ui/tracked-phone-link";
-import { assessmentPricingText } from "@/data/assessment-pricing";
+import { assessmentPricingText, consumerPriceText, declinedCleaningText, emergencyPricing, travelFeeText } from "@/data/assessment-pricing";
 
 import VideoShowcase from "@/components/home/VideoShowcase";
 import { Metadata } from "next";
@@ -29,13 +29,13 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/data/company";
-import { packages, getPrivatePackages, getB2BPackages } from "@/data/packages";
+import { getPrivatePackages } from "@/data/packages";
 import { guaranteesBefore, guaranteesDuring, guaranteesAfter, guaranteeSummary } from "@/data/guarantees";
 import { getFAQForPage } from "@/data/faq-database";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://rohrreinigung-kraft.de/preise" },
-  title: "Rohrreinigung Preise | Festpreis BEVOR wir anfangen | Keine Überraschungen",
+  title: "Rohrreinigung Nürnberg | Preise und Leistungsumfang",
   description: "Einfache Rohrreinigung ab 79 €. Die erste Einschätzung vor Ort ist kostenlos. Den Preis der vereinbarten Arbeiten erfahren Sie vor der Beauftragung.",
 };
 
@@ -63,18 +63,11 @@ const colorMap: Record<string, { bg: string; text: string; border: string }> = {
   orange: { bg: "bg-orange-100 dark:bg-orange-900/30", text: "text-orange-600", border: "border-orange-500" },
 };
 
-const emergencyPricing = {
-  evening: { time: "18-22 Uhr", surcharge: 20 },
-  night: { time: "22-6 Uhr", surcharge: 40 },
-  weekend: { time: "Wochenende/Feiertag", surcharge: 30 }
-};
-
 // Get FAQs for this page
 const pageFAQ = getFAQForPage("preise").slice(0, 8);
 
 export default function PreisePage() {
   const privatePackages = getPrivatePackages();
-  const b2bPackages = getB2BPackages();
 
   return (
     <>
@@ -93,33 +86,14 @@ export default function PreisePage() {
               Was kostet Rohrreinigung?
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-400">
-                Erst den Preis kennen. Dann entscheiden.
+                Preis vor der Beauftragung klären.
               </span>
             </h1>
             <p className="text-lg text-white/80 mb-6 max-w-2xl mx-auto">
-              Die Preise unten geben Ihnen eine erste Orientierung. Nach Prüfung der Ursache
+              {consumerPriceText} Nach Prüfung der Ursache
               nennen wir den <strong className="text-white">Preis für die vereinbarte Arbeit</strong>.
-              Anfahrt und mögliche Zuschläge besprechen wir vorab. <a href="#kosten-4" className="text-white underline underline-offset-2">Was kostet die Anfahrt?</a>
+              {travelFeeText} <a href="#kosten-4" className="text-white underline underline-offset-2">Konditionen vor dem Termin</a>
             </p>
-
-            {/* The Promise */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-8 max-w-xl mx-auto">
-              <p className="text-sm text-white/60 mb-3">Unser Versprechen:</p>
-              <div className="grid grid-cols-3 gap-4 text-center">
-                <div>
-                  <div className="text-2xl font-bold text-primary">0€</div>
-                  <p className="text-xs text-white/70">Ersteinschätzung vor Ort</p>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-emerald-400">100%</div>
-                  <p className="text-xs text-white/70">Festpreis vorab</p>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-white">0</div>
-                  <p className="text-xs text-white/70">Versteckte Kosten</p>
-                </div>
-              </div>
-            </div>
 
             {/* Trust Badges */}
             <div className="flex flex-wrap justify-center gap-3">
@@ -228,7 +202,7 @@ export default function PreisePage() {
                         <span className="text-3xl font-black text-gray-900 dark:text-white">{pkg.priceFrom}€</span>
                       </div>
                       <p className="text-xs text-gray-500">
-                        Typisch: {pkg.priceTypical}€
+                        Orientierungswert: {pkg.priceTypical} €
                       </p>
                     </div>
 
@@ -245,13 +219,13 @@ export default function PreisePage() {
                     <div className={`flex items-center gap-2 text-xs p-2 rounded-lg mb-4 ${colors.bg}`}>
                       <Shield className={`w-3 h-3 ${colors.text}`} />
                       <span className={`font-medium ${colors.text}`}>
-                        {pkg.guarantee.duration} Garantie
+                        {pkg.outcome}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-4">
                       <Clock className="w-3 h-3" />
-                      <span>Dauer: {pkg.duration}</span>
+                      <span>Zeitbedarf als Orientierung: {pkg.duration}</span>
                     </div>
 
                     <TrackedPhoneLink source={`pricing_package_${pkg.id}`} href={`tel:${company.contact.phone}`}>
@@ -283,10 +257,10 @@ export default function PreisePage() {
               </div>
               <div className="flex-1">
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                  Notdienst-Zuschläge – AM TELEFON genannt
+                  Zeitabhängige Notdienst-Zuschläge
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                  Nachts oder am Wochenende? Der Zuschlag wird VOR der Anfahrt am Telefon genannt – keine Überraschung vor Ort.
+                  Wenn Zeiträume zusammenfallen, bestätigen wir vor der Terminvereinbarung den für Ihren Besuch geltenden Gesamtzuschlag.
                 </p>
                 <div className="grid grid-cols-3 gap-3">
                   <div className="text-center p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
@@ -317,10 +291,10 @@ export default function PreisePage() {
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
-                Unsere Garantien – in jeder Phase
+                Was Sie vor und nach dem Auftrag erfahren
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
-                Wir geben Ihnen Sicherheit: Vor, während und nach der Arbeit.
+                Vom ersten Termin bis zur Rückfrage zum Einsatz.
               </p>
             </div>
 
@@ -409,43 +383,36 @@ export default function PreisePage() {
                     Warum kein fixer Preis auf der Website?
                   </h2>
                   <p className="text-gray-600 dark:text-gray-400">
-                    Weil jede Verstopfung anders ist – und wir Sie nicht belügen wollen.
+                    Zugang, Rohrmaterial und die Lage der Verstopfung bestimmen den Aufwand.
                   </p>
                 </div>
               </div>
 
               <div className="space-y-4 text-gray-700 dark:text-gray-300">
                 <p>
-                  <strong>Beispiel 1:</strong> Eine Toilette mit Feuchttuch-Problem ist in <strong>15 Minuten</strong> gelöst. Kosten: ca. 85€.
-                </p>
-                <p>
-                  <strong>Beispiel 2:</strong> Eine tiefsitzende Wurzelverstopfung braucht Spezialequipment und <strong>2 Stunden</strong>. Kosten: ca. 380€.
-                </p>
-                <p>
-                  Einen fixen Preis zu nennen wäre entweder <strong>zu teuer für Sie</strong> (bei einfachen Fällen)
-                  oder <strong>unrealistisch für uns</strong> (bei komplexen).
+                  Bei einem einzelnen, gut erreichbaren Ablauf kann eine mechanische Reinigung ausreichen. Sind mehrere Abläufe betroffen, kann eine weiterführende Untersuchung sinnvoll sein. Sie entscheiden auf Grundlage des Befunds und des Angebots.
                 </p>
 
                 <div className="bg-emerald-50 dark:bg-emerald-900/20 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 mt-6">
                   <h4 className="font-bold text-emerald-800 dark:text-emerald-300 mb-2">
-                    Unser Weg – fair für beide Seiten:
+                    So erhalten Sie Ihr Angebot
                   </h4>
                   <ol className="space-y-2 text-emerald-700 dark:text-emerald-400">
                     <li className="flex items-start gap-2">
                       <span className="font-bold">1.</span>
-                      <span>Wir kommen und schauen uns das Problem an <strong>(kostet Sie: 0€)</strong></span>
+                      <span>Wir stimmen die Besuchskonditionen mit Ihnen ab und beurteilen vor Ort den betroffenen Ablauf.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="font-bold">2.</span>
-                      <span>Wir erklären, was wir tun müssen <strong>(Sie verstehen es)</strong></span>
+                      <span>Wir erläutern die Arbeit am betroffenen Abschnitt und mögliche Alternativen.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="font-bold">3.</span>
-                      <span>Wir nennen den <strong>EXAKTEN Festpreis</strong> (nicht "ab" oder "ca.")</span>
+                      <span>Sie erfahren den <strong>Gesamtpreis für die vereinbarte Reinigung</strong>.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="font-bold">4.</span>
-                      <span>Sie entscheiden, ob Sie die Reinigung beauftragen. Bei einer Absage fällt nur die vorher vereinbarte Anfahrtspauschale an.</span>
+                      <span>{declinedCleaningText}</span>
                     </li>
                   </ol>
                 </div>
@@ -468,8 +435,8 @@ export default function PreisePage() {
                   Hausverwaltung, WEG oder Gewerbe?
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Rahmenverträge mit 10% Rabatt, Prioritäts-Notdienst, Sammelrechnung.
-                  Wartung ab 29€/Einheit/Monat → bis zu 80% weniger Notfälle.
+                  Für mehrere Einheiten lassen sich Wartungsumfang, Einsatzzeiten und Abrechnung im Rahmenangebot vereinbaren.
+                  Wartung ab 29 € pro Einheit und Monat. Die Konditionen für Geschäftskunden stehen im individuellen Angebot.
                 </p>
               </div>
               <Link href="/hausverwaltung">
@@ -534,7 +501,6 @@ export default function PreisePage() {
           </h2>
           <p className="mb-6 opacity-90 max-w-xl mx-auto">
             Rufen Sie an. Nach der <strong>kostenlosen Ersteinschätzung</strong> nennen wir Ihnen den Preis für die vereinbarten Arbeiten.
-            Ersteinschätzung unverbindlich
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <TrackedPhoneLink source="pricing_bottom_cta" href={`tel:${company.contact.phone}`}>
@@ -565,7 +531,7 @@ export default function PreisePage() {
               "name": faq.question,
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": faq.fullAnswer
+                "text": `${faq.shortAnswer} ${faq.fullAnswer}`
               }
             }))
           })

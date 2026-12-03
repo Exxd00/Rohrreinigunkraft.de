@@ -27,12 +27,7 @@ export interface Package {
   includes: string[];
   notIncluded: string[];
 
-  // الضمان
-  guarantee: {
-    type: "standard" | "premium" | "business";
-    duration: string;
-    description: string;
-  };
+  outcome: string;
 
   // الوقت
   duration: string;
@@ -48,15 +43,14 @@ export interface Package {
 
   // الربط
   linkedServices: string[];
-  linkedGuarantees: string[];
 }
 
 export const packages: Package[] = [
-  // 1. Notfall-Soforthilfe - للطوارئ
+  // 1. Notdiensteinsatz - للطوارئ
   {
     id: "notfall",
     slug: "notfall-soforthilfe",
-    name: "Notfall-Soforthilfe",
+    name: "Notdiensteinsatz",
     subtitle: "Wenn es jetzt sein muss",
     icon: "Zap",
     color: "red",
@@ -76,11 +70,10 @@ export const packages: Package[] = [
     pricingNote: "Nachts +40€, Wochenende +30€ – wird AM TELEFON gesagt",
 
     includes: [
-      "Ankunft telefonisch abstimmen",
-      "Sofortige Problemlösung",
-      "Alle nötigen Werkzeuge dabei",
-      "Saubere Arbeitsweise",
-      "24h telefonische Nachbetreuung"
+      "Dringlichkeit und Termin abstimmen",
+      "Betroffene Anschlüsse eingrenzen",
+      "Reinigungsverfahren nach Befund wählen",
+      "Ergebnis mit Ihnen besprechen"
     ],
     notIncluded: [
       "Kamera-Inspektion (optional +50€)",
@@ -88,24 +81,19 @@ export const packages: Package[] = [
       "Präventionsberatung"
     ],
 
-    guarantee: {
-      type: "standard",
-      duration: "24 Stunden",
-      description: "Kommt das Problem in 24h wieder, kommen wir kostenlos zurück"
-    },
+    outcome: "Sie erfahren, welcher Anschluss bearbeitet wurde.",
 
     duration: "20-60 Min",
     responseTime: "Nach Vereinbarung",
 
     popular: false,
-    badge: "24/7",
+    badge: "Dringender Einsatz",
     cta: {
       text: "Jetzt Notdienst rufen",
       urgency: "Verfügbarkeit telefonisch klären"
     },
 
-    linkedServices: ["rohrreinigung-notdienst", "toilette-verstopft", "toilette-laeuft-ueber", "keller-ueberflutet"],
-    linkedGuarantees: ["diagnose-kostenlos", "festpreis-vorab", "nachbetreuung-24h"]
+    linkedServices: ["rohrreinigung-notdienst", "toilette-verstopft", "toilette-laeuft-ueber", "keller-ueberflutet"]
   },
 
   // 2. Diagnose-Paket - للتشخيص
@@ -137,18 +125,14 @@ export const packages: Package[] = [
       "Foto-/Video-Dokumentation (per E-Mail)",
       "Schriftlicher Befundbericht",
       "Klare Handlungsempfehlung",
-      "Kostenvoranschlag für weitere Schritte"
+      "Weitere Schritte nach Befund"
     ],
     notIncluded: [
       "Reinigung (kann sofort dazu gebucht werden)",
       "Reparatur/Sanierung"
     ],
 
-    guarantee: {
-      type: "standard",
-      duration: "Dauerhaft",
-      description: "Die Dokumentation gehört Ihnen – für Versicherung, Vermieter, Eigentümerversammlung"
-    },
+    outcome: "Schriftlicher Befundbericht für Ihre Unterlagen.",
 
     duration: "30-60 Min",
 
@@ -159,8 +143,7 @@ export const packages: Package[] = [
       urgency: "Termin telefonisch abstimmen"
     },
 
-    linkedServices: ["kamera-inspektion", "kanalinspektion", "dichtheitspruefung", "leckortung"],
-    linkedGuarantees: ["diagnose-kostenlos", "dokumentation-inklusive", "keine-versteckten-kosten"]
+    linkedServices: ["kamera-inspektion", "kanalinspektion", "dichtheitspruefung", "leckortung"]
   },
 
   // 3. Standard-Reinigung - للمشاكل البسيطة
@@ -196,25 +179,20 @@ export const packages: Package[] = [
     notIncluded: [
       "Kamera-Inspektion (+50€)",
       "Schriftliche Dokumentation (+20€)",
-      "Längere Garantie"
+      "Weiterführende Diagnostik nach Vereinbarung"
     ],
 
-    guarantee: {
-      type: "standard",
-      duration: "7 Tage",
-      description: "Kommt das gleiche Problem in 7 Tagen wieder, kommen wir kostenlos zurück"
-    },
+    outcome: "Der bearbeitete Ablauf wird zum Abschluss geprüft.",
 
     duration: "20-45 Min",
 
     popular: false,
     cta: {
       text: "Termin vereinbaren",
-      urgency: "Meist noch heute möglich"
+      urgency: "Termin nach Vereinbarung"
     },
 
-    linkedServices: ["abflussreinigung", "waschbecken-verstopft", "dusche-verstopft", "badewanne-verstopft"],
-    linkedGuarantees: ["diagnose-kostenlos", "festpreis-vorab", "garantie-7-tage"]
+    linkedServices: ["abflussreinigung", "waschbecken-verstopft", "dusche-verstopft", "badewanne-verstopft"]
   },
 
   // 4. Komplett-Lösung - الأكثر شعبية
@@ -238,7 +216,7 @@ export const packages: Package[] = [
 
     priceFrom: 249,
     priceTypical: "320-450",
-    pricingNote: "Alles inklusive – keine Überraschungen",
+    pricingNote: "Leistungsumfang vor Arbeitsbeginn",
 
     includes: [
       "Alles aus Standard-Reinigung",
@@ -247,37 +225,32 @@ export const packages: Package[] = [
       "Ursachenanalyse: WARUM ist es passiert?",
       "Schriftlicher Bericht mit Fotos",
       "Präventions-Empfehlung: Wie verhindern?",
-      "30 Tage Nachbetreuung bei Fragen"
+      "Rückfragen zum dokumentierten Befund"
     ],
     notIncluded: [
-      "Sanierung/Reparatur (separates Angebot mit 10% Rabatt)"
+      "Sanierung oder Reparatur nach gesondertem Angebot"
     ],
 
-    guarantee: {
-      type: "premium",
-      duration: "30 Tage",
-      description: "Volle 30-Tage-Garantie: Kommt das Problem wieder, ist der nächste Einsatz kostenlos"
-    },
+    outcome: "Sie erhalten einen Bericht zum untersuchten Abschnitt.",
 
     duration: "60-120 Min",
 
     popular: true,
-    badge: "Meistgewählt",
+    badge: "Mit Befundbericht",
     cta: {
       text: "Komplett-Lösung buchen",
-      urgency: "Einmal richtig – dann ist Ruhe"
+      urgency: "Umfang und Preis vorab klären"
     },
 
-    linkedServices: ["rohrreinigung", "kanalreinigung", "toilette-verstopft", "grundleitung-verstopft"],
-    linkedGuarantees: ["diagnose-kostenlos", "festpreis-vorab", "garantie-30-tage", "nachbetreuung-30-tage"]
+    linkedServices: ["rohrreinigung", "kanalreinigung", "toilette-verstopft", "grundleitung-verstopft"]
   },
 
-  // 5. Wiederkehrend-Schutz - للمشاكل المتكررة
+  // 5. Reinigung bei wiederkehrenden Störungen - للمشاكل المتكررة
   {
     id: "wiederkehrend",
     slug: "wiederkehrend-schutz",
     name: "Wiederkehrend-Schutz",
-    subtitle: "Schluss mit 'schon wieder'",
+    subtitle: "Ursachen eingrenzen",
     icon: "RefreshCw",
     color: "purple",
 
@@ -293,38 +266,30 @@ export const packages: Package[] = [
 
     priceFrom: 349,
     priceTypical: "400-600",
-    pricingNote: "Inklusive Ursachenbeseitigung",
+    pricingNote: "Reinigung und Prüfung nach Befund",
 
     includes: [
-      "Alles aus Komplett-Lösung",
-      "Tiefendiagnose: Wo genau ist die Ursache?",
-      "Ursachenbeseitigung (Wurzeln, Ablagerungen, etc.)",
-      "Hochdruck-Spülung der gesamten Leitung",
-      "Sanierungsempfehlung falls nötig",
-      "Nachkontrolle nach 3 Monaten (kostenlos)",
-      "90 Tage Vollgarantie"
+      "Kamerabefahrung des zugänglichen Abschnitts",
+      "Befund und mögliche Ursachen besprechen",
+      "Geeignete Reinigung vereinbaren",
+      "Weiteren Prüfbedarf dokumentieren"
     ],
     notIncluded: [
       "Komplettsanierung (separates Angebot)"
     ],
 
-    guarantee: {
-      type: "premium",
-      duration: "90 Tage",
-      description: "90 Tage Vollgarantie: Kommt es wieder, zahlen Sie NICHTS für den nächsten Einsatz + kostenlose Nachkontrolle"
-    },
+    outcome: "Weitere Maßnahmen richten sich nach dem dokumentierten Befund.",
 
     duration: "90-180 Min",
 
     popular: false,
-    badge: "90-Tage-Garantie",
+    badge: "Bei wiederkehrenden Störungen",
     cta: {
-      text: "Endlich Ruhe haben",
-      urgency: "Schluss mit 'schon wieder'"
+      text: "Prüfung anfragen",
+      urgency: "Befund und nächste Schritte klären"
     },
 
-    linkedServices: ["wurzelentfernung", "kanalreinigung", "rohrsanierung", "grundleitung-verstopft"],
-    linkedGuarantees: ["garantie-90-tage", "nachkontrolle-kostenlos", "ursachen-beseitigung"]
+    linkedServices: ["wurzelentfernung", "kanalreinigung", "rohrsanierung", "grundleitung-verstopft"]
   },
 
   // 6. Hausverwaltung-Paket
@@ -347,27 +312,20 @@ export const packages: Package[] = [
     ],
 
     priceFrom: 0, // Rahmenvertrag
-    priceTypical: "-10% auf alles",
+    priceTypical: "Nach Angebot",
     pricingNote: "Rahmenvertrag mit Festkonditionen",
 
     includes: [
-      "Prioritäts-Notdienst nach Vereinbarung",
-      "10% Rabatt auf alle Einsätze",
-      "Persönlicher Ansprechpartner",
-      "Dokumentation für WEG-Versammlungen",
-      "Monatliche Sammelrechnung",
-      "Direkte Techniker-Hotline",
-      "Kostenlose jährliche Inspektion pro Objekt"
+      "Objekte und Kontaktpersonen festlegen",
+      "Einsatzzeiten und Freigabewege vereinbaren",
+      "Dokumentation für die Verwaltung abstimmen",
+      "Abrechnung pro Objekt vereinbaren"
     ],
     notIncluded: [
       "Wartungsverträge (separat ab 29€/Einheit)"
     ],
 
-    guarantee: {
-      type: "business",
-      duration: "Dauerhaft",
-      description: "Ein Ansprechpartner, dokumentierte Arbeit, Priorität bei Notfällen"
-    },
+    outcome: "Die Konditionen stehen im Rahmenangebot.",
 
     duration: "Je nach Einsatz",
     responseTime: "Nach Vereinbarung",
@@ -376,11 +334,10 @@ export const packages: Package[] = [
     badge: "B2B",
     cta: {
       text: "Rahmenvertrag anfragen",
-      urgency: "Angebot in 24h"
+      urgency: "Objektliste und Anforderungen angeben"
     },
 
-    linkedServices: ["wohnanlage-rohrreinigung", "kanalreinigung-gewerbe", "wartungsvertrag"],
-    linkedGuarantees: ["dokumentation-inklusive", "prioritaet-notdienst", "fester-ansprechpartner"]
+    linkedServices: ["wohnanlage-rohrreinigung", "kanalreinigung-gewerbe", "wartungsvertrag"]
   },
 
   // 7. Gewerbe-Paket
@@ -407,22 +364,16 @@ export const packages: Package[] = [
     pricingNote: "Individuelle Festkonditionen",
 
     includes: [
-      "Einsätze außerhalb der Öffnungszeiten",
-      "Minimale Betriebsunterbrechung",
-      "Fettabscheider-Wartung (gesetzeskonform)",
-      "Diskrete Durchführung",
-      "Regelmäßige Präventiv-Reinigung",
-      "Notfall-Priorität 24/7"
+      "Terminfenster mit dem Betrieb vereinbaren",
+      "Zugang und betriebliche Vorgaben klären",
+      "Geeignete Reinigungsmethode abstimmen",
+      "Erforderliche Nachweise im Angebot festhalten"
     ],
     notIncluded: [
       "Standardpreise (individuelles Angebot)"
     ],
 
-    guarantee: {
-      type: "business",
-      duration: "Vertraglich",
-      description: "Garantierte Reaktionszeit, dokumentierte Arbeit, gesetzeskonforme Wartung"
-    },
+    outcome: "Terminfenster und Leistungsumfang werden vereinbart.",
 
     duration: "Je nach Anforderung",
 
@@ -430,11 +381,10 @@ export const packages: Package[] = [
     badge: "B2B",
     cta: {
       text: "Angebot anfragen",
-      urgency: "Individuelle Lösung in 24h"
+      urgency: "Bedarf und Zeitfenster schildern"
     },
 
-    linkedServices: ["gastronomie-reinigung", "hotel-rohrreinigung", "fettabscheider-reinigung", "industriereinigung"],
-    linkedGuarantees: ["dokumentation-inklusive", "gesetzeskonform", "diskret"]
+    linkedServices: ["gastronomie-reinigung", "hotel-rohrreinigung", "fettabscheider-reinigung", "industriereinigung"]
   },
 
   // 8. Wartungs-Vertrag
@@ -447,7 +397,7 @@ export const packages: Package[] = [
     color: "orange",
 
     intent: "wartung",
-    whenToUse: "Sie wollen KEINE Überraschungen. Regelmäßige Wartung = weniger Notfälle.",
+    whenToUse: "Sie wollen KEINE Überraschungen. Sie möchten die Wartung planbar machen.",
     idealFor: [
       "Mehrfamilienhäuser",
       "Gewerbeimmobilien",
@@ -461,35 +411,27 @@ export const packages: Package[] = [
     pricingNote: "pro Einheit/Monat",
 
     includes: [
-      "Regelmäßige Wartungstermine (quartalsweise)",
-      "Präventiv-Reinigung kritischer Stellen",
-      "Jährliche Kamera-Inspektion",
-      "Kleine Reparaturen inklusive",
-      "Prioritäts-Notdienst 24/7",
-      "Keine Extra-Kosten bei Standardeinsätzen",
-      "Bis zu 80% weniger Notfälle"
+      "Zu betreuende Einheiten festlegen",
+      "Wartungsintervalle vereinbaren",
+      "Prüfpunkte und Bericht festlegen",
+      "Zusatzarbeiten gesondert beauftragen"
     ],
     notIncluded: [
-      "Größere Sanierungen (aber 15% Rabatt)"
+      "Größere Sanierungen gemäß gesondertem Angebot"
     ],
 
-    guarantee: {
-      type: "business",
-      duration: "Vertragsdauer",
-      description: "Planbare Kosten, weniger Notfälle, Priorität bei Problemen"
-    },
+    outcome: "Umfang, Intervalle und Vertragsdauer stehen im Angebot.",
 
     duration: "Quartalsweise Termine",
 
     popular: false,
-    badge: "Sparplan",
+    badge: "Für mehrere Einheiten",
     cta: {
       text: "Wartungsvertrag anfragen",
-      urgency: "Bis zu 80% weniger Notfälle"
+      urgency: "Einheiten und Intervalle klären"
     },
 
-    linkedServices: ["rohrreinigung-wartung", "kanalwartung", "hebeanlage-wartung", "fettabscheider-wartung"],
-    linkedGuarantees: ["planbare-kosten", "prioritaet-notdienst", "weniger-notfaelle"]
+    linkedServices: ["rohrreinigung-wartung", "kanalwartung", "hebeanlage-wartung", "fettabscheider-wartung"]
   }
 ];
 

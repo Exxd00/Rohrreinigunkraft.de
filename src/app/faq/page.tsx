@@ -1,5 +1,5 @@
 import TrackedPhoneLink from "@/components/ui/tracked-phone-link";
-import { assessmentPricingText, cameraReportPriceFrom, declinedCleaningText, travelFeeText } from "@/data/assessment-pricing";
+import { getFAQById } from "@/data/faq-database";
 
 import VideoShowcase from "@/components/home/VideoShowcase";
 import { Metadata } from "next";
@@ -28,7 +28,12 @@ export const metadata: Metadata = {
   description: "Alle Antworten zu Rohrreinigung: Was kostet es? Wie lange dauert es? Wann brauche ich einen Notdienst? ✓ Ehrliche Antworten ✓ Keine Verkaufsfloskeln",
 };
 
-// FAQ Categories with questions
+function sharedQuestion(id: string) {
+  const item = getFAQById(id);
+  if (!item) throw new Error(`Missing FAQ entry: ${id}`);
+  return { question: item.question, answer: item.fullAnswer, shortAnswer: item.shortAnswer };
+}
+
 const faqCategories = [
   {
     id: "kosten",
@@ -36,46 +41,14 @@ const faqCategories = [
     icon: Euro,
     color: "emerald",
     questions: [
-      {
-        question: "Was kostet eine Rohrreinigung?",
-        answer: "Eine einfache Rohrreinigung (z.B. Toilette verstopft) kostet ab 79€. Der genaue Preis hängt von der Tiefe und Art der Verstopfung ab. Wichtig: Wir nennen Ihnen den GENAUEN Festpreis nach der kostenlosen Ersteinschätzung vor Ort – BEVOR wir mit der Arbeit beginnen.",
-        shortAnswer: "Ab 79€. Der genaue Festpreis wird nach kostenloser Ersteinschätzung vor Ort genannt, bevor die Arbeit beginnt."
-      },
-      {
-        question: "Was ist bei der Diagnose kostenlos?",
-        answer: assessmentPricingText,
-        shortAnswer: "Die erste Einschätzung vor Ort ist kostenlos."
-      },
-      {
-        question: "Gibt es versteckte Kosten?",
-        answer: "Der vereinbarte Festpreis gilt für die beauftragten Arbeiten. Eine mögliche Anfahrtspauschale und Zuschläge besprechen wir bereits bei der Terminvereinbarung.",
-        shortAnswer: "Nein. Der genannte Festpreis ist der Endpreis. Punkt."
-      },
-      {
-        question: "Warum gibt es keine fixen Preise auf der Website?",
-        answer: "Weil jede Verstopfung anders ist. Eine Toilette mit Feuchttuch-Problem ist in 15 Minuten gelöst. Eine Wurzelverstopfung im Hauptkanal braucht Spezialequipment und 2 Stunden. Einen pauschalen Preis zu nennen wäre entweder unfair für Sie (zu teuer bei einfachen Fällen) oder unrealistisch für uns.",
-        shortAnswer: "Jede Verstopfung ist anders. Pauschale Preise wären entweder zu teuer oder unrealistisch."
-      },
-      {
-        question: "Was kostet der Notdienst nachts?",
-        answer: "Die Grundpreise bleiben gleich. Nachts (22-6 Uhr) kommt ein Zuschlag von 40€ dazu. Wochenende/Feiertag: +30€. Abends (18-22 Uhr): +20€. Diese Zuschläge werden VORHER am Telefon kommuniziert, bevor wir losfahren.",
-        shortAnswer: "Nachts +40€, Wochenende +30€, Abend +20€. Wird immer vorher am Telefon genannt."
-      },
-      {
-        question: "Kostet die Anfahrt extra?",
-        answer: travelFeeText,
-        shortAnswer: declinedCleaningText
-      },
-      {
-        question: "Wie kann ich bezahlen?",
-        answer: "Bar, EC-Karte, Kreditkarte oder auf Rechnung. Für Geschäftskunden und Hausverwaltungen bieten wir auch Sammelrechnungen an.",
-        shortAnswer: "Bar, EC, Kreditkarte oder Rechnung. Für B2B: Sammelrechnung möglich."
-      },
-      {
-        question: "Was kostet eine Kamera-Inspektion?",
-        answer: `Eine Kamerabefahrung mit schriftlichem Befundbericht kostet ab ${cameraReportPriceFrom} €. Foto- und Videodokumentation sind enthalten.`,
-        shortAnswer: `Ab ${cameraReportPriceFrom} € mit HD-Dokumentation und schriftlichem Befundbericht.`
-      },
+      sharedQuestion("kosten-1"),
+      sharedQuestion("kosten-2"),
+      sharedQuestion("kosten-3"),
+      sharedQuestion("kosten-11"),
+      sharedQuestion("kosten-5"),
+      sharedQuestion("kosten-4"),
+      sharedQuestion("kosten-7"),
+      sharedQuestion("kosten-8"),
     ]
   },
   {
@@ -84,31 +57,11 @@ const faqCategories = [
     icon: Clock,
     color: "primary",
     questions: [
-      {
-        question: "Wie schnell können Sie da sein?",
-        answer: "Verfügbarkeit und voraussichtliche Ankunft klären wir telefonisch anhand Ihrer Adresse, der Verkehrslage und der aktuellen Einsatzplanung.",
-        shortAnswer: "Ankunft und Verfügbarkeit telefonisch klären."
-      },
-      {
-        question: "Wie läuft ein Einsatz ab?",
-        answer: "1) Sie rufen an und schildern das Problem. 2) Wir kommen zur kostenlosen Ersteinschätzung. 3) Wir erklären, was zu tun ist und nennen den Festpreis. 4) Sie entscheiden. Erst bei Ihrem JA beginnen wir. 5) Nach der Arbeit Funktionsprüfung und Rechnung.",
-        shortAnswer: "Anruf → Ersteinschätzung (kostenlos) → Festpreis nennen → Ihre Entscheidung → Arbeit → Rechnung."
-      },
-      {
-        question: "Wie lange dauert eine Rohrreinigung?",
-        answer: "Eine einfache Verstopfung (Toilette, Waschbecken) ist meist in 15-30 Minuten erledigt. Komplexere Fälle (Hauptleitung, Wurzeleinwuchs) können 1-2 Stunden dauern. Wir sagen Ihnen vor Arbeitsbeginn, wie lange es ungefähr dauert.",
-        shortAnswer: "Einfache Fälle: 15-30 Min. Komplex: 1-2 Stunden. Zeitschätzung vor Arbeitsbeginn."
-      },
-      {
-        question: "Muss ich zu Hause sein?",
-        answer: "Ja, normalerweise schon. Sie müssen uns Zugang gewähren und der Diagnose/Preisnennung zustimmen. Bei Hausverwaltungen können wir mit dem Hausmeister oder Mieter arbeiten.",
-        shortAnswer: "Ja, für Zugang und Freigabe. Bei HV: Hausmeister oder Mieter möglich."
-      },
-      {
-        question: "Was passiert, wenn das Problem komplizierter ist als gedacht?",
-        answer: "Wir unterbrechen die Arbeit und erklären die neue Situation. Wenn sich der Aufwand erhöht, nennen wir einen neuen Festpreis. Sie entscheiden dann erneut. Wir machen nichts ohne Ihr OK.",
-        shortAnswer: "Wir stoppen, erklären, nennen neuen Preis. Sie entscheiden. Keine eigenmächtigen Mehrkosten."
-      },
+      sharedQuestion("ablauf-2"),
+      sharedQuestion("ablauf-1"),
+      sharedQuestion("ablauf-4"),
+      sharedQuestion("ablauf-3"),
+      sharedQuestion("garantie-3"),
     ]
   },
   {
@@ -117,30 +70,18 @@ const faqCategories = [
     icon: AlertTriangle,
     color: "red",
     questions: [
-      {
-        question: "Wann ist eine Verstopfung ein Notfall?",
-        answer: "Rufen Sie unseren Rohrreinigungsnotdienst an, wenn Abwasser in die Wohnung zurückläuft, durch austretendes Wasser Schäden drohen oder die einzige Toilette im Haushalt ausfällt.",
-        shortAnswer: "Bei einem Rückstau, einem drohenden Wasserschaden oder dem Ausfall der einzigen Toilette erreichen Sie uns rund um die Uhr."
-      },
+      sharedQuestion("notfall-3"),
       {
         question: "Was soll ich tun, wenn es im Haus nach Gas riecht?",
         answer: "Bei Verdacht auf austretendes Erdgas vermeiden Sie offene Flammen und betätigen Sie keine elektrischen Schalter. Warnen Sie andere durch Klopfen, verlassen Sie das Gebäude und rufen Sie erst draußen den Entstördienst Ihres Gasnetzbetreibers an. Bei akuter Gefahr wählen Sie draußen den Notruf 112.",
         shortAnswer: "Verlassen Sie das Gebäude. Rufen Sie den Gasnetzbetreiber von draußen an, bei akuter Gefahr die 112."
       },
-      {
-        question: "Was soll ich tun, bis der Rohrreinigungsdienst kommt?",
-        answer: "Benutzen Sie den betroffenen Abfluss und angeschlossene Geräte vorerst nicht. Stoppen Sie laufenden Wasserzulauf, wenn das gefahrlos möglich ist. Sagen Sie uns am Telefon, wo das Wasser austritt.",
-        shortAnswer: "Vermeiden Sie weiteren Wasserzulauf und halten Sie Abstand zum austretenden Abwasser."
-      },
-      {
-        question: "Arbeiten Sie auch nachts und am Wochenende?",
-        answer: "Ja, unser 24/7 Notdienst ist rund um die Uhr erreichbar – auch um 3 Uhr nachts und an Feiertagen. Die Zuschläge werden transparent am Telefon kommuniziert.",
-        shortAnswer: "Ja, 24/7. Auch nachts, Wochenende, Feiertage. Zuschläge werden vorher genannt."
-      },
+      sharedQuestion("notfall-2"),
+      sharedQuestion("ablauf-6"),
       {
         question: "Kann ich morgen anrufen, wenn es nicht so dringend ist?",
-        answer: "Natürlich. Wenn keine akute Gefahr besteht (kein Überlauf, Toilette noch nutzbar), können Sie auch tagsüber anrufen. Dann entfallen die Notdienst-Zuschläge.",
-        shortAnswer: "Ja, wenn kein Überlauf droht. Tagsüber entfallen die Notdienst-Zuschläge."
+        answer: "Natürlich. Wenn keine akute Gefahr besteht (kein Überlauf, Toilette noch nutzbar), können Sie auch tagsüber anrufen. Den passenden Termin und mögliche Zuschläge besprechen wir vorab.",
+        shortAnswer: "Ja, wenn kein Überlauf droht. Fragen Sie einen regulären Termin an."
       },
       {
         question: "Übernimmt die Versicherung die Kosten?",
@@ -155,25 +96,17 @@ const faqCategories = [
     icon: Wrench,
     color: "blue",
     questions: [
-      {
-        question: "Welche Reinigungsmethoden verwenden Sie?",
-        answer: "Wir nutzen: 1) Mechanische Reinigung (Spirale) für Standard-Verstopfungen, 2) Hochdruck-Spülung (bis 200 bar) für hartnäckige Ablagerungen, 3) TV-Kamera für Diagnose und Inspektion. Die Methode wählen wir je nach Problem.",
-        shortAnswer: "Spirale, Hochdruck (bis 200 bar), TV-Kamera. Methode je nach Problem."
-      },
-      {
-        question: "Was ist eine TV-Kamera-Inspektion?",
-        answer: "Eine Kamera auf einem flexiblen Kabel wird ins Rohr eingeführt. So können wir das Problem sehen – Wurzeln, Risse, Ablagerungen, Fremdkörper. Sie bekommen ein Video und Fotos zur Dokumentation.",
-        shortAnswer: "Kamera im Rohr zeigt das Problem. Sie erhalten Video + Fotos als Dokumentation."
-      },
+      sharedQuestion("service-3"),
+      sharedQuestion("service-2"),
       {
         question: "Kann eine Hochdruckspülung meine Rohre beschädigen?",
-        answer: "Nein, wenn sie professionell durchgeführt wird. Wir passen den Druck an den Rohrzustand an. Bei sehr alten oder beschädigten Rohren verwenden wir niedrigere Drücke oder alternative Methoden.",
-        shortAnswer: "Nein, wir passen den Druck an. Bei alten Rohren: schonende Alternativen."
+        answer: "Der Zustand der Leitung beeinflusst das Risiko. Vor der Spülung werden Material und bekannte Schäden berücksichtigt und das Vorgehen mit Ihnen besprochen.",
+        shortAnswer: "Druck und Verfahren richten sich nach dem Leitungszustand."
       },
       {
         question: "Funktioniert das bei allen Rohrtypen?",
-        answer: "Ja, unsere Technik funktioniert bei Kunststoff, Gusseisen, Steinzeug und anderen Materialien. Der Techniker wählt die passende Methode für Ihr Rohrsystem.",
-        shortAnswer: "Ja, bei allen Materialien: Kunststoff, Guss, Steinzeug etc."
+        answer: "Kunststoff, Guss und Steinzeug haben unterschiedliche Eigenschaften. Ob Spirale, Spülung oder Kamera sinnvoll sind, hängt auch von Schäden und Zugänglichkeit ab.",
+        shortAnswer: "Wir klären die Eignung für das jeweilige Rohr."
       },
     ]
   },
@@ -188,21 +121,13 @@ const faqCategories = [
         answer: "Die häufigsten Ursachen: 1) Zu viel Toilettenpapier, 2) Feuchttücher (auch 'spülbare' verstopfen!), 3) Hygieneartikel, 4) Fremdkörper (Kinderspielzeug). Tipp: Nur Toilettenpapier und menschliche Ausscheidungen gehören ins WC.",
         shortAnswer: "Zu viel Papier, Feuchttücher, Hygieneartikel, Fremdkörper. Nur Toilettenpapier ins WC!"
       },
-      {
-        question: "Warum stinkt es aus dem Abfluss?",
-        answer: "Meist liegt es an: 1) Verstopfung mit organischen Ablagerungen, 2) Ausgetrocknetem Siphon (bei selten genutzten Abflüssen), 3) Defekter Dichtung, 4) Belüftungsproblem. Ein Techniker kann die genaue Ursache schnell feststellen.",
-        shortAnswer: "Verstopfung, trockener Siphon, defekte Dichtung oder Belüftungsproblem."
-      },
+      sharedQuestion("probleme-2"),
       {
         question: "Warum kommt die Verstopfung immer wieder?",
-        answer: "Wiederkehrende Verstopfungen deuten auf ein tieferliegendes Problem hin: Wurzeleinwuchs, Rohrversatz, Ablagerungen im Hauptkanal. Eine Kamera-Inspektion zeigt die Ursache und ermöglicht eine dauerhafte Lösung.",
+        answer: "Wiederkehrende Verstopfungen deuten auf ein tieferliegendes Problem hin: Wurzeleinwuchs, Rohrversatz, Ablagerungen im Hauptkanal. Eine Kamera-Inspektion kann Hinweise auf die Ursache im zugänglichen Abschnitt liefern.",
         shortAnswer: "Tieferes Problem (Wurzeln, Rohrversatz, Hauptkanal). Kamera-Inspektion empfohlen."
       },
-      {
-        question: "Kann ich eine Verstopfung selbst beheben?",
-        answer: "Bei leichten Verstopfungen können Sie es versuchen: Pümpel, heißes Wasser mit Spülmittel. Aber: Keine chemischen Reiniger (schädigen Rohre). Wenn es nicht funktioniert oder das Problem wiederkehrt – rufen Sie an.",
-        shortAnswer: "Leichte Fälle: Pümpel versuchen. Keine Chemie! Bei Misserfolg: uns anrufen."
-      },
+      sharedQuestion("notfall-8"),
       {
         question: "Was ist ein Rückstau?",
         answer: "Rückstau entsteht, wenn Abwasser nicht abfließen kann und zurückdrückt – z.B. aus Bodenabläufen im Keller. Das ist ein Notfall, da Wasserschäden drohen. Ursache ist meist eine Verstopfung im Hauptkanal.",
@@ -216,26 +141,10 @@ const faqCategories = [
     icon: Building2,
     color: "purple",
     questions: [
-      {
-        question: "Bieten Sie Rahmenverträge für Hausverwaltungen an?",
-        answer: "Ja. Mit einem Rahmenvertrag erhalten Sie 10% Rabatt auf alle Einsätze, Priorität bei Notfällen, einen persönlichen Ansprechpartner und monatliche Sammelrechnungen. Keine Mindestvertragsdauer.",
-        shortAnswer: "Ja. 10% Rabatt, Priorität, persönlicher Ansprechpartner, Sammelrechnung."
-      },
-      {
-        question: "Was kostet ein Wartungsvertrag?",
-        answer: "Wartungsverträge starten ab 29€ pro Einheit und Monat. Enthalten sind regelmäßige Wartungstermine, Prioritäts-Notdienst und kleine Reparaturen. Wartung reduziert Notfälle um bis zu 80%.",
-        shortAnswer: "Ab 29€/Einheit/Monat. Regelmäßige Wartung reduziert Notfälle um bis zu 80%."
-      },
-      {
-        question: "Können Sie nachts in Gastronomiebetrieben arbeiten?",
-        answer: "Ja, wir führen Einsätze außerhalb der Öffnungszeiten durch. Fettabscheider-Wartung, Kanalreinigung – diskret und ohne Betriebsunterbrechung.",
-        shortAnswer: "Ja, außerhalb der Öffnungszeiten. Diskret, ohne Betriebsstörung."
-      },
-      {
-        question: "Erstellen Sie Dokumentation für WEG-Versammlungen?",
-        answer: "Ja. Wir liefern detaillierte Berichte mit Fotos, Videoaufnahmen und Handlungsempfehlungen – ideal für Eigentümerversammlungen oder Versicherungsansprüche.",
-        shortAnswer: "Ja. Fotos, Video, Bericht für WEG-Versammlungen und Versicherung."
-      },
+      sharedQuestion("b2b-1"),
+      sharedQuestion("b2b-2"),
+      sharedQuestion("b2b-8"),
+      sharedQuestion("b2b-3"),
     ]
   },
   {
@@ -244,25 +153,13 @@ const faqCategories = [
     icon: Shield,
     color: "emerald",
     questions: [
+      sharedQuestion("garantie-1"),
+      sharedQuestion("garantie-2"),
+      sharedQuestion("ablauf-9"),
       {
-        question: "Geben Sie Garantie auf Ihre Arbeit?",
-        answer: "Ja. Wenn das Problem innerhalb von 24 Stunden wiederkehrt, kommen wir kostenlos zurück und beheben es. Bei Komplett-Reinigungen mit Kamerainspektion: 30 Tage Nachbetreuung.",
-        shortAnswer: "24h-Garantie auf alle Arbeiten. Bei Komplett-Paket: 30 Tage Nachbetreuung."
-      },
-      {
-        question: "Was passiert, wenn ich mit der Arbeit nicht zufrieden bin?",
-        answer: "Sagen Sie es uns direkt vor Ort. Wir lösen Probleme am liebsten sofort. Sollte nach der Arbeit etwas nicht stimmen, rufen Sie an – wir finden eine Lösung.",
-        shortAnswer: "Direkt vor Ort ansprechen. Bei späteren Problemen: Anruf genügt."
-      },
-      {
-        question: "Hinterlassen Sie Schmutz?",
-        answer: "Nein. Wir legen Schutzfolien aus und reinigen nach der Arbeit. Sie sollen keinen Unterschied sehen – außer dass der Abfluss wieder funktioniert.",
-        shortAnswer: "Nein. Schutzfolien + Reinigung danach. Keine Sauerei."
-      },
-      {
-        question: "Sind Ihre Techniker ausgebildet?",
-        answer: "Ja. Alle unsere Techniker sind ausgebildete Fachkräfte mit Erfahrung in der Rohr- und Kanalreinigung. Regelmäßige Schulungen halten sie auf dem neuesten Stand.",
-        shortAnswer: "Ja, ausgebildete Fachkräfte mit regelmäßigen Schulungen."
+        question: "Wie kläre ich besondere Anforderungen an die Ausführung?",
+        answer: "Wenn Ihr Auftrag einen bestimmten Nachweis oder eine besondere Qualifikation erfordert, geben Sie uns dies bei der Anfrage an. Vor der Beauftragung klären wir Ausführung und Unterlagen.",
+        shortAnswer: "Teilen Sie uns mit, welchen Nachweis Sie benötigen."
       },
     ]
   },
@@ -272,20 +169,12 @@ const faqCategories = [
     icon: MapPin,
     color: "primary",
     questions: [
+      sharedQuestion("region-1"),
+      sharedQuestion("region-2"),
       {
-        question: "In welchen Städten sind Sie aktiv?",
-        answer: "Unser Einsatzgebiet umfasst Nürnberg und Umgebung, darunter Fürth, Erlangen und Schwabach. Die Abdeckung bestätigen wir anhand Ihrer genauen Adresse. Die Ortsliste finden Sie unter Einsatzgebiet.",
-        shortAnswer: `Nürnberg, Fürth, Erlangen und Orte im Umkreis von ${company.serviceRadius} km um Nürnberg. Die genaue Adresse klären wir am Telefon.`
-      },
-      {
-        question: "Wo ist Ihr Firmensitz?",
-        answer: "Rohrreinigung Kraft hat seinen Standort in der Ehemannstr. 9, 90478 Nürnberg-Glockenhof. Wir arbeiten von dort aus in Nürnberg und Umgebung. Die genannten Einsatzorte sind keine zusätzlichen Niederlassungen.",
-        shortAnswer: "Ehemannstr. 9, 90478 Nürnberg-Glockenhof. Die genannten Einsatzorte sind keine zusätzlichen Niederlassungen."
-      },
-      {
-        question: "Wie lange gibt es Rohrreinigung Kraft schon?",
-        answer: "Seit 2014 sind wir in Mittelfranken aktiv. Über 10 Jahre Erfahrung, mehr als 2.000 erfolgreiche Einsätze.",
-        shortAnswer: "Seit 2014. Über 10 Jahre Erfahrung, 2.000+ Einsätze."
+        question: "Was hilft bei einer Anfrage zu einem älteren Gebäude?",
+        answer: "Vorhandene Leitungspläne, frühere Befunde oder eine Beschreibung der letzten Verstopfung helfen bei der Vorbereitung.",
+        shortAnswer: "Nennen Sie Rohrmaterial und bekannte Vorschäden, soweit sie Ihnen vorliegen."
       },
     ]
   },
@@ -442,7 +331,7 @@ export default function FAQPage() {
                 "name": faq.question,
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": faq.shortAnswer
+                  "text": `${faq.shortAnswer} ${faq.answer}`
                 }
               }))
             )

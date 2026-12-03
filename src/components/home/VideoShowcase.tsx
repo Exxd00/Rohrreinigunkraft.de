@@ -89,37 +89,33 @@ export default function VideoShowcase() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
               </span>
-              Echte Einsätze auf Video
+              Videoaufzeichnungen
             </span>
             <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
-              Sehen Sie uns <span className="text-primary">bei der Arbeit</span>
+              Ein Blick <span className="text-primary">in die Leitung</span>
             </h2>
             <p className="text-gray-300 md:text-lg">
-              Ein Blick in die Leitung sagt mehr als viele Worte. Erleben Sie
-              Rohrreinigung und Kamerainspektion anhand unserer Firmenaufnahmen.
+              Die Kamera macht sichtbar, wie Ablagerungen den freien Rohrquerschnitt verändern.
             </p>
           </div>
 
-          <p className="mx-auto mb-8 max-w-2xl text-center text-sm text-gray-400">Die Aufnahmen zeigen Beispiele unserer Arbeit in der Region, nicht jeden einzelnen Einsatzort.</p>
-
-          {/* Vorher / Nachher — echte YouTube-Aufnahmen unserer Rohrreinigung */}
           <div className="max-w-5xl mx-auto mb-12 md:mb-16 grid gap-6 md:grid-cols-2 md:gap-8">
             {/* Vorher */}
             <div>
               <div className="mb-3 flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/15 px-3 py-1 text-sm font-bold text-orange-400 ring-1 ring-orange-500/30">
                   <span className="h-2 w-2 rounded-full bg-orange-500" />
-                  Vorher
+                  Mit Ablagerungen
                 </span>
               </div>
               <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10">
-                <YouTubeFacade videoId="VTKZqTzQyjs" title="Rohrreinigung – Vorher" />
+                <YouTubeFacade videoId="VTKZqTzQyjs" title="Rohrleitung mit Ablagerungen" />
               </div>
               <h4 className="mt-3 text-base md:text-lg font-bold text-white">
                 Verstopfte Leitung
               </h4>
               <p className="mt-1 text-sm text-gray-400 leading-relaxed">
-                Starke Ablagerungen und Schmutz verengen das Rohr – das Wasser läuft kaum noch ab.
+                Ablagerungen und Schmutz verengen den sichtbaren Rohrquerschnitt.
               </p>
             </div>
 
@@ -128,17 +124,17 @@ export default function VideoShowcase() {
               <div className="mb-3 flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-sm font-bold text-emerald-400 ring-1 ring-emerald-500/30">
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  Nachher
+                  Freier Querschnitt
                 </span>
               </div>
               <div className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10">
-                <YouTubeFacade videoId="mmDZeTvNOJo" title="Rohrreinigung – Nachher" />
+                <YouTubeFacade videoId="mmDZeTvNOJo" title="Freier Rohrquerschnitt" />
               </div>
               <h4 className="mt-3 text-base md:text-lg font-bold text-white">
                 Saubere Leitung
               </h4>
               <p className="mt-1 text-sm text-gray-400 leading-relaxed">
-                Nach unserer Reinigung ist das Rohr wieder komplett frei und glatt.
+                Der freie Rohrquerschnitt ist in dieser Aufnahme gut zu erkennen.
               </p>
             </div>
           </div>
@@ -180,10 +176,10 @@ export default function VideoShowcase() {
 
                 {!soundOn && (
                   <>
-                    {/* REC badge */}
+                    {/* Recording label */}
                     <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-sm text-white text-xs font-semibold tracking-wide pointer-events-none">
-                      <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                      REC · Live-Kamerabefahrung
+                      <span className="w-2 h-2 rounded-full bg-primary" />
+                      Aufzeichnung der Kamerabefahrung
                     </div>
                     {/* Duration */}
                     <div className="absolute top-4 right-4 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-sm text-white text-xs font-mono pointer-events-none">
