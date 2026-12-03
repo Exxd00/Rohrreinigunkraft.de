@@ -54,7 +54,7 @@ export default function ImpressumPage() {
                       {company.name}
                     </h3>
                     <p className="text-primary text-sm font-semibold mb-1">
-                      Inhaber: {company.legal.inhaber} (Einzelunternehmer)
+                      Inhaber: {company.legal.inhaber}
                     </p>
                     <p className="text-gray-600 dark:text-gray-400 text-sm">
                       {company.address.street}<br />
