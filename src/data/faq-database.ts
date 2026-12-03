@@ -1,4 +1,5 @@
 import { assessmentPricingText, consumerPriceText, declinedCleaningText, emergencySurchargeText, travelFeeText } from "./assessment-pricing";
+import { company } from "./company";
 
 /**
  * قاعدة بيانات الأسئلة الشائعة - Rohrreinigung Kraft
@@ -50,6 +51,17 @@ export type FAQPage =
 // الأسعار - KOSTEN (30 أسئلة)
 // ============================================
 export const kostenFAQ: FAQItem[] = [
+  {
+    id: "rechnung-pruefen",
+    question: "Was kann ich tun, wenn ich eine Rechnung mit Ihrem Namen nicht zuordnen kann?",
+    shortAnswer: "Vergleichen Sie die aufgeführten Arbeiten und Beträge mit Ihrem Auftrag.",
+    fullAnswer: `Rufen Sie uns vor der Zahlung selbst unter ${company.contact.phoneDisplay} an. Sie finden diese Nummer auch in unserem Impressum. Halten Sie das Einsatzdatum und, falls vorhanden, die Rechnungsnummer bereit.`,
+    category: "kosten",
+    page: ["faq"],
+    keywords: ["rechnung prüfen", "rechnung zuordnen", "rechnungsnummer"],
+    priority: "medium",
+    schema: true
+  },
   {
     id: "kosten-1",
     question: "Was kostet eine Rohrreinigung?",
@@ -221,6 +233,17 @@ export const kostenFAQ: FAQItem[] = [
 // العملية - ABLAUF (20 أسئلة)
 // ============================================
 export const ablaufFAQ: FAQItem[] = [
+  {
+    id: "termin-pruefen",
+    question: "Wie prüfe ich, ob ein Besuch mit Rohrreinigung Kraft vereinbart wurde?",
+    shortAnswer: "Klären Sie den Termin, bevor Sie jemanden hereinlassen oder etwas unterschreiben.",
+    fullAnswer: `Steht jemand vor Ihrer Tür und beruft sich auf Rohrreinigung Kraft, obwohl Sie keinen Besuch erwarten? Wenn Sie zur Miete wohnen, fragen Sie bei Ihrer Hausverwaltung nach, ob sie den Einsatz bestellt hat. Rufen Sie uns im Zweifel selbst unter ${company.contact.phoneDisplay} an. Nennen Sie uns den Einsatzort und, falls bekannt, den angekündigten Termin.`,
+    category: "ablauf",
+    page: ["faq"],
+    keywords: ["termin prüfen", "unangekündigter besuch", "auftrag bestätigen"],
+    priority: "medium",
+    schema: true
+  },
   {
     id: "ablauf-1",
     question: "Wie läuft ein Einsatz ab?",

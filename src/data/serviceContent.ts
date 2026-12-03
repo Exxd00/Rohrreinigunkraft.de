@@ -341,7 +341,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     process: {
       title: "Ablauf der Kamera-Inspektion",
       steps: [
-        { step: 1, title: "Vorbereitung", description: "Wir verschaffen uns Zugang zum Rohrsystem." },
+        { step: 1, title: "Ziel und Preis klären", description: "Bevor Sie die Kamerafahrt beauftragen, erklären wir Ihnen, was wir damit in Ihrer Leitung prüfen können und was die Untersuchung kostet." },
         { step: 2, title: "Kamerafahrt", description: "HD-Kamera zeigt live, was im Rohr ist." },
         { step: 3, title: "Dokumentation", description: "Fotos und Video der relevanten Stellen." },
         { step: 4, title: "Auswertung", description: "Wir erklären Ihnen, was wir gefunden haben." },

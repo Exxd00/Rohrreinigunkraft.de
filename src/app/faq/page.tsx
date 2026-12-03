@@ -28,10 +28,22 @@ export const metadata: Metadata = {
   description: "Alle Antworten zu Rohrreinigung: Was kostet es? Wie lange dauert es? Wann brauche ich einen Notdienst? ✓ Ehrliche Antworten ✓ Keine Verkaufsfloskeln",
 };
 
-function sharedQuestion(id: string) {
+interface PageQuestion {
+  question: string;
+  answer: string;
+  shortAnswer: string;
+  verificationId?: string;
+}
+
+function sharedQuestion(id: string, purpose?: "verification"): PageQuestion {
   const item = getFAQById(id);
   if (!item) throw new Error(`Missing FAQ entry: ${id}`);
-  return { question: item.question, answer: item.fullAnswer, shortAnswer: item.shortAnswer };
+  return {
+    question: item.question,
+    answer: item.fullAnswer,
+    shortAnswer: item.shortAnswer,
+    verificationId: purpose === "verification" ? item.id : undefined,
+  };
 }
 
 const faqCategories = [
@@ -48,6 +60,7 @@ const faqCategories = [
       sharedQuestion("kosten-5"),
       sharedQuestion("kosten-4"),
       sharedQuestion("kosten-7"),
+      sharedQuestion("rechnung-pruefen", "verification"),
       sharedQuestion("kosten-8"),
     ]
   },
@@ -59,6 +72,7 @@ const faqCategories = [
     questions: [
       sharedQuestion("ablauf-2"),
       sharedQuestion("ablauf-1"),
+      sharedQuestion("termin-pruefen", "verification"),
       sharedQuestion("ablauf-4"),
       sharedQuestion("ablauf-3"),
       sharedQuestion("garantie-3"),
@@ -258,9 +272,10 @@ export default function FAQPage() {
 
                   {/* Questions */}
                   <div className="space-y-4">
-                    {category.questions.map((faq, index) => (
+                    {category.questions.map((faq: PageQuestion) => (
                       <details
-                        key={index}
+                        key={faq.question}
+                        open={faq.verificationId ? true : undefined}
                         className="group bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden"
                       >
                         <summary className="flex items-center justify-between p-5 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors list-none">
@@ -269,7 +284,11 @@ export default function FAQPage() {
                           </h3>
                           <ChevronDown className="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0" />
                         </summary>
-                        <div className="px-5 pb-5 pt-2">
+                        <div
+                          id={faq.verificationId}
+                          tabIndex={faq.verificationId ? -1 : undefined}
+                          className="scroll-mt-48 px-5 pb-5 pt-2"
+                        >
                           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                             {faq.answer}
                           </p>
@@ -279,6 +298,11 @@ export default function FAQPage() {
                               <strong>Kurz:</strong> {faq.shortAnswer}
                             </p>
                           </div>
+                          {faq.verificationId && (
+                            <Link href="/impressum" className="mt-3 inline-block text-sm font-medium text-primary underline underline-offset-4">
+                              Telefonnummer im Impressum prüfen
+                            </Link>
+                          )}
                         </div>
                       </details>
                     ))}
