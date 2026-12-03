@@ -365,6 +365,12 @@ export default function PreisePage() {
                     </div>
                   ))}
                 </div>
+                <Link
+                  href="/faq#rechnung-pruefen"
+                  className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4"
+                >
+                  Unbekannte Rechnung prüfen
+                </Link>
               </div>
             </div>
           </div>

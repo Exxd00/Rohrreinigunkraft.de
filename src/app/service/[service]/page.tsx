@@ -534,7 +534,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
         </section>
       )}
 
-      <ServiceEvidence />
+      <ServiceEvidence showVisitVerification={service.slug === "rohrreinigung-notdienst"} />
 
       {/* Cities */}
       <section className="py-8 bg-gray-50 dark:bg-gray-800/50">

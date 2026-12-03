@@ -1,6 +1,7 @@
 import TrackedPhoneLink from "@/components/ui/tracked-phone-link";
 import VideoShowcase from "@/components/home/VideoShowcase";
 import { Metadata } from "next";
+import Link from "next/link";
 import ContactForm from "@/components/home/ContactForm";
 import { company } from "@/data/company";
 
@@ -44,6 +45,10 @@ export default function KontaktPage() {
             Für einen Einsatz bei Ihnen nennen Sie uns bitte den Ort und den betroffenen Ablauf. Sie erreichen uns unter{" "}
             <TrackedPhoneLink source="kontakt_intro" className="underline" href={`tel:${company.contact.phone}`}>{company.contact.phoneDisplay}</TrackedPhoneLink>.
           </p>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-6 text-sm font-semibold text-sky-800 dark:text-sky-300">
+            <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/faq#termin-pruefen">Angekündigten Besuch überprüfen</Link>
+            <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/faq#rechnung-pruefen">Unbekannte Rechnung klären</Link>
+          </div>
           <a className="mt-4 inline-block font-semibold text-primary underline" href={company.address.googleMapsUrl}>
             Standort auf Google Maps öffnen
           </a>
