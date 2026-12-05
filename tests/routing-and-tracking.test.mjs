@@ -20,6 +20,13 @@ test("redirects the bare service path to the catalogue with HTTP 301", () => {
   });
 });
 
+test("missing WordPress files have no redirect on the canonical host", () => {
+  const sameHostRules = redirects.filter(entry => !entry.has);
+  for (const path of ["/wp-content/uploads/missing.jpg", "/wp-includes/missing.js", "/wp-admin/"]) {
+    assert.ok(sameHostRules.every(entry => !getPathMatch(entry.source)(path)));
+  }
+});
+
 test("reviewed local pages remain reachable and municipality aliases stay specific", () => {
   for (const slug of [
     "rohrreinigung",

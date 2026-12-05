@@ -45,10 +45,6 @@ export const metadata: Metadata = {
     locale: "de_DE",
     type: "website",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
   verification: {
     google: "Rb-1R7PT7LPYi2K7kWjNX0b-FQALvyLymxsy62dN1jk",
   },

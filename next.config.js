@@ -70,9 +70,6 @@ const nextConfig = {
       { source: "/services", destination: "/leistungen", permanent: true },
       { source: "/about", destination: "/#about", permanent: true },
       { source: "/ueber-uns", destination: "/#about", permanent: true },
-      { source: "/wp-admin/:path*", destination: "/", permanent: true },
-      { source: "/wp-content/:path*", destination: "/", permanent: true },
-      { source: "/wp-includes/:path*", destination: "/", permanent: true },
     ];
   },
 };
