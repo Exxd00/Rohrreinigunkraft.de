@@ -1,6 +1,3 @@
-import { cameraReportPriceFrom, emergencySurchargeText } from "./assessment-pricing";
-import { company } from "./company";
-
 /**
  * Enhanced service content for AEO optimization
  * Adds depth to service pages with:
@@ -46,14 +43,14 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
   "toilette-verstopft": {
     slug: "toilette-verstopft",
     heroHeadline: "Toilette verstopft?",
-    heroSubheadline: "Wir besprechen die passende Hilfe und den Preis vor Arbeitsbeginn.",
+    heroSubheadline: "Vor Ort prüfen wir, ob nur der WC-Anschluss oder eine gemeinsame Leitung betroffen ist.",
     consequences: {
       title: "Was passiert, wenn Sie warten?",
       items: [
         "Wasser kann überlaufen und Boden/Decke beschädigen",
         "Bakterien und Keime breiten sich aus",
         "Geruchsbelästigung wird stärker",
-        "Verstopfung kann tiefer wandern und teurer werden",
+        "Andere Abläufe können ebenfalls betroffen sein",
         "Bei Mehrfamilienhaus: Nachbarn betroffen",
       ],
       urgentWarning: "Bei drohendem Überlauf: Sofort handeln! Benutzen Sie betroffene Abläufe vorerst nicht."
@@ -100,8 +97,8 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       title: "So läuft unser Einsatz ab",
       steps: [
         { step: 1, title: "Anruf", description: "Sie schildern das Problem. Wir nennen die voraussichtliche Ankunftszeit." },
-        { step: 2, title: "Diagnose", description: "Vor Ort prüfen wir die Situation – kostenlos." },
-        { step: 3, title: "Festpreis", description: "Wir nennen den genauen Preis. Erst dann entscheiden Sie." },
+        { step: 2, title: "Diagnose", description: "Vor Ort prüfen wir den Ablauf und den zugänglichen Anschluss." },
+        { step: 3, title: "Arbeiten abstimmen", description: "Sie entscheiden, ob wir die besprochene Reinigung durchführen." },
         { step: 4, title: "Reinigung", description: "Mit Spirale oder Hochdruck beseitigen wir die Verstopfung." },
         { step: 5, title: "Prüfung", description: "Funktionstest – erst wenn alles läuft, sind wir fertig." },
       ]
@@ -117,7 +114,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       },
       {
         question: "Machen Sie auch am Sonntag Toiletten frei?",
-        answer: "Ob ein Einsatz an einem Sonn- oder Feiertag möglich ist und welche Zuschläge gelten, erfahren Sie bei der Terminvereinbarung."
+        answer: "Ob ein Einsatz an einem Sonn- oder Feiertag möglich ist, erfahren Sie bei der Terminvereinbarung."
       },
     ]
   },
@@ -184,22 +181,14 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         { step: 1, title: "Anfrage", description: "Schildern Sie die Störung und nennen Sie Ihre Adresse." },
         { step: 2, title: "Ankunft klären", description: "Adresse, Verkehr und aktuelle Verfügbarkeit bestimmen die Ankunftszeit." },
         { step: 3, title: "Schadenbegrenzung", description: "Erst das Wasser stoppen, dann Ursache finden." },
-        { step: 4, title: "Festpreis", description: "Auch im Notfall: Preis vor Arbeitsbeginn." },
+        { step: 4, title: "Arbeiten abstimmen", description: "Wir erläutern die nächsten Schritte und stimmen sie mit Ihnen ab." },
         { step: 5, title: "Dokumentation", description: "Befund und vereinbarte Dokumentation besprechen." },
       ]
     },
     faq: [
       {
-        question: "Ist der Notdienst nachts teurer?",
-        answer: emergencySurchargeText
-      },
-      {
         question: "Wie schnell können Sie da sein?",
         answer: "Die voraussichtliche Ankunft klären wir telefonisch anhand Ihrer Adresse, der Verkehrslage und der aktuellen Verfügbarkeit."
-      },
-      {
-        question: "Zahlt meine Versicherung?",
-        answer: "Das hängt von Ihrer Police ab. Wir erstellen eine detaillierte Dokumentation, die Sie bei Ihrer Versicherung einreichen können."
       },
     ]
   },
@@ -207,7 +196,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
   "kanalreinigung": {
     slug: "kanalreinigung",
     heroHeadline: "Kanal verstopft?",
-    heroSubheadline: "Professionelle Kanalreinigung mit Hochdruck – Festpreis vor Arbeitsbeginn.",
+    heroSubheadline: "Kanalreinigung mit Hochdruck.",
     consequences: {
       title: "Was passiert bei verstopftem Kanal?",
       items: [
@@ -263,7 +252,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       steps: [
         { step: 1, title: "Bestandsaufnahme", description: "Wir prüfen Schächte und Zugänge." },
         { step: 2, title: "Kamera (optional)", description: "Bei Bedarf Inspektion zur Ursachenfindung." },
-        { step: 3, title: "Festpreis", description: "Sie wissen den Preis, bevor wir starten." },
+        { step: 3, title: "Arbeiten abstimmen", description: "Wir besprechen mit Ihnen das geeignete Verfahren." },
         { step: 4, title: "Hochdruck-Spülung", description: "Die Spültechnik richtet sich nach Rohrmaterial, Zugänglichkeit und Befund." },
         { step: 5, title: "Kontrolle", description: "Abschließende Prüfung des Abflusses." },
       ]
@@ -279,7 +268,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       },
       {
         question: "Reinigen Sie auch bei Wohnungseigentümergemeinschaften?",
-        answer: "Für WEGs und Hausverwaltungen können Sie Angebote für einzelne Einsätze und regelmäßige Wartung anfragen."
+        answer: "Für WEGs und Hausverwaltungen können Sie einzelne Einsätze und regelmäßige Wartungen vereinbaren."
       },
     ]
   },
@@ -294,7 +283,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         "Exakte Ursachenfindung statt Vermutungen",
         "Verhindert unnötige Reparaturen",
         "Dokumentation für Versicherung oder Vermieter",
-        "Früherkennung von Schäden spart Kosten",
+        "Schadstellen lassen sich lokalisieren",
         "Wichtig vor Hauskauf oder Sanierung",
       ],
       urgentWarning: "Bei wiederkehrenden Verstopfungen kann eine Inspektion helfen, die Ursache einzugrenzen."
@@ -334,28 +323,23 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       dontDo: [
         "Keine Taschenlampen in Rohre stecken (Verlustgefahr)",
         "Nicht blind Chemie in Rohre schütten",
-        "Nicht raten – eine Inspektion kostet weniger als eine falsche Reparatur",
       ],
       callWhen: "Für eine professionelle Inspektion mit HD-Kamera und Dokumentation."
     },
     process: {
       title: "Ablauf der Kamera-Inspektion",
       steps: [
-        { step: 1, title: "Ziel und Preis klären", description: "Bevor Sie die Kamerafahrt beauftragen, erklären wir Ihnen, was wir damit in Ihrer Leitung prüfen können und was die Untersuchung kostet." },
+        { step: 1, title: "Untersuchungsziel klären", description: "Vor der Kamerafahrt besprechen wir den betroffenen Leitungsabschnitt und die Fragestellung. Sie entscheiden, ob wir die Untersuchung durchführen." },
         { step: 2, title: "Kamerafahrt", description: "HD-Kamera zeigt live, was im Rohr ist." },
         { step: 3, title: "Dokumentation", description: "Fotos und Video der relevanten Stellen." },
         { step: 4, title: "Auswertung", description: "Wir erklären Ihnen, was wir gefunden haben." },
-        { step: 5, title: "Empfehlung", description: "Beim Paket mit Befundbericht erhalten Sie unsere Empfehlungen schriftlich." },
+        { step: 5, title: "Empfehlung", description: "Wenn Sie einen Befundbericht vereinbart haben, halten wir unsere Empfehlungen schriftlich fest." },
       ]
     },
     faq: [
       {
-        question: "Was kostet eine Kamera-Inspektion?",
-        answer: `Die TV-Inspektion beginnt bei ${company.pricing.services.kameraInspektion.from} €. Eine Kamerabefahrung mit schriftlichem Befundbericht kostet ab ${cameraReportPriceFrom} €.`
-      },
-      {
         question: "Bekomme ich die Aufnahmen?",
-        answer: "Beim Paket mit Befundbericht erhalten Sie die Aufnahmen zusammen mit unserer schriftlichen Auswertung."
+        answer: "Wenn Sie Aufnahmen oder einen schriftlichen Bericht benötigen, vereinbaren Sie die Dokumentation vor der Kamerafahrt."
       },
       {
         question: "Wie weit kann die Kamera ins Rohr?",
@@ -367,7 +351,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
   "abflussreinigung": {
     slug: "abflussreinigung",
     heroHeadline: "Abfluss verstopft?",
-    heroSubheadline: "Schnelle Hilfe für Küche, Bad und Dusche – Festpreis nach Diagnose.",
+    heroSubheadline: "Abflussreinigung für Küche, Bad und Dusche.",
     consequences: {
       title: "Was passiert bei verstopftem Abfluss?",
       items: [
@@ -375,7 +359,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
         "Schlechte Gerüche breiten sich aus",
         "Bakterien und Schimmel können entstehen",
         "Bei Küche: Hygieneproblem mit Lebensmitteln",
-        "Verstopfung wandert tiefer – wird teurer",
+        "Weitere angeschlossene Abläufe können betroffen sein",
       ],
       urgentWarning: "Wenn Wasser zurückstaut, verwenden Sie den betroffenen Anschluss vorerst nicht."
     },
@@ -422,7 +406,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       title: "So reinigen wir Ihren Abfluss",
       steps: [
         { step: 1, title: "Diagnose", description: "Wir finden heraus, wo und was verstopft." },
-        { step: 2, title: "Festpreis", description: "Sie erfahren den Preis vor der Arbeit." },
+        { step: 2, title: "Arbeiten abstimmen", description: "Wir besprechen die nächsten Arbeitsschritte mit Ihnen." },
         { step: 3, title: "Reinigung", description: "Mit Spirale oder Hochdruck – je nach Bedarf." },
         { step: 4, title: "Test", description: "Wir prüfen, ob alles wieder frei abläuft." },
         { step: 5, title: "Tipps", description: "Wir zeigen, wie Sie vorbeugen können." },
@@ -431,7 +415,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
     faq: [
       {
         question: "Muss der ganze Abfluss freigelegt werden?",
-        answer: "Häufig ist eine Reinigung über einen vorhandenen Zugang möglich. Falls weitere Arbeiten nötig werden, klären wir Umfang und Kosten vorab."
+        answer: "Häufig ist eine Reinigung über einen vorhandenen Zugang möglich. Falls weitere Arbeiten nötig werden, besprechen wir den nächsten Schritt mit Ihnen."
       },
       {
         question: "Hilft ein chemischer Rohrreiniger?",
@@ -447,7 +431,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
   "rohrreinigung": {
     slug: "rohrreinigung",
     heroHeadline: "Rohr verstopft?",
-    heroSubheadline: "Professionelle Rohrreinigung – Sie wissen den Preis, bevor wir anfangen.",
+    heroSubheadline: "Rohrreinigung mit Spirale oder Hochdruck, je nach Befund.",
     consequences: {
       title: "Was passiert bei verstopften Rohren?",
       items: [
@@ -502,17 +486,13 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       title: "So läuft die Rohrreinigung ab",
       steps: [
         { step: 1, title: "Anruf", description: "Sie schildern das Problem kurz." },
-        { step: 2, title: "Diagnose", description: "Wir prüfen vor Ort – kostenlos." },
-        { step: 3, title: "Festpreis", description: "Sie kennen den Preis, bevor wir starten." },
+        { step: 2, title: "Diagnose", description: "Wir prüfen vor Ort, welcher Leitungsabschnitt betroffen ist." },
+        { step: 3, title: "Arbeiten abstimmen", description: "Wir erklären die erforderlichen Arbeiten und holen Ihre Zustimmung ein." },
         { step: 4, title: "Reinigung", description: "Mit Spirale oder Hochdruck." },
         { step: 5, title: "Prüfung", description: "Alles muss frei ablaufen." },
       ]
     },
     faq: [
-      {
-        question: "Was kostet eine Rohrreinigung?",
-        answer: "Einfache Verstopfungen ab 79€. Der genaue Preis wird nach kostenloser Ersteinschätzung vor Ort genannt."
-      },
       {
         question: "Wie lange dauert eine Rohrreinigung?",
         answer: "Der Aufwand hängt von der Lage der Blockade und den Arbeitszugängen ab. Nach der Ersteinschätzung lässt er sich konkreter benennen."
@@ -582,7 +562,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       title: "So reinigen wir Ihre Dusche",
       steps: [
         { step: 1, title: "Diagnose", description: "Wir prüfen, wo die Verstopfung sitzt." },
-        { step: 2, title: "Festpreis", description: "Sie wissen den Preis vor Arbeitsbeginn." },
+        { step: 2, title: "Arbeiten abstimmen", description: "Sie geben die besprochenen Arbeiten frei." },
         { step: 3, title: "Reinigung", description: "Mit Spirale oder Mini-Hochdruck." },
         { step: 4, title: "Test", description: "Wasser muss schnell ablaufen." },
         { step: 5, title: "Tipp", description: "Wir empfehlen ein Haarsieb." },
@@ -596,10 +576,6 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       {
         question: "Kann ich einen Abflussreiniger benutzen?",
         answer: "Wir raten davon ab. Chemie schädigt Rohre und Umwelt. Besser uns anrufen."
-      },
-      {
-        question: "Was kostet die Duschreinigung?",
-        answer: "Der Paketpreis für eine Standard-Reinigung beginnt bei 79 €. Ob diese Leistung für Ihren Ablauf passt, klären wir vor der Beauftragung."
       },
     ]
   },
@@ -663,7 +639,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       title: "So reinigen wir Bodenabläufe",
       steps: [
         { step: 1, title: "Diagnose", description: "Wir prüfen Ablauf und Anbindung." },
-        { step: 2, title: "Festpreis", description: "Sie erfahren den Preis vor der Arbeit." },
+        { step: 2, title: "Arbeiten abstimmen", description: "Wir besprechen die nächsten Arbeitsschritte mit Ihnen." },
         { step: 3, title: "Reinigung", description: "Spirale oder Hochdruck je nach Bedarf." },
         { step: 4, title: "Siphon", description: "Geruchsverschluss prüfen und reinigen." },
         { step: 5, title: "Test", description: "Wassertest – muss schnell ablaufen." },
@@ -743,7 +719,7 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       title: "So reinigen wir Ihr Waschbecken",
       steps: [
         { step: 1, title: "Diagnose", description: "Siphon oder tiefere Verstopfung?" },
-        { step: 2, title: "Festpreis", description: "Sie wissen den Preis vor der Arbeit." },
+        { step: 2, title: "Arbeiten abstimmen", description: "Wir besprechen, ob der Siphon oder die Anschlussleitung gereinigt werden muss." },
         { step: 3, title: "Reinigung", description: "Spirale oder Hochdruck je nach Lage." },
         { step: 4, title: "Siphon", description: "Bei Bedarf Siphon reinigen oder tauschen." },
         { step: 5, title: "Test", description: "Wasser muss schnell ablaufen." },
@@ -757,10 +733,6 @@ export const enhancedServiceContent: Record<string, EnhancedServiceContent> = {
       {
         question: "Warum riecht es aus dem Waschbecken?",
         answer: "Meist Ablagerungen im Siphon oder Rohr. Regelmäßig heißes Wasser durchlaufen lassen hilft vorbeugen."
-      },
-      {
-        question: "Was kostet die Reinigung?",
-        answer: "Der Paketpreis für eine Standard-Reinigung beginnt bei 79 €. Ob diese Leistung für Ihren Ablauf passt, klären wir vor der Beauftragung."
       },
     ]
   },

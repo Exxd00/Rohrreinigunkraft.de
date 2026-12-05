@@ -1,4 +1,3 @@
-import { assessmentPricingText, consumerPriceText, declinedCleaningText, emergencySurchargeText, travelFeeText } from "./assessment-pricing";
 import { company } from "./company";
 
 /**
@@ -20,7 +19,6 @@ export interface FAQItem {
 }
 
 export type FAQCategory =
-  | "kosten" // الأسعار
   | "ablauf" // العملية
   | "notfall" // الطوارئ
   | "technik" // التقنية
@@ -34,7 +32,6 @@ export type FAQCategory =
 
 export type FAQPage =
   | "homepage"
-  | "preise"
   | "hausverwaltung"
   | "service-rohrreinigung"
   | "service-kanalreinigung"
@@ -48,191 +45,20 @@ export type FAQPage =
   | "faq";
 
 // ============================================
-// الأسعار - KOSTEN (30 أسئلة)
+// العملية - ABLAUF (20 أسئلة)
 // ============================================
-export const kostenFAQ: FAQItem[] = [
+export const ablaufFAQ: FAQItem[] = [
   {
     id: "rechnung-pruefen",
     question: "Was kann ich tun, wenn ich eine Rechnung mit Ihrem Namen nicht zuordnen kann?",
-    shortAnswer: "Vergleichen Sie die aufgeführten Arbeiten und Beträge mit Ihrem Auftrag.",
-    fullAnswer: `Rufen Sie uns vor der Zahlung selbst unter ${company.contact.phoneDisplay} an. Sie finden diese Nummer auch in unserem Impressum. Halten Sie das Einsatzdatum und, falls vorhanden, die Rechnungsnummer bereit.`,
-    category: "kosten",
+    shortAnswer: "Vergleichen Sie die aufgeführten Arbeiten mit Ihrem Auftrag.",
+    fullAnswer: `Rufen Sie uns selbst unter ${company.contact.phoneDisplay} an. Sie finden diese Nummer auch in unserem Impressum. Halten Sie das Einsatzdatum und, falls vorhanden, die Rechnungsnummer bereit.`,
+    category: "ablauf",
     page: ["faq"],
     keywords: ["rechnung prüfen", "rechnung zuordnen", "rechnungsnummer"],
     priority: "medium",
     schema: true
   },
-  {
-    id: "kosten-1",
-    question: "Was kostet eine Rohrreinigung?",
-    shortAnswer: "Einfache Rohrreinigung ab 79 €. Der konkrete Festpreis richtet sich nach dem betroffenen Abschnitt.",
-    fullAnswer: `${consumerPriceText} Ein zugänglicher Ablauf und eine Verstopfung tief in der Leitung erfordern unterschiedliche Arbeiten. Sie erhalten den Preis für die vereinbarte Leistung vor Arbeitsbeginn.`,
-    category: "kosten",
-    page: ["homepage", "preise", "faq"],
-    keywords: ["rohrreinigung kosten", "rohrreinigung preis", "was kostet rohrreinigung"],
-    priority: "high",
-    schema: true
-  },
-  {
-    id: "kosten-2",
-    question: "Was ist bei der Diagnose kostenlos?",
-    shortAnswer: assessmentPricingText,
-    fullAnswer: "Wir besprechen den Preis weiterer Arbeiten mit Ihnen, bevor Sie den Auftrag erteilen.",
-    category: "kosten",
-    page: ["homepage", "preise", "faq"],
-    keywords: ["diagnose kostenlos", "kostenlose begutachtung"],
-    priority: "high",
-    schema: true
-  },
-  {
-    id: "kosten-3",
-    question: "Kann der Preis NACH der Arbeit steigen?",
-    shortAnswer: "Der vereinbarte Festpreis gilt für den beschriebenen Umfang.",
-    fullAnswer: "Bei einem zusätzlichen Befund besprechen wir die weiteren Möglichkeiten und ihren Preis. Sie entscheiden gesondert über die Erweiterung.",
-    category: "kosten",
-    page: ["preise", "faq"],
-    keywords: ["festpreis", "nachforderung", "preis steigt"],
-    priority: "high",
-    schema: true
-  },
-  {
-    id: "kosten-4",
-    question: "Wann erfahre ich die Kosten für einen Besuch?",
-    shortAnswer: travelFeeText,
-    fullAnswer: declinedCleaningText,
-    category: "kosten",
-    page: ["preise", "faq"],
-    keywords: ["anfahrt kosten", "anfahrtskosten"],
-    priority: "medium",
-    schema: true
-  },
-  {
-    id: "kosten-5",
-    question: "Was kostet der Notdienst nachts oder am Wochenende?",
-    shortAnswer: "Der Zeitpunkt kann den Preis des Einsatzes verändern.",
-    fullAnswer: emergencySurchargeText,
-    category: "kosten",
-    page: ["preise", "service-notdienst", "faq"],
-    keywords: ["notdienst kosten", "nachtzuschlag", "wochenendzuschlag"],
-    priority: "high",
-    schema: true
-  },
-  {
-    id: "kosten-6",
-    question: "Muss ich bei Ablehnung etwas zahlen?",
-    shortAnswer: declinedCleaningText,
-    fullAnswer: "Mit einer Anfrage beauftragen Sie keine Reinigung.",
-    category: "kosten",
-    page: ["preise", "faq"],
-    keywords: ["ablehnung", "keine kosten"],
-    priority: "medium",
-    schema: true
-  },
-  {
-    id: "kosten-7",
-    question: "Wie kann ich bezahlen?",
-    shortAnswer: "Die verfügbaren Zahlungsarten klären wir vor der Beauftragung.",
-    fullAnswer: "Wenn Sie eine bestimmte Zahlungsart oder eine auf mehrere Objekte aufgeteilte Abrechnung benötigen, geben Sie uns bei der Terminvereinbarung Bescheid.",
-    category: "kosten",
-    page: ["preise", "faq"],
-    keywords: ["zahlung", "bezahlung", "rechnung"],
-    priority: "medium",
-    schema: true
-  },
-  {
-    id: "kosten-8",
-    question: "Was kostet eine Kamera-Inspektion?",
-    shortAnswer: "Die TV-Inspektion beginnt bei 129 €. Für die Kamerabefahrung mit schriftlichem Befundbericht gilt der Paketpreis ab 149 €.",
-    fullAnswer: "Mit dem Berichtspaket erhalten Sie die vereinbarte Bilddokumentation und einen schriftlichen Befund zum untersuchten Abschnitt.",
-    category: "kosten",
-    page: ["preise", "service-kamera", "faq"],
-    keywords: ["kamera inspektion kosten", "kamerabefahrung preis"],
-    priority: "high",
-    schema: true
-  },
-  {
-    id: "kosten-9",
-    question: "Was kostet Toilette entstopfen?",
-    shortAnswer: "Eine einfache WC-Reinigung beginnt bei 79 €.",
-    fullAnswer: "Zur Orientierung für eine WC-Reinigung sind 80–130 € angesetzt. Ob die Störung am WC oder weiter hinten liegt, beeinflusst die benötigte Technik. Den konkreten Preis erfahren Sie vor der Reinigung.",
-    category: "kosten",
-    page: ["preise", "service-toilette", "faq"],
-    keywords: ["toilette verstopft kosten", "wc entstopfen preis"],
-    priority: "high",
-    schema: true
-  },
-  {
-    id: "kosten-10",
-    question: "Lohnt sich ein Wartungsvertrag?",
-    shortAnswer: "Wartung beginnt bei 29 € pro Einheit und Monat.",
-    fullAnswer: "Bei wiederkehrenden Störungen können regelmäßige Termine sinnvoll sein. Im Angebot stehen die einbezogenen Einheiten, Leistungen, Intervalle und Vertragsdauer.",
-    category: "kosten",
-    page: ["preise", "hausverwaltung", "faq"],
-    keywords: ["wartungsvertrag kosten", "wartung lohnt sich"],
-    priority: "medium",
-    schema: true
-  },
-  {
-    id: "kosten-11",
-    question: "Warum sind die Preise 'ab'?",
-    shortAnswer: "Der Einstiegspreis gilt für eine einfache, zugängliche Verstopfung.",
-    fullAnswer: "Bei tiefer liegenden Ablagerungen oder mehreren betroffenen Anschlüssen kann ein anderer Aufwand entstehen. Sie erfahren vor der Arbeit, was der vereinbarte Umfang kostet.",
-    category: "kosten",
-    page: ["preise", "faq"],
-    keywords: ["ab preis", "warum ab"],
-    priority: "medium",
-    schema: true
-  },
-  {
-    id: "kosten-12",
-    question: "Was bestimmt den Preis?",
-    shortAnswer: "Hauptsächlich: Tiefe der Verstopfung, Art (Fett/Wurzeln/Fremdkörper), Zugänglichkeit und nötige Technik.",
-    fullAnswer: "Der Preis richtet sich nach dem Aufwand: Wie tief sitzt die Verstopfung? Wodurch wird sie verursacht, etwa durch Haare oder Wurzeln? Wie gut erreichbar ist die Stelle? Welche Technik brauchen wir? All das sehen wir bei der kostenlosen Ersteinschätzung und nennen dann den Festpreis.",
-    category: "kosten",
-    page: ["preise", "faq"],
-    keywords: ["preis faktoren", "was bestimmt preis"],
-    priority: "medium",
-    schema: true
-  },
-  {
-    id: "kosten-13",
-    question: "Was kostet Kanalreinigung?",
-    shortAnswer: "Kanalreinigung beginnt bei 149 €.",
-    fullAnswer: "Der Orientierungsrahmen für die Kanalreinigung liegt bei 180–350 €. Länge, Zugang und Zustand des Abschnitts bestimmen das Verfahren und den konkreten Preis. Bei passenden Paketen können Sie eine Kameraprüfung ab 50 € als Zusatzleistung vereinbaren.",
-    category: "kosten",
-    page: ["preise", "service-kanalreinigung", "faq"],
-    keywords: ["kanalreinigung kosten", "kanal reinigen preis"],
-    priority: "high",
-    schema: true
-  },
-  {
-    id: "kosten-14",
-    question: "Gibt es versteckte Kosten?",
-    shortAnswer: "Vor dem Auftrag klären wir Umfang und Preis.",
-    fullAnswer: "Zusätzliche Arbeiten, etwa ein schriftlicher Bericht oder eine weiterführende Prüfung, beauftragen Sie gesondert.",
-    category: "kosten",
-    page: ["preise", "homepage", "faq"],
-    keywords: ["versteckte kosten", "keine extras"],
-    priority: "high",
-    schema: true
-  },
-  {
-    id: "kosten-15",
-    question: "Was kostet die Komplett-Lösung?",
-    shortAnswer: "Die Komplett-Lösung beginnt bei 249 €.",
-    fullAnswer: "Das Paket verbindet Reinigung, Kamera-Inspektion und einen Bericht zum untersuchten Abschnitt. Vor Beginn klären wir den Umfang für Ihre Leitung.",
-    category: "kosten",
-    page: ["preise", "faq"],
-    keywords: ["komplett lösung preis", "paket kosten"],
-    priority: "high",
-    schema: true
-  }
-];
-
-// ============================================
-// العملية - ABLAUF (20 أسئلة)
-// ============================================
-export const ablaufFAQ: FAQItem[] = [
   {
     id: "termin-pruefen",
     question: "Wie prüfe ich, ob ein Besuch mit Rohrreinigung Kraft vereinbart wurde?",
@@ -247,8 +73,8 @@ export const ablaufFAQ: FAQItem[] = [
   {
     id: "ablauf-1",
     question: "Wie läuft ein Einsatz ab?",
-    shortAnswer: "Sie schildern das Problem, stimmen einen Termin ab und entscheiden vor der Reinigung über das Angebot.",
-    fullAnswer: "Vor dem Termin erfahren Sie die Besuchskonditionen. Nach der ersten Einschätzung klären wir den Arbeitsumfang und Preis mit Ihnen.",
+    shortAnswer: "Sie schildern das Problem, stimmen einen Termin ab und geben die Arbeiten vor Beginn frei.",
+    fullAnswer: "Am Telefon klären wir die genaue Adresse und den Zugang. Vor Ort besprechen wir mit Ihnen, welche Leitung betroffen ist und wie wir vorgehen können.",
     category: "ablauf",
     page: ["homepage", "faq"],
     keywords: ["wie läuft ab", "einsatz ablauf"],
@@ -303,7 +129,7 @@ export const ablaufFAQ: FAQItem[] = [
     id: "ablauf-6",
     question: "Arbeiten Sie auch nachts und am Wochenende?",
     shortAnswer: "Einen möglichen Einsatztermin klären wir telefonisch.",
-    fullAnswer: "Nennen Sie die Adresse und den gewünschten Zeitraum. Bei einem Termin am Abend, in der Nacht oder am Wochenende bestätigen wir Ihnen die geltenden Zuschläge vor der Beauftragung.",
+    fullAnswer: "Nennen Sie Ihre Adresse und schildern Sie, ob Wasser austritt. Wir besprechen am Telefon, wann jemand zu Ihnen kommen kann.",
     category: "ablauf",
     page: ["homepage", "service-notdienst", "faq"],
     keywords: ["nachts", "wochenende", "feiertag"],
@@ -350,7 +176,7 @@ export const ablaufFAQ: FAQItem[] = [
     fullAnswer: "Teilen Sie uns die Rechnungsanschrift mit. Für eine Hausverwaltung können auch Objektbezeichnung und Bestellnummer wichtig sein.",
     category: "ablauf",
     page: ["faq"],
-    keywords: ["rechnung", "quittung", "mwst"],
+    keywords: ["rechnung", "quittung"],
     priority: "low",
     schema: false
   }
@@ -416,17 +242,6 @@ export const notfallFAQ: FAQItem[] = [
     schema: true
   },
   {
-    id: "notfall-6",
-    question: "Was kostet der Notdienst nachts?",
-    shortAnswer: "Für die Nacht von 22 bis 6 Uhr ist ein zeitabhängiger Zuschlag von 40 € vorgesehen.",
-    fullAnswer: emergencySurchargeText,
-    category: "notfall",
-    page: ["service-notdienst", "preise", "faq"],
-    keywords: ["notdienst nachts kosten", "nachtzuschlag"],
-    priority: "high",
-    schema: true
-  },
-  {
     id: "notfall-7",
     question: "Was tun bei Wasser im Keller?",
     shortAnswer: "Betreten Sie den überfluteten Keller nicht. Es kann Stromschlaggefahr bestehen.",
@@ -463,7 +278,7 @@ export const notfallFAQ: FAQItem[] = [
     id: "notfall-10",
     question: "Kommen Sie auch an Feiertagen?",
     shortAnswer: "Feiertagstermine sind nach Verfügbarkeit möglich.",
-    fullAnswer: "Für den Feiertag gilt der zeitabhängige Zuschlag von 30 €. Welche Zuschläge für den gewünschten Zeitpunkt zusammen anfallen, klären wir vor der Terminbestätigung.",
+    fullAnswer: "Nennen Sie uns die Einsatzadresse. Wir klären die Verfügbarkeit für den gewünschten Termin.",
     category: "notfall",
     page: ["service-notdienst", "faq"],
     keywords: ["feiertag notdienst", "weihnachten notdienst"],
@@ -479,22 +294,11 @@ export const b2bFAQ: FAQItem[] = [
   {
     id: "b2b-1",
     question: "Bieten Sie Rahmenverträge für Hausverwaltungen?",
-    shortAnswer: "Für mehrere Objekte können Sie ein Rahmenangebot anfragen.",
-    fullAnswer: "Ansprechpartner, Abrechnung, Leistungen und mögliche Einsatzzeiten werden vereinbart.",
+    shortAnswer: "Sprechen Sie uns an, wenn Sie mehrere Objekte betreuen.",
+    fullAnswer: "Gemeinsam legen wir Zuständigkeiten, die betroffenen Anlagen und mögliche Einsatzzeiten fest.",
     category: "b2b",
     page: ["hausverwaltung", "faq"],
-    keywords: ["rahmenvertrag hausverwaltung", "b2b rabatt"],
-    priority: "high",
-    schema: true
-  },
-  {
-    id: "b2b-2",
-    question: "Was kostet ein Wartungsvertrag?",
-    shortAnswer: "Wartung beginnt bei 29 € pro Einheit und Monat.",
-    fullAnswer: "Als Orientierung gelten 29–49 € pro Einheit und Monat. Einheiten, Intervalle, Leistungen und zusätzliche Einsätze regelt das Angebot.",
-    category: "b2b",
-    page: ["hausverwaltung", "preise", "faq"],
-    keywords: ["wartungsvertrag kosten", "wartung pro einheit"],
+    keywords: ["rahmenvertrag hausverwaltung", "mehrere objekte"],
     priority: "high",
     schema: true
   },
@@ -502,7 +306,7 @@ export const b2bFAQ: FAQItem[] = [
     id: "b2b-3",
     question: "Bekommen wir Dokumentation für die WEG-Versammlung?",
     shortAnswer: "Bildmaterial und ein schriftlicher Bericht können vereinbart werden.",
-    fullAnswer: "Benennen Sie vorab, welche Unterlagen die Verwaltung benötigt. Umfang und Preis werden im Auftrag festgehalten.",
+    fullAnswer: "Benennen Sie vorab, welche Unterlagen die Verwaltung benötigt. Wir halten den vereinbarten Umfang im Auftrag fest.",
     category: "b2b",
     page: ["hausverwaltung", "faq"],
     keywords: ["dokumentation weg", "protokoll hausverwaltung"],
@@ -543,21 +347,10 @@ export const b2bFAQ: FAQItem[] = [
     schema: true
   },
   {
-    id: "b2b-7",
-    question: "Bieten Sie Sammelrechnungen an?",
-    shortAnswer: "Eine Sammelrechnung kann vereinbart werden.",
-    fullAnswer: "Teilen Sie uns Objekt- und Kostenstellennummern mit, damit wir die Abrechnung vorab abstimmen können.",
-    category: "b2b",
-    page: ["hausverwaltung", "faq"],
-    keywords: ["sammelrechnung", "monatliche rechnung"],
-    priority: "medium",
-    schema: true
-  },
-  {
     id: "b2b-8",
     question: "Arbeiten Sie auch nachts für Gewerbekunden?",
     shortAnswer: "Nennen Sie ein Terminfenster außerhalb Ihrer Öffnungszeiten.",
-    fullAnswer: "Wir prüfen die Verfügbarkeit und besprechen Zugang, betriebliche Einschränkungen und mögliche Zuschläge vor der Beauftragung.",
+    fullAnswer: "Wir prüfen die Verfügbarkeit und besprechen den Zugang und betriebliche Einschränkungen vor der Beauftragung.",
     category: "b2b",
     page: ["hausverwaltung", "faq"],
     keywords: ["nachts arbeiten gewerbe", "außerhalb öffnungszeiten"],
@@ -575,17 +368,6 @@ export const b2bFAQ: FAQItem[] = [
     priority: "medium",
     schema: true
   },
-  {
-    id: "b2b-10",
-    question: "Gibt es Rabatt für viele Objekte?",
-    shortAnswer: "Für mehrere Objekte können Sie ein individuelles Angebot anfragen.",
-    fullAnswer: "Beschreiben Sie Objekte und Leistungsbedarf. Vereinbarte Vergünstigungen und ihre Voraussetzungen stehen im Angebot.",
-    category: "b2b",
-    page: ["hausverwaltung", "faq"],
-    keywords: ["rabatt viele objekte", "mengenrabatt"],
-    priority: "medium",
-    schema: true
-  }
 ];
 
 // ============================================
@@ -596,7 +378,7 @@ export const regionFAQ: FAQItem[] = [
     id: "region-1",
     question: "In welchen Städten sind Sie tätig?",
     shortAnswer: "Nürnberg und Umgebung; die genaue Adresse prüfen wir vorab.",
-    fullAnswer: "Wir sind in Nürnberg und Umgebung für Sie da. Dazu gehören unter anderem Fürth, Erlangen, Schwabach, Lauf und Roth. Für Ortsteile am Rand gilt die genaue Adresse; Anfahrt und mögliche Zuschläge besprechen wir vor einer Zusage.",
+    fullAnswer: "Wir sind in Nürnberg und Umgebung für Sie da. Dazu gehören unter anderem Fürth, Erlangen, Schwabach, Lauf und Roth. Am Rand des Einsatzgebiets prüfen wir die genaue Adresse vor der Terminbestätigung.",
     category: "region",
     page: ["homepage", "faq"],
     keywords: ["einsatzgebiet", "welche städte"],
@@ -639,7 +421,7 @@ export const regionFAQ: FAQItem[] = [
   {
     id: "region-5",
     question: "Kann ich einen Besuch in Schwabach vereinbaren?",
-    shortAnswer: travelFeeText,
+    shortAnswer: "In Schwabach können Sie einen Einsatz anfragen.",
     fullAnswer: "Nennen Sie uns Ihre genaue Adresse, damit wir den Termin und das Einsatzgebiet prüfen können.",
     category: "region",
     page: ["faq"],
@@ -650,8 +432,8 @@ export const regionFAQ: FAQItem[] = [
   {
     id: "region-6",
     question: "Kommen Sie auch nach Forchheim?",
-    shortAnswer: "Keine pauschale Zusage: Wir prüfen zunächst die genaue Adresse.",
-    fullAnswer: "Unser reguläres Einsatzgebiet umfasst Nürnberg und Umgebung. Forchheim gehört nicht pauschal zu den ausgewiesenen Einsatzorten. Wir prüfen zunächst die konkrete Adresse und Verfügbarkeit; eine Zusage für Forchheim und Umgebung erfolgt nicht automatisch.",
+    shortAnswer: "Wir prüfen zunächst die genaue Adresse.",
+    fullAnswer: "Unser reguläres Einsatzgebiet umfasst Nürnberg und Umgebung. Forchheim gehört nicht zum regulären Einsatzgebiet. Wir prüfen zunächst die konkrete Adresse und Verfügbarkeit; eine Zusage für Forchheim und Umgebung erfolgt nicht automatisch.",
     category: "region",
     page: ["faq"],
     keywords: ["forchheim rohrreinigung"],
@@ -690,7 +472,7 @@ export const serviceFAQ: FAQItem[] = [
     id: "service-2",
     question: "Machen Sie auch Kamera-Inspektionen?",
     shortAnswer: "Eine Kamera kann den zugänglichen Rohrabschnitt sichtbar machen.",
-    fullAnswer: "Für eine Befahrung mit schriftlichem Befundbericht gilt der Einstiegspreis von 149 €. Umfang und Dokumentation stimmen wir vor der Beauftragung ab.",
+    fullAnswer: "Bei wiederkehrenden Störungen kann die Kamera zum Beispiel einen Rohrversatz sichtbar machen. Vor der Untersuchung klären wir die Fragestellung und den erreichbaren Abschnitt. Einen schriftlichen Befundbericht können Sie gesondert vereinbaren.",
     category: "service",
     page: ["service-kamera", "faq"],
     keywords: ["kamera inspektion", "rohr kamera"],
@@ -751,9 +533,9 @@ export const garantieFAQ: FAQItem[] = [
     id: "garantie-1",
     question: "Gibt es eine Garantie auf Ihre Arbeit?",
     shortAnswer: "Ihre gesetzlichen Mängelrechte gelten für die beauftragte Arbeit.",
-    fullAnswer: "Eine zusätzliche vertragliche Zusage ergibt sich aus dem jeweiligen Angebot. Bei einer Beanstandung helfen uns Einsatzadresse, Datum und eine Beschreibung des Mangels.",
+    fullAnswer: "Bei einer Beanstandung helfen uns Einsatzadresse, Datum und eine Beschreibung des Mangels.",
     category: "garantie",
-    page: ["preise", "faq"],
+    page: ["faq"],
     keywords: ["garantie rohrreinigung", "wie lange garantie"],
     priority: "high",
     schema: true
@@ -762,21 +544,10 @@ export const garantieFAQ: FAQItem[] = [
     id: "garantie-2",
     question: "Was ist wenn das Problem wiederkommt?",
     shortAnswer: "Melden Sie uns den betroffenen Ablauf, das Auftragsdatum und die neue Beobachtung.",
-    fullAnswer: "Wir prüfen, ob die Beanstandung mit der ursprünglichen Leistung zusammenhängt. Über zusätzliche, separat zu beauftragende Leistungen entscheiden Sie nach einem Angebot.",
+    fullAnswer: "Wir prüfen, ob die Beanstandung mit der ursprünglichen Leistung zusammenhängt. Weitere Untersuchungen stimmen wir mit Ihnen ab.",
     category: "garantie",
-    page: ["preise", "faq"],
+    page: ["faq"],
     keywords: ["problem kommt wieder", "verstopfung wiederholt"],
-    priority: "high",
-    schema: true
-  },
-  {
-    id: "garantie-3",
-    question: "Was bedeutet 'Festpreis'?",
-    shortAnswer: "Der Festpreis gilt für den vereinbarten Leistungsumfang.",
-    fullAnswer: "Wird eine zusätzliche Arbeit sinnvoll, erläutern wir den Befund und nennen deren Preis vor Ihrer Entscheidung.",
-    category: "garantie",
-    page: ["preise", "homepage", "faq"],
-    keywords: ["was ist festpreis", "festpreis bedeutung"],
     priority: "high",
     schema: true
   },
@@ -786,8 +557,8 @@ export const garantieFAQ: FAQItem[] = [
     shortAnswer: "Umfang und Termin einer Nachkontrolle ergeben sich aus dem Auftrag.",
     fullAnswer: "Schildern Sie die Beobachtung. Wir prüfen, welche nächsten Schritte für Ihre Leitung sinnvoll sind. Ihre gesetzlichen Mängelrechte bleiben unberührt.",
     category: "garantie",
-    page: ["preise", "faq"],
-    keywords: ["nachkontrolle", "nachprüfung kostenlos"],
+    page: ["faq"],
+    keywords: ["nachkontrolle", "nachprüfung"],
     priority: "medium",
     schema: true
   },
@@ -880,7 +651,6 @@ export const problemeFAQ: FAQItem[] = [
 // جمع كل الأسئلة
 // ============================================
 export const allFAQ: FAQItem[] = [
-  ...kostenFAQ,
   ...ablaufFAQ,
   ...notfallFAQ,
   ...b2bFAQ,
@@ -926,7 +696,6 @@ export function searchFAQ(query: string): FAQItem[] {
 export const faqStats = {
   total: allFAQ.length,
   byCategory: {
-    kosten: kostenFAQ.length,
     ablauf: ablaufFAQ.length,
     notfall: notfallFAQ.length,
     b2b: b2bFAQ.length,

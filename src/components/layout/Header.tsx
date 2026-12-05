@@ -27,7 +27,6 @@ const citySlugs = new Set(municipalities.map((city) => city.slug));
 const navigation = [
   { name: "Leistungen", href: "/leistungen" },
   { name: "Städte", href: "/staedte" },
-  { name: "Preise", href: "/preise" },
   { name: "Für Gewerbe", href: "/hausverwaltung" },
   { name: "FAQ", href: "/faq" },
   { name: "Kontakt", href: "/kontakt" },
@@ -39,7 +38,7 @@ const quickServices = [
   { name: "Notdienst", slug: "rohrreinigung-notdienst" },
   { name: "TV-Inspektion", slug: "kamera-inspektion" },
 ];
-const darkHeroPages = ["/", "/service", "/preise", "/hausverwaltung", "/faq"];
+const darkHeroPages = ["/", "/service", "/hausverwaltung", "/faq"];
 
 export default function Header() {
   const pathname = usePathname();

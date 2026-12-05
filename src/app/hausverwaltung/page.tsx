@@ -10,21 +10,16 @@ import {
   Home,
   CheckCircle,
   Clock,
-  FileText,
   Shield,
-  ArrowRight,
-  Calendar,
   MessageSquare,
-  Zap,
-  Euro
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/data/company";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://rohrreinigung-kraft.de/hausverwaltung" },
-  title: "Rohrreinigung für Hausverwaltungen & Gewerbe | Festpreise & Rahmenverträge",
-  description: "B2B-Service für Hausverwaltungen, WEG & Gewerbe. Wartung ab 29 € pro Einheit und Monat. Vereinbaren Sie Zugang, Einsatzumfang und Dokumentation für Ihre Objekte.",
+  title: "Rohrreinigung für Hausverwaltungen & Gewerbe in Nürnberg",
+  description: "B2B-Service für Hausverwaltungen, WEG & Gewerbe. Vereinbaren Sie Zugang, Einsatzumfang und Dokumentation für Ihre Objekte.",
 };
 
 const targetGroups = [
@@ -35,7 +30,7 @@ const targetGroups = [
     benefits: [
       "Prioritäts-Notdienst nach Vereinbarung",
       "Dokumentation für WEG-Versammlungen",
-      "Rahmenverträge mit Festkonditionen",
+      "Rahmenverträge für mehrere Objekte",
       "Kontakt für Rückfragen festlegen",
     ],
   },
@@ -45,7 +40,7 @@ const targetGroups = [
     description: "Wartung und Reparatur gemeinsam mit der Verwaltung planen",
     benefits: [
       "Koordinierte Termine für alle Einheiten",
-      "Sammelrechnung oder Einzelabrechnung",
+      "Zugang zu Gemeinschaftsleitungen abstimmen",
       "Protokolle für die Eigentümerversammlung",
       "Regelmäßige Wartungsplanung",
     ],
@@ -67,59 +62,10 @@ const targetGroups = [
     description: "Zuverlässiger Partner für Ihre Objekte in Nürnberg und Umgebung",
     benefits: [
       "Einsatztermin nach Vereinbarung",
-      "Transparente Abrechnung",
+      "Störungen je Objekt dokumentieren",
       "Ein Ansprechpartner für alle Objekte",
       "Flexible Terminvereinbarung",
     ],
-  },
-];
-
-// Concrete B2B pricing packages
-const b2bPackages = [
-  {
-    name: "Einzelauftrag",
-    subtitle: "Bei Bedarf",
-    icon: Zap,
-    features: [
-      "Keine Bindung",
-      "Kostenlose Ersteinschätzung vor Ort",
-      "Festpreis vor Arbeitsbeginn",
-      "Dokumentation auf Wunsch",
-      "Zahlungsweise vorab klären",
-    ],
-    pricing: "Reguläre Preise",
-    pricingNote: "Ab 79€ je nach Aufwand",
-    recommended: false
-  },
-  {
-    name: "Rahmenvertrag",
-    subtitle: "5+ Objekte",
-    icon: FileText,
-    features: [
-      "10 % Rabatt für die im Vertrag vereinbarten Einsätze",
-      "Priorität für Störungen vereinbaren",
-      "Persönlicher Ansprechpartner",
-      "Monatliche Sammelrechnung",
-      "Umfang der jährlichen Inspektion vereinbaren",
-    ],
-    pricing: "10 % Vertragsrabatt",
-    pricingNote: "Geltungsbereich laut Rahmenangebot",
-    recommended: true
-  },
-  {
-    name: "Wartungsvertrag",
-    subtitle: "Präventiv",
-    icon: Calendar,
-    features: [
-      "Regelmäßige Wartungstermine",
-      "Wiederkehrende Störungen je Objekt dokumentieren",
-      "Festpreis pro Einheit/Monat",
-      "Umfang kleiner Reparaturen im Angebot klären",
-      "Bereitschaftszeiten im Vertrag festlegen",
-    ],
-    pricing: "Ab 29€",
-    pricingNote: "pro Einheit / Monat",
-    recommended: false
   },
 ];
 
@@ -127,12 +73,12 @@ const process = [
   {
     step: 1,
     title: "Erstgespräch",
-    description: "Wir besprechen Ihre Objektstruktur und Anforderungen. Kostenlos und unverbindlich.",
+    description: "Sie nennen uns die Objektadressen und beschreiben, welche Leitungen betroffen sind.",
   },
   {
     step: 2,
-    title: "Individuelles Angebot",
-    description: "Sie erhalten ein transparentes Angebot mit allen Konditionen. Keine versteckten Kosten.",
+    title: "Einsatz planen",
+    description: "Wir klären mit Ihnen die Zugänge, die gewünschten Arbeiten und wer vor Ort öffnen kann.",
   },
   {
     step: 3,
@@ -189,10 +135,6 @@ export default function HausverwaltungPage() {
                 <Clock className="w-4 h-4 text-primary" />
                 <span className="text-sm font-medium">Termine nach Abstimmung</span>
               </div>
-              <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full">
-                <Euro className="w-4 h-4 text-emerald-400" />
-                <span className="text-sm font-medium">Wartung ab 29 €/Einheit und Monat</span>
-              </div>
             </div>
 
             {/* CTA */}
@@ -200,7 +142,7 @@ export default function HausverwaltungPage() {
               <Link href="/kontakt?type=b2b">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white h-14 px-8 shadow-lg">
                   <MessageSquare className="w-5 h-5 mr-2" />
-                  Angebot anfragen
+                  Kontakt aufnehmen
                 </Button>
               </Link>
               <TrackedPhoneLink source="hausverwaltung_hero" href={`tel:${company.contact.phone}`}>
@@ -214,80 +156,6 @@ export default function HausverwaltungPage() {
         </div>
       </section>
       <VideoShowcase />
-
-      {/* B2B Packages - Clear Pricing */}
-      <section className="py-12 md:py-16 bg-white dark:bg-gray-900">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
-              Klare Konditionen für Hausverwaltungen & Gewerbe
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
-              Vergleichen Sie Einzelauftrag, Rahmenvertrag und regelmäßige Wartung. Ihr Angebot nennt die Leistungen und den vereinbarten Preis.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {b2bPackages.map((pkg) => {
-              const Icon = pkg.icon;
-              return (
-                <div
-                  key={pkg.name}
-                  className={`relative bg-white dark:bg-gray-800 rounded-2xl p-6 border-2 transition-all hover:shadow-lg ${
-                    pkg.recommended
-                      ? 'border-primary shadow-lg shadow-primary/10'
-                      : 'border-gray-100 dark:border-gray-700'
-                  }`}
-                >
-                  {pkg.recommended && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-white text-xs font-bold rounded-full">
-                      Für mehrere Objekte
-                    </div>
-                  )}
-
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${
-                    pkg.recommended ? 'bg-primary/20' : 'bg-gray-100 dark:bg-gray-700'
-                  }`}>
-                    <Icon className={`w-6 h-6 ${pkg.recommended ? 'text-primary' : 'text-gray-600 dark:text-gray-400'}`} />
-                  </div>
-
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
-                    {pkg.name}
-                  </h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-                    {pkg.subtitle}
-                  </p>
-
-                  <div className="mb-4 pb-4 border-b border-gray-100 dark:border-gray-700">
-                    <p className="text-2xl font-bold text-primary">{pkg.pricing}</p>
-                    <p className="text-xs text-gray-500">{pkg.pricingNote}</p>
-                  </div>
-
-                  <ul className="space-y-2 mb-6">
-                    {pkg.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2 text-sm">
-                        <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                        <span className="text-gray-700 dark:text-gray-300">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link href="/kontakt?type=b2b">
-                    <Button className={`w-full ${
-                      pkg.recommended
-                        ? 'bg-primary hover:bg-primary/90 text-white'
-                        : 'bg-gray-100 hover:bg-gray-200 text-gray-900 dark:bg-gray-700 dark:text-white'
-                    }`}>
-                      Mehr erfahren
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
       {/* Target Groups */}
       <section className="py-12 md:py-16 bg-white dark:bg-gray-900">
@@ -387,7 +255,7 @@ export default function HausverwaltungPage() {
             <Link href="/kontakt?type=b2b">
               <Button size="lg" className="bg-primary hover:bg-primary/90 text-white h-14 px-8 shadow-lg">
                 <MessageSquare className="w-5 h-5 mr-2" />
-                Angebot anfragen
+                Kontakt aufnehmen
               </Button>
             </Link>
             <TrackedPhoneLink source="hausverwaltung_bottom_cta" href={`tel:${company.contact.phone}`}>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Phone, MessageCircle, Shield, Clock, CheckCircle } from "lucide-react";
+import { Phone, MessageCircle, Clock, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/data/company";
 import CallConfirmModal from "@/components/layout/CallConfirmModal";
@@ -33,16 +33,12 @@ export default function CTASection() {
               </h2>
               <p className="text-gray-300 text-lg max-w-xl mx-auto">
                 Beschreiben Sie kurz, welcher Ablauf betroffen ist und ob Wasser austritt.
-                Wir besprechen die nächsten Schritte und die Kosten mit Ihnen.
+                Wir besprechen die nächsten Schritte mit Ihnen.
               </p>
             </div>
 
             {/* Guarantees */}
             <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-8">
-              <div className="flex items-center gap-2 text-white/90">
-                <Shield className="w-5 h-5 text-emerald-400" />
-                <span className="text-sm font-medium">Festpreis vor Arbeit</span>
-              </div>
               <div className="flex items-center gap-2 text-white/90">
                 <Clock className="w-5 h-5 text-primary" />
                 <span className="text-sm font-medium">Ankunft telefonisch klären</span>

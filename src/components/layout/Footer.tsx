@@ -16,7 +16,6 @@ const footerLinks = {
     { name: "TV-Inspektion", href: "/service/kamera-inspektion" },
   ],
   info: [
-    { name: "Preise", href: "/preise" },
     { name: "Häufige Fragen", href: "/faq" },
     { name: "Für Gewerbe", href: "/hausverwaltung" },
     { name: "Unsere Arbeiten", href: "/arbeiten" },
@@ -115,7 +114,6 @@ export default function Footer() {
                     <p className="font-semibold text-white group-hover:text-emerald-400 transition-colors">
                       {company.contact.phoneDisplay}
                     </p>
-                    <p className="text-gray-400 text-sm">Kostenlose Beratung</p>
                   </div>
                 </button>
 

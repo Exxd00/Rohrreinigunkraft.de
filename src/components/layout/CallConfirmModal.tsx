@@ -141,7 +141,7 @@ export default function CallConfirmModal({
               <div className="flex items-center gap-2 mb-2">
                 <CheckCircle className="w-4 h-4 text-green-500 shrink-0" />
                 <span className="text-sm text-gray-700 dark:text-gray-300">
-                  Kostenlose Beratung
+                  Telefonische Beratung
                 </span>
               </div>
               <div className="flex items-center gap-2 mb-2">

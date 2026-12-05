@@ -68,7 +68,6 @@ const nextConfig = {
       { source: "/abflussreinigung", destination: "/service/abflussreinigung", permanent: true },
       { source: "/kamera-inspektion", destination: "/service/kamera-inspektion", permanent: true },
       { source: "/services", destination: "/leistungen", permanent: true },
-      { source: "/pricing", destination: "/preise", permanent: true },
       { source: "/about", destination: "/#about", permanent: true },
       { source: "/ueber-uns", destination: "/#about", permanent: true },
       { source: "/wp-admin/:path*", destination: "/", permanent: true },

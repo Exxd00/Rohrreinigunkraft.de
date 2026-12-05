@@ -1,10 +1,7 @@
 "use client";
 
-import { cameraReportPriceFrom } from "@/data/assessment-pricing";
-
 import {
   Eye,
-  Euro,
   Shield,
   FileCheck,
   ThumbsUp,
@@ -12,12 +9,6 @@ import {
 } from "lucide-react";
 
 const differentiators = [
-  {
-    icon: Euro,
-    title: "Was kostet die vereinbarte Arbeit?",
-    description: "Vor Arbeitsbeginn erfahren Sie, welche Leistung angeboten wird und welchen Gesamtpreis Sie dafür zahlen.",
-    color: "emerald"
-  },
   {
     icon: Eye,
     title: "Wo sitzt die Verstopfung?",
@@ -27,19 +18,19 @@ const differentiators = [
   {
     icon: FileCheck,
     title: "Was umfasst die Ersteinschätzung?",
-    description: "Die erste Einschätzung vor Ort ist kostenlos. Vor einer Terminbestätigung besprechen wir die Konditionen des Besuchs.",
+    description: "Zeigen Sie uns den betroffenen Ablauf und einen vorhandenen Revisionszugang. Vor der Reinigung besprechen wir, was sich dort prüfen lässt.",
     color: "amber"
   },
   {
     icon: Shield,
     title: "Wer gibt die Arbeit frei?",
-    description: "Sie entscheiden, ob Sie das Angebot annehmen. Weitere Arbeiten werden gesondert abgestimmt.",
+    description: "Sie entscheiden, welche Arbeiten Sie beauftragen. Weitere Arbeiten werden gesondert abgestimmt.",
     color: "blue"
   },
   {
     icon: Camera,
     title: "Wann gibt es einen Befundbericht?",
-    description: `Eine gesondert beauftragte Kamerabefahrung mit schriftlichem Befundbericht kostet ab ${cameraReportPriceFrom} €.`,
+    description: "Wenn Sie einen schriftlichen Befund benötigen, stimmen wir vor der Kamerabefahrung ab, welcher Leitungsabschnitt untersucht und dokumentiert werden soll.",
     color: "purple"
   },
   {
@@ -51,11 +42,6 @@ const differentiators = [
 ];
 
 const colorClasses = {
-  emerald: {
-    bg: "bg-emerald-50 dark:bg-emerald-900/20",
-    icon: "bg-emerald-100 dark:bg-emerald-900/40",
-    iconColor: "text-emerald-600 dark:text-emerald-400"
-  },
   primary: {
     bg: "bg-primary/5 dark:bg-primary/10",
     icon: "bg-primary/20 dark:bg-primary/30",

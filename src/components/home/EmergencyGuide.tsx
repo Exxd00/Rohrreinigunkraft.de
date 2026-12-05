@@ -102,18 +102,15 @@ const guideSteps: GuideStep[] = [
     iconBg: "bg-sky-500",
     description: "Was Sie bei unserem Einsatz erwarten können",
     dos: [
-      "Die erste Einschätzung vor Ort ist kostenlos",
-      "Sie erhalten einen verbindlichen Festpreis VOR Arbeitsbeginn",
       "Erst nach Ihrer Zustimmung beginnen wir mit der Arbeit",
       "Wir schützen Ihre Böden mit Abdeckungen",
       "Nach der Arbeit reinigen wir den Arbeitsbereich",
     ],
     donts: [
       "Kein Arbeitsbeginn ohne Ihre ausdrückliche Zustimmung",
-      "Keine versteckten Kosten oder Überraschungen",
       "Zusatzarbeiten nur nach Rücksprache beauftragen",
     ],
-    tip: "Fragen Sie nach Tipps zur Vorbeugung – unsere Techniker beraten Sie gerne kostenlos.",
+    tip: "Fragen Sie, wie Sie erneute Ablagerungen am betroffenen Ablauf vermeiden können.",
   },
 ];
 
@@ -299,7 +296,6 @@ export default function EmergencyGuide() {
                 Staut sich gerade Abwasser zurück?
               </h3>
               <p className="text-gray-300 mb-6 max-w-lg mx-auto">
-                Kostenlose Ersteinschätzung vor Ort. Festpreis vor Arbeitsbeginn.
                 Verfügbarkeit und Ankunft telefonisch klären.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">

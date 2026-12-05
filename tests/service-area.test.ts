@@ -40,14 +40,14 @@ test("every city has exactly eight individually authored service briefs", () => 
 
 test("sitemap contains unique, self-canonical public pages and no retired area", () => {
   const entries = sitemap();
-  assert.equal(entries.length, 355);
+  assert.equal(entries.length, 354);
   assert.equal(new Set(entries.map(entry => entry.url)).size, entries.length);
   assert.ok(entries.some(entry => entry.url.endsWith("/nuernberg/rohrreinigung")));
-  assert.equal(entries.some(entry => /\/(ansbach|forchheim|thank-you|admin)(\/|$)/.test(entry.url)), false);
+  assert.equal(entries.some(entry => /\/(ansbach|forchheim|thank-you|admin|preise|pricing)(\/|$)/.test(entry.url)), false);
   for (const entry of entries) {
     const path = new URL(entry.url).pathname;
     assert.equal(pageMetadata(path, "Title", "Description").alternates?.canonical, entry.url);
-    assert.equal(entry.lastModified, "2026-12-03");
+    assert.equal(entry.lastModified, "2026-12-05");
   }
 });
 

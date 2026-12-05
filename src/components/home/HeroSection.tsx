@@ -6,7 +6,6 @@ import {
   Phone,
   CheckCircle,
   MapPin,
-  Shield,
   Clock,
   ArrowRight,
   Zap
@@ -59,22 +58,13 @@ export default function HeroSection() {
                 Abfluss verstopft? Rohr dicht? Wir kümmern uns darum.
               </p>
               <p className="text-sm md:text-base text-white/70 max-w-2xl mx-auto">
-                Schildern Sie uns Ihr Problem. Wir besprechen die passende Hilfe
-                und nennen Ihnen den Preis <strong className="text-white">vor Arbeitsbeginn</strong>.
+                Schildern Sie uns Ihr Problem. Wir besprechen mit Ihnen, welche Reinigung infrage kommt.
                 Sie entscheiden, ob wir starten.
               </p>
             </div>
 
-            {/* TRUST GUARANTEES BAR */}
+            {/* Work approval */}
             <div className="flex flex-wrap justify-center gap-3 md:gap-6 mb-6">
-              <div className="flex items-center gap-2 text-white/90">
-                <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
-                <span className="text-xs md:text-sm font-medium">Ersteinschätzung kostenlos</span>
-              </div>
-              <div className="flex items-center gap-2 text-white/90">
-                <Shield className="w-4 h-4 md:w-5 md:h-5 text-primary" />
-                <span className="text-xs md:text-sm font-medium">Festpreis vor Arbeit</span>
-              </div>
               <div className="flex items-center gap-2 text-white/90">
                 <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-emerald-400" />
                 <span className="text-xs md:text-sm font-medium">Kein Start ohne OK</span>

@@ -25,7 +25,7 @@ export const municipalityNotes: Record<string, string> = {
   rednitzhembach:
     "Bei einem Rückstau in Rednitzhembach nennen Sie die betroffene Etage und ob Wasser auch ohne eigene Nutzung nachkommt. Diese Beobachtung hilft bei der Eingrenzung, ohne aus der Nähe zur Rednitz automatisch eine Ursache abzuleiten.",
   leinburg:
-    "Für Leinburg benötigen wir den Ortsteil und die vollständige Straße. Bei einem Termin zur Kameraprüfung nennen Sie den Untersuchungszweck und vorhandene Revisionsöffnungen, damit eine eventuell notwendige Vorreinigung im Angebot berücksichtigt werden kann.",
+    "Für Leinburg benötigen wir den Ortsteil und die vollständige Straße. Bei einem Termin zur Kameraprüfung nennen Sie den Untersuchungszweck und vorhandene Revisionsöffnungen, damit wir beurteilen können, ob die Leitung zuvor gereinigt werden muss.",
   schwanstetten:
     "Bei einer Anfrage aus Schwanstetten bitten wir um die genaue Objektlage statt nur um die Gemeindeangabe. Für einen Arbeitsbereich in einem Nebengebäude ist zusätzlich wichtig, ob dessen Entwässerung gemeinsam mit dem Wohnhaus verläuft.",
   buckenhof:

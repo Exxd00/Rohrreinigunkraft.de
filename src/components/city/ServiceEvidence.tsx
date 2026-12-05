@@ -22,10 +22,9 @@ export default function ServiceEvidence({ showVisitVerification = false }: { sho
           <h2 className="text-xl font-bold">Was wird vor der Arbeit geklärt?</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-slate-600 dark:text-slate-300">
             <li>Genaue Adresse, Zugänglichkeit und aktueller Umfang des Problems.</li>
-            <li>Verfügbarkeit, voraussichtliche Ankunft und Konditionen vor der Terminbestätigung.</li>
-            <li>Vereinbarte Leistung und Preis vor Arbeitsbeginn. Zusätzliche Untersuchung oder Reparatur gesondert.</li>
+            <li>Verfügbarkeit und voraussichtliche Ankunft.</li>
+            <li>Welche Arbeiten nötig sind und ob eine weitere Untersuchung sinnvoll ist.</li>
           </ul>
-          <Link href="/preise" className="mt-4 inline-block text-sm font-semibold text-sky-800 underline underline-offset-4 dark:text-sky-300">Preisübersicht und Bedingungen</Link>
         </div>
       </div>
     </section>

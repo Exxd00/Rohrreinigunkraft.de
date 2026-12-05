@@ -21,7 +21,7 @@ export default function AboutUs() {
               </p>
               <p className="text-gray-600 dark:text-gray-400">
                 Für Privatkunden, Hausverwaltungen und Gewerbe klären wir am Telefon den Zugang zur Leitung.
-                Vor Ort besprechen wir mit Ihnen, welche Reinigung infrage kommt und was sie kostet.
+                Vor Ort besprechen wir mit Ihnen, welche Reinigung infrage kommt.
               </p>
               <div className="mt-6 flex items-start gap-3 text-gray-700 dark:text-gray-300">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
@@ -46,9 +46,6 @@ export default function AboutUs() {
               <div className="text-center sm:text-left">
                 <p className="text-gray-600 dark:text-gray-400 mb-1">
                   Haben Sie Fragen? Rufen Sie uns an.
-                </p>
-                <p className="text-sm text-gray-500 dark:text-gray-500">
-                  Kostenlose Beratung – ohne Verpflichtung.
                 </p>
               </div>
               <TrackedPhoneLink source="about_home" href={`tel:${company.contact.phone}`}>

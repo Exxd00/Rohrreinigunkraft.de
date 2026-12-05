@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Phone,
   CheckCircle,
-  Shield,
   Camera,
   AlertTriangle,
   Droplets,
@@ -126,14 +125,11 @@ export default function ProblemProcess() {
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
-                So wissen Sie <span className="text-primary">VORHER</span>, was es kostet
+                So läuft die Rohrreinigung ab
               </h2>
-              <p className="text-gray-600 dark:text-gray-400">
-                Kein Rätselraten. Keine Überraschungen. So läuft es bei uns.
-              </p>
             </div>
 
-            <div className="grid md:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid md:grid-cols-3 gap-4 md:gap-6">
               {/* Step 1 */}
               <div className="relative bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg border border-gray-100 dark:border-gray-700">
                 <div className="absolute -top-3 -left-3 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm shadow-lg">
@@ -144,10 +140,7 @@ export default function ProblemProcess() {
                 </div>
                 <h3 className="font-bold text-gray-900 dark:text-white mb-2">Anruf</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Sie schildern das Problem. Wir klären die Verfügbarkeit und die Konditionen für einen Besuch.
-                </p>
-                <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
-                  → Keine Verpflichtung
+                  Sie schildern das Problem. Wir klären die Verfügbarkeit und vereinbaren einen Termin.
                 </p>
               </div>
 
@@ -163,32 +156,12 @@ export default function ProblemProcess() {
                 <p className="text-sm text-gray-600 dark:text-gray-400">
                   Vor Ort schauen wir uns den betroffenen Ablauf an und besprechen, welche Arbeit sinnvoll ist.
                 </p>
-                <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
-                  → Die erste Einschätzung ist kostenlos.
-                </p>
               </div>
 
               {/* Step 3 */}
               <div className="relative bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg border border-gray-100 dark:border-gray-700">
                 <div className="absolute -top-3 -left-3 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm shadow-lg">
                   3
-                </div>
-                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
-                  <Shield className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-bold text-gray-900 dark:text-white mb-2">Festpreis</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Wir nennen den genauen Preis. Sie wissen was kommt, bevor wir anfangen.
-                </p>
-                <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-medium">
-                  → Der Preis steht. Punkt.
-                </p>
-              </div>
-
-              {/* Step 4 */}
-              <div className="relative bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg border border-gray-100 dark:border-gray-700">
-                <div className="absolute -top-3 -left-3 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm shadow-lg">
-                  4
                 </div>
                 <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
                   <CheckCircle className="w-6 h-6 text-primary" />

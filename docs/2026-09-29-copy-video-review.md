@@ -5,11 +5,11 @@ Owner request: revise unappealing page/hero copy and show the homepage video sec
 
 ## What changes
 
-- Homepage: “Festpreis VOR dem ersten Handgriff.” becomes “Rohrreinigung in Nürnberg. Damit Ihr Alltag wieder läuft.” The introduction starts with the customer's blocked-drain problem and explains the next step.
-- 97 city pages: retain the location H1, introduce the problem, availability enquiry and price-before-work process. Local preparation details remain below the videos.
+- Homepage: “Rohrreinigung in Nürnberg. Damit Ihr Alltag wieder läuft.” The introduction starts with the customer's blocked-drain problem and explains the next step.
+- 97 city pages: retain the location H1 and introduce the problem and availability enquiry. Local preparation details remain below the videos.
 - 160 city/service pages: eight service-specific benefit/intro variants replace administrative preparation text in the hero. Individually authored local information remains in the body and FAQ.
 - 88 service pages: name the service and Nürnberg explicitly; use a service-specific or category-aware benefit and introduction.
-- General commercial pages: clearer enquiry, services, prices and business-customer introductions. No new price or arrival-time promises.
+- General commercial pages: clearer enquiry, services and business-customer introductions.
 - All 355 sitemap pages: the existing homepage video showcase follows the hero, once per page. The previous lower-page single-video blocks are removed from the three dynamic templates. Legal text remains intact; legal pages retain a direct jump link. Contact retains a direct form jump link.
 - Before/after videos share a desktop row, stack on mobile. Reel cards load poster images until opened. Featured video waits until visible and respects reduced-motion preference. Existing footage is identified as company examples, not proof of a job in each town.
 

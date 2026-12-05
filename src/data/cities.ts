@@ -39,7 +39,7 @@ export const cities: City[] = municipalities
         access:
           "Für die fachliche Vorbereitung nennen Sie den betroffenen Ablauf, die Etage und einen bekannten Revisionszugang. Klären Sie, wer das Objekt öffnen kann. Eine Aussage über Rohrmaterial oder Zustand treffen wir erst nach dem Befund.",
         planning:
-          "Halten Sie vorhandene Leitungspläne und frühere Berichte bereit. Am Telefon besprechen wir die Verfügbarkeit und die Konditionen für den Besuch. Vor Arbeitsbeginn wird der Preis für die vereinbarte Leistung abgestimmt.",
+          "Halten Sie vorhandene Leitungspläne und frühere Berichte bereit. Am Telefon besprechen wir, wann jemand zu Ihnen kommen kann.",
       },
     };
   });
