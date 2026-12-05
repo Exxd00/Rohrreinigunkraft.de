@@ -5,12 +5,11 @@ import { localServices } from "@/data/local-services";
 import { reviewedCitySlugs } from "@/data/city-service-notes";
 import { siteUrl } from "@/lib/page-seo";
 // Shared service, booking and contact content was revised throughout the site.
-const publicContentUpdated = "2026-12-03";
+const publicContentUpdated = "2026-12-05";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "",
-    "/preise",
     "/leistungen",
     "/hausverwaltung",
     "/faq",

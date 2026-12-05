@@ -7,7 +7,6 @@ import Link from "next/link";
 import {
   Phone,
   HelpCircle,
-  Euro,
   Clock,
   Shield,
   AlertTriangle,
@@ -24,8 +23,8 @@ import { company } from "@/data/company";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://rohrreinigung-kraft.de/faq" },
-  title: "FAQ Rohrreinigung | Häufige Fragen zu Preisen, Ablauf & Notdienst",
-  description: "Alle Antworten zu Rohrreinigung: Was kostet es? Wie lange dauert es? Wann brauche ich einen Notdienst? ✓ Ehrliche Antworten ✓ Keine Verkaufsfloskeln",
+  title: "FAQ Rohrreinigung | Häufige Fragen zu Ablauf & Notdienst",
+  description: "Antworten zu Verstopfungen, Notfällen und Kamerainspektionen. So bereiten Sie einen Termin vor und prüfen eine unbekannte Rechnung.",
 };
 
 interface PageQuestion {
@@ -48,23 +47,6 @@ function sharedQuestion(id: string, purpose?: "verification"): PageQuestion {
 
 const faqCategories = [
   {
-    id: "kosten",
-    title: "Kosten & Preise",
-    icon: Euro,
-    color: "emerald",
-    questions: [
-      sharedQuestion("kosten-1"),
-      sharedQuestion("kosten-2"),
-      sharedQuestion("kosten-3"),
-      sharedQuestion("kosten-11"),
-      sharedQuestion("kosten-5"),
-      sharedQuestion("kosten-4"),
-      sharedQuestion("kosten-7"),
-      sharedQuestion("rechnung-pruefen", "verification"),
-      sharedQuestion("kosten-8"),
-    ]
-  },
-  {
     id: "ablauf",
     title: "Ablauf & Dauer",
     icon: Clock,
@@ -75,7 +57,7 @@ const faqCategories = [
       sharedQuestion("termin-pruefen", "verification"),
       sharedQuestion("ablauf-4"),
       sharedQuestion("ablauf-3"),
-      sharedQuestion("garantie-3"),
+      sharedQuestion("rechnung-pruefen", "verification"),
     ]
   },
   {
@@ -94,13 +76,8 @@ const faqCategories = [
       sharedQuestion("ablauf-6"),
       {
         question: "Kann ich morgen anrufen, wenn es nicht so dringend ist?",
-        answer: "Natürlich. Wenn keine akute Gefahr besteht (kein Überlauf, Toilette noch nutzbar), können Sie auch tagsüber anrufen. Den passenden Termin und mögliche Zuschläge besprechen wir vorab.",
+        answer: "Natürlich. Wenn keine akute Gefahr besteht (kein Überlauf, Toilette noch nutzbar), können Sie auch tagsüber anrufen. Den passenden Termin besprechen wir am Telefon.",
         shortAnswer: "Ja, wenn kein Überlauf droht. Fragen Sie einen regulären Termin an."
-      },
-      {
-        question: "Übernimmt die Versicherung die Kosten?",
-        answer: "Das hängt von Ihrer Versicherung ab. Wir erstellen auf Wunsch eine detaillierte Dokumentation mit Fotos und Bericht, die Sie bei Ihrer Versicherung einreichen können.",
-        shortAnswer: "Abhängig von Ihrer Police. Wir liefern Dokumentation für Versicherungsansprüche."
       },
     ]
   },
@@ -156,7 +133,6 @@ const faqCategories = [
     color: "purple",
     questions: [
       sharedQuestion("b2b-1"),
-      sharedQuestion("b2b-2"),
       sharedQuestion("b2b-8"),
       sharedQuestion("b2b-3"),
     ]
@@ -215,8 +191,8 @@ export default function FAQPage() {
               </span>
             </h1>
             <p className="text-lg text-white/80 mb-8">
-              Was kostet der Einsatz? Was können Sie bis zur Ankunft tun?
-              Hier finden Sie Antworten zu Preisen, Ablauf und unseren Leistungen.
+              Was können Sie bis zur Ankunft tun?
+              Hier finden Sie Antworten zum Ablauf und zu unseren Leistungen.
             </p>
 
             {/* Quick Links */}
@@ -323,7 +299,7 @@ export default function FAQPage() {
               Ihre Frage nicht dabei?
             </h2>
             <p className="text-gray-600 dark:text-gray-400 mb-8">
-              Rufen Sie uns an. Wir beantworten Ihre Fragen gerne persönlich – kostenlos und unverbindlich.
+              Rufen Sie uns an. Wir beantworten Ihre Fragen persönlich.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <TrackedPhoneLink source="faq_cta" href={`tel:${company.contact.phone}`}>

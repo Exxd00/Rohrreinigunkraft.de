@@ -74,7 +74,7 @@ export const localServices = [
     preparation:
       "Nennen Sie den aktuellen Wasserstand, betroffene Etagen und eine erreichbare Person am Objekt. Informieren Sie andere Nutzer, wenn deren Wasser in den gestörten Abschnitt fließen kann.",
     method:
-      "Am Telefon besprechen wir die Dringlichkeit, die tatsächliche Verfügbarkeit und die voraussichtliche Ankunft. Vor Ort wird der Umfang eingegrenzt und der Preis vor Arbeitsbeginn abgestimmt.",
+      "Am Telefon besprechen wir die Dringlichkeit, die tatsächliche Verfügbarkeit und die voraussichtliche Ankunft. Vor Ort prüfen wir, welcher Leitungsabschnitt betroffen ist.",
     result:
       "Ziel ist zunächst, den akuten Rückstau zu beseitigen. Falls ein Schaden bleibt, erklären wir die nächsten Schritte getrennt vom Notdiensteinsatz. Eine pauschale Ankunftsgarantie aus einer Kilometerangabe gibt es nicht.",
     stop: "Bei Gefahr durch Strom, stark eindringendes Wasser oder eine gefährdete Person Abstand halten und 112 verständigen. Einen überfluteten Keller nicht betreten.",
@@ -97,7 +97,7 @@ export const localServices = [
     preparation:
       "Bringen Sie alte Befahrungsberichte oder Pläne mit. Sagen Sie, ob es um einen wiederkehrenden Rückstau, eine Kaufentscheidung oder die Vorbereitung einer Reparatur geht.",
     method:
-      "Wir vereinbaren Startpunkt, Umfang und gewünschte Dokumentation. Ist das Rohr verschmutzt oder voll Wasser, kann vor der Aufnahme eine Reinigung erforderlich sein; dieser Aufwand wird gesondert besprochen.",
+      "Wir vereinbaren Startpunkt, Umfang und gewünschte Dokumentation. Ist das Rohr verschmutzt oder voll Wasser, besprechen wir mit Ihnen, ob es vor der Aufnahme gereinigt werden muss.",
     result:
       "Die sichtbaren Befunde werden erläutert. Eine Kameraaufnahme ersetzt weder automatisch eine Dichtheitsprüfung noch den Nachweis, dass verdeckte Bereiche mängelfrei sind.",
     stop: "Für einen verwertbaren Befund den Zugang nicht verdecken und bekannte Rohrverläufe mitteilen. Eine gewünschte Ortung oder Aufzeichnung bitte bereits bei der Terminvereinbarung nennen.",
@@ -116,7 +116,7 @@ export const localServices = [
     preparation:
       "Halten Sie die konkrete schriftliche Anforderung, den Entwässerungsplan und vorhandene Prüfprotokolle bereit. So lässt sich klären, ob Verfahren, Zugang und Dokumentation zum Auftrag passen.",
     method:
-      "Prüfabschnitt, Verfahren und Voraussetzungen werden vorab abgestimmt. Eine erforderliche Reinigung oder Kamerabefahrung ist ein eigener Bestandteil des Angebots und wird nicht stillschweigend vorausgesetzt.",
+      "Prüfabschnitt, Verfahren und Voraussetzungen werden vorab abgestimmt. Falls eine Reinigung oder Kamerabefahrung nötig ist, besprechen wir diesen Arbeitsschritt mit Ihnen.",
     result:
       "Vereinbart werden ein nachvollziehbarer Befund und der passende Dokumentationsumfang. Bei einem behördlichen Nachweis klären wir das geforderte Verfahren und die Qualifikation des ausführenden Betriebs vor dem Auftrag.",
     stop: "Aus dem Wohnort allein lässt sich keine allgemeine Prüfpflicht oder Frist ableiten. Maßgeblich sind die für Ihre Anlage geltenden Vorgaben und die zuständige Stelle.",
@@ -138,7 +138,7 @@ export const localServices = [
     preparation:
       "Senden oder zeigen Sie vorhandene Berichte, Leitungspläne und frühere Reparaturunterlagen. Bei mehreren Eigentümern klären Sie vorab, wer Entscheidungen und Zugang koordinieren kann.",
     method:
-      "Wir besprechen geeignete Optionen sowie deren Grenzen. Eine grabenlose Lösung ist nicht für jeden Schaden geeignet. Ein Angebot sollte den Abschnitt, Vorarbeiten, Ausfallzeiten und Abschlusskontrollen benennen.",
+      "Wir besprechen geeignete Optionen sowie deren Grenzen. Eine grabenlose Lösung ist nicht für jeden Schaden geeignet. Vor Beginn klären wir, welcher Abschnitt bearbeitet wird, welche Vorarbeiten nötig sind und wann die Leitung wieder genutzt werden kann.",
     result:
       "Reinigung und Sanierung werden klar getrennt. Nach der vereinbarten Maßnahme erfolgt die passende Kontrolle; mögliche weitere Schäden außerhalb des beauftragten Abschnitts bleiben ausdrücklich benannt.",
     stop: "Eine Sanierung wird nicht allein wegen des Alters eines Hauses empfohlen. Erst der festgestellte Zustand rechtfertigt die konkrete Maßnahme.",

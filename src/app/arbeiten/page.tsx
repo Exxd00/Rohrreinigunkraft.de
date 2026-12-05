@@ -124,7 +124,7 @@ export default function ArbeitenPage() {
               Interesse an unseren Leistungen?
             </h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
-              Kontaktieren Sie uns für eine kostenlose Beratung!
+              Schildern Sie uns, welche Leitung betroffen ist.
             </p>
             <TrackedPhoneLink source="arbeiten_cta" href={`tel:${company.contact.phone}`}>
               <Button size="lg" className="gradient-primary text-white h-14 px-8">

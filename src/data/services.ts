@@ -7,7 +7,6 @@ export interface Service {
   longDescription: string;
   features: string[];
   icon: string;
-  priceRange?: string;
   keywords?: string[];
 }
 
@@ -36,7 +35,7 @@ const createService = (
   slug,
   category,
   shortDescription,
-  longDescription: longDescription || `${shortDescription} Für einen Termin klären wir Zugang, Verfahren und Preis mit Ihnen.`,
+  longDescription: longDescription || `${shortDescription}. Für einen Termin klären wir Zugang und Verfahren mit Ihnen.`,
   features,
   icon,
 });
@@ -48,7 +47,7 @@ export const services: Service[] = [
     "rohrreinigung",
     "Rohrreinigung",
     "Professionelle Beseitigung von Rohrverstopfungen",
-    ["Ursache der Blockade eingrenzen", "Moderne Hochdruckreinigung", "Verfahren auf Material und Zustand abstimmen", "Notdienst nach Verfügbarkeit", "Preis vor Arbeitsbeginn"],
+    ["Ursache der Blockade eingrenzen", "Moderne Hochdruckreinigung", "Verfahren auf Material und Zustand abstimmen", "Notdienst nach Verfügbarkeit"],
     "pipe"
   ),
   createService(
@@ -56,7 +55,7 @@ export const services: Service[] = [
     "toilette-verstopft",
     "Rohrreinigung",
     "Schnelle Hilfe bei verstopfter Toilette",
-    ["Verfügbarkeit und Ankunft telefonisch klären", "Hygienische Arbeitsweise", "Professionelle Ausrüstung", "Rohrzustand berücksichtigen", "Faire Preise"],
+    ["Verfügbarkeit und Ankunft telefonisch klären", "Hygienische Arbeitsweise", "Professionelle Ausrüstung", "Rohrzustand berücksichtigen"],
     "toilet"
   ),
   createService(
@@ -168,7 +167,7 @@ export const services: Service[] = [
     "siphon-verstopft",
     "Rohrreinigung",
     "Siphon reinigen und entstopfen",
-    ["Schnelle Hilfe", "Professionelle Reinigung", "Dichtungsprüfung", "Ersatz bei Bedarf", "Faire Preise"],
+    ["Schnelle Hilfe", "Professionelle Reinigung", "Dichtungsprüfung", "Ersatz bei Bedarf"],
     "siphon"
   ),
   createService(
@@ -226,7 +225,7 @@ export const services: Service[] = [
     "kanalreinigung-privat",
     "Kanalreinigung",
     "Kanalreinigung für Privathaushalte",
-    ["Komplette Hausreinigung", "Faire Privatkundenpreise", "Schnelle Terminvergabe", "Saubere Arbeitsweise", "Beratung inklusive"],
+    ["Komplette Hausreinigung", "Schnelle Terminvergabe", "Saubere Arbeitsweise"],
     "home"
   ),
   createService(
@@ -298,7 +297,7 @@ export const services: Service[] = [
     "hofablauf-reinigen",
     "Kanalreinigung",
     "Reinigung von Hofabläufen",
-    ["Laub und Schmutz entfernen", "Hochdruckspülung", "Regelmäßige Wartung", "Ankunft telefonisch abstimmen", "Faire Preise"],
+    ["Laub und Schmutz entfernen", "Hochdruckspülung", "Regelmäßige Wartung", "Ankunft telefonisch abstimmen"],
     "yard"
   ),
   createService(
@@ -332,7 +331,7 @@ export const services: Service[] = [
     "abflussreinigung",
     "Abflussreinigung",
     "Schnelle und gründliche Abflussreinigung",
-    ["Art des Ablaufs klären", "Schnelle Durchführung", "Gründliche Reinigung", "Keine versteckten Kosten", "Ergebnis besprechen"],
+    ["Art des Ablaufs klären", "Schnelle Durchführung", "Gründliche Reinigung", "Ergebnis besprechen"],
     "drain"
   ),
   createService(
@@ -340,7 +339,7 @@ export const services: Service[] = [
     "abfluss-verstopft",
     "Abflussreinigung",
     "Hilfe bei verstopftem Abfluss",
-    ["Dringlichkeit klären", "Art des Ablaufs klären", "Professionelle Ausrüstung", "Saubere Arbeitsweise", "Faire Preise"],
+    ["Dringlichkeit klären", "Art des Ablaufs klären", "Professionelle Ausrüstung", "Saubere Arbeitsweise"],
     "blocked"
   ),
   createService(
@@ -364,7 +363,7 @@ export const services: Service[] = [
     "abflussreinigung-mechanisch",
     "Abflussreinigung",
     "Mechanische Rohrreinigung mit Spirale",
-    ["Spiralreinigung", "Ideal für leichte bis mittlere Verstopfungen", "Kostengünstig", "Schnelle Durchführung", "Bewährte Methode"],
+    ["Spiralreinigung", "Ideal für leichte bis mittlere Verstopfungen", "Schnelle Durchführung", "Bewährte Methode"],
     "spiral"
   ),
   createService(
@@ -380,7 +379,7 @@ export const services: Service[] = [
     "rohrreinigung-spirale",
     "Abflussreinigung",
     "Mechanische Reinigung mit Rohrreinigungsspirale",
-    ["Flexibel einsetzbar", "Rohrdurchmesser klären", "Effektive Entstopfung", "Schnelle Durchführung", "Faire Preise"],
+    ["Flexibel einsetzbar", "Rohrdurchmesser klären", "Effektive Entstopfung", "Schnelle Durchführung"],
     "coil"
   ),
   createService(
@@ -398,7 +397,7 @@ export const services: Service[] = [
     "rohrreinigung-notdienst",
     "Notdienst",
     "Anfrage bei dringenden Rohrverstopfungen",
-    ["Problem und Adresse schildern", "Verfügbarkeit erfragen", "Mögliche Ankunft abstimmen", "Kosten vor Beauftragung klären"],
+    ["Problem und Adresse schildern", "Verfügbarkeit erfragen", "Mögliche Ankunft abstimmen"],
     "emergency"
   ),
   createService(
@@ -406,7 +405,7 @@ export const services: Service[] = [
     "notdienst-nacht",
     "Notdienst",
     "Notdienst für die Nacht anfragen",
-    ["Störung und Zugang beschreiben", "Terminbestätigung abwarten", "Nachtzuschlag vorab klären"],
+    ["Störung und Zugang beschreiben", "Terminbestätigung abwarten"],
     "night"
   ),
   createService(
@@ -414,7 +413,7 @@ export const services: Service[] = [
     "notdienst-wochenende",
     "Notdienst",
     "Notdienst am Wochenende oder Feiertag anfragen",
-    ["Betroffene Anschlüsse nennen", "Verfügbarkeit erfragen", "Zeitabhängige Zuschläge vorab klären"],
+    ["Betroffene Anschlüsse nennen", "Verfügbarkeit erfragen"],
     "weekend"
   ),
   createService(
@@ -462,7 +461,7 @@ export const services: Service[] = [
     "toilette-laeuft-ueber",
     "Notdienst",
     "Notdienst bei überlaufender Toilette",
-    ["Verfügbarkeit anfragen", "Hygienische Arbeitsweise", "Ankunft telefonisch abstimmen", "Professionelle Ausrüstung", "Faire Preise"],
+    ["Verfügbarkeit anfragen", "Hygienische Arbeitsweise", "Ankunft telefonisch abstimmen", "Professionelle Ausrüstung"],
     "overflow"
   ),
   createService(
@@ -504,7 +503,7 @@ export const services: Service[] = [
     "zustandserfassung",
     "Inspektion",
     "Zustand zugänglicher Leitungsabschnitte dokumentieren",
-    ["Komplette Systemerfassung", "Detaillierter Bericht", "Fotodokumentation", "Sanierungsplanung", "Kostenschätzung"],
+    ["Komplette Systemerfassung", "Detaillierter Bericht", "Fotodokumentation", "Sanierungsplanung"],
     "report"
   ),
   createService(
@@ -528,7 +527,7 @@ export const services: Service[] = [
     "schadensanalyse",
     "Inspektion",
     "Analyse von Rohrschäden",
-    ["Detaillierte Untersuchung", "Ursachenermittlung", "Fotodokumentation", "Sanierungsempfehlung", "Kostenprognose"],
+    ["Detaillierte Untersuchung", "Ursachenermittlung", "Fotodokumentation", "Sanierungsempfehlung"],
     "analysis"
   ),
   createService(
@@ -546,7 +545,7 @@ export const services: Service[] = [
     "rohrsanierung",
     "Sanierung",
     "Eignung einer grabenlosen Rohrsanierung prüfen",
-    ["Grabenlose Sanierung", "Inliner-Verfahren", "Zugang und Auswirkungen vorab klären", "Materialwahl nach Leitungszustand", "Kostenrahmen abstimmen", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
+    ["Grabenlose Sanierung", "Inliner-Verfahren", "Zugang und Auswirkungen vorab klären", "Materialwahl nach Leitungszustand", "Voraussetzungen und ausführenden Betrieb vor der Vergabe klären"],
     "repair"
   ),
   createService(
@@ -628,7 +627,7 @@ export const services: Service[] = [
     "rohrreinigung-wartung",
     "Wartung",
     "Regelmäßige Wartung der Rohrleitungen",
-    ["Vorbeugende Reinigung", "Wartungsverträge", "Regelmäßige Termine", "Kostenrahmen abstimmen", "Dokumentation"],
+    ["Vorbeugende Reinigung", "Wartungsverträge", "Regelmäßige Termine", "Dokumentation"],
     "maintenance"
   ),
   createService(
@@ -636,7 +635,7 @@ export const services: Service[] = [
     "kanalwartung",
     "Wartung",
     "Regelmäßige Wartung des Kanalsystems",
-    ["Inspektion und Reinigung", "Früherkennung von Schäden", "Wartungsverträge", "Dokumentation", "Kostenoptimierung"],
+    ["Inspektion und Reinigung", "Früherkennung von Schäden", "Wartungsverträge", "Dokumentation"],
     "canalmaint"
   ),
   createService(
@@ -644,7 +643,7 @@ export const services: Service[] = [
     "wartungsvertrag",
     "Wartung",
     "Individuelle Wartungsverträge",
-    ["Flexible Intervalle", "Fixpreise", "Priorität bei Notfällen", "Dokumentation", "Kostenrahmen abstimmen"],
+    ["Flexible Intervalle", "Priorität bei Notfällen", "Dokumentation"],
     "contract"
   ),
   createService(
@@ -652,7 +651,7 @@ export const services: Service[] = [
     "abfluss-wartung",
     "Wartung",
     "Regelmäßige Abflusswartung",
-    ["Vorbeugende Reinigung", "Geruchsvermeidung", "Verstopfungsprävention", "Flexible Termine", "Faire Preise"],
+    ["Vorbeugende Reinigung", "Geruchsvermeidung", "Verstopfungsprävention", "Flexible Termine"],
     "drainmaint"
   ),
   createService(
@@ -718,7 +717,7 @@ export const services: Service[] = [
     "schule-rohrreinigung",
     "Spezialreinigung",
     "Rohrreinigung für Schulen",
-    ["Arbeiten in Ferienzeiten", "Schnelle Durchführung", "Faire Preise", "Wartungsverträge", "Professioneller Service"],
+    ["Arbeiten in Ferienzeiten", "Schnelle Durchführung", "Wartungsverträge", "Professioneller Service"],
     "school"
   ),
   createService(
@@ -726,7 +725,7 @@ export const services: Service[] = [
     "wohnanlage-rohrreinigung",
     "Spezialreinigung",
     "Rohrreinigung für Wohnanlagen",
-    ["Alle Wohneinheiten", "Koordinierte Durchführung", "Wartungsverträge", "Faire Preise", "Professioneller Service"],
+    ["Alle Wohneinheiten", "Koordinierte Durchführung", "Wartungsverträge", "Professioneller Service"],
     "apartment"
   ),
   createService(
@@ -758,7 +757,7 @@ export const services: Service[] = [
     "supermarkt-rohrreinigung",
     "Spezialreinigung",
     "Rohrreinigung für Supermärkte",
-    ["Außerhalb der Öffnungszeiten", "Schnelle Durchführung", "Betroffenes Abflusssystem bestimmen", "Wartungsverträge", "Faire Preise"],
+    ["Außerhalb der Öffnungszeiten", "Schnelle Durchführung", "Betroffenes Abflusssystem bestimmen", "Wartungsverträge"],
     "supermarket"
   ),
 ];

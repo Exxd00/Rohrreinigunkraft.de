@@ -3,7 +3,6 @@ import { serviceAreaSchema } from "@/data/service-area";
 import ServiceAreaSummary from "@/components/home/ServiceAreaSummary";
 import HeroSection from "@/components/home/HeroSection";
 import ProblemProcess from "@/components/home/ProblemProcess";
-import PricingPreview from "@/components/home/PricingPreview";
 import TrustSection from "@/components/home/TrustSection";
 import ContactForm from "@/components/home/ContactForm";
 import HowItWorks from "@/components/home/HowItWorks";
@@ -46,7 +45,6 @@ const jsonLd = {
 
   areaServed: serviceAreaSchema,
 
-  currenciesAccepted: "EUR",
   contactPoint: {
     "@type": "ContactPoint",
     telephone: company.contact.phone,
@@ -54,103 +52,6 @@ const jsonLd = {
     areaServed: serviceAreaSchema,
   },
   sameAs: [company.googleReviewsUrl, company.socialLinks.gelbeSeiten],
-
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Rohrreinigung Dienstleistungen",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Rohrreinigung",
-          description: "Reinigung verstopfter Rohrleitungen",
-          url: "https://rohrreinigung-kraft.de/service/rohrreinigung"
-        },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "EUR",
-          valueAddedTaxIncluded: true,
-          minPrice: company.pricing.services.rohrreinigung.from
-        }
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Kanalreinigung",
-          description: "Komplette Reinigung von Kanalsystemen mit Hochdruck-Spültechnik",
-          url: "https://rohrreinigung-kraft.de/service/kanalreinigung"
-        },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "EUR",
-          valueAddedTaxIncluded: true,
-          minPrice: company.pricing.services.kanalreinigung.from
-        }
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Toilette verstopft",
-          description: "Reinigung bei verstopfter Toilette",
-          url: "https://rohrreinigung-kraft.de/service/toilette-verstopft"
-        },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "EUR",
-          valueAddedTaxIncluded: true,
-          minPrice: company.pricing.services.toiletteVerstopft.from
-        }
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Rohrreinigungsnotdienst",
-          description: "Einsatz bei akutem Rückstau nach telefonischer Abstimmung",
-          url: "https://rohrreinigung-kraft.de/service/rohrreinigung-notdienst"
-        },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "EUR",
-          valueAddedTaxIncluded: true,
-          minPrice: company.pricing.services.notdienst.from
-        }
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "TV-Kamerainspektion",
-          description: "Professionelle Rohrinspektion mit HD-Kamera",
-          url: "https://rohrreinigung-kraft.de/service/kamera-inspektion"
-        },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "EUR",
-          valueAddedTaxIncluded: true,
-          minPrice: company.pricing.services.kameraInspektion.from
-        }
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Abflussreinigung",
-          description: "Reinigung von Abflüssen in Küche, Bad und Dusche",
-          url: "https://rohrreinigung-kraft.de/service/abflussreinigung"
-        },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "EUR",
-          valueAddedTaxIncluded: true,
-          minPrice: company.pricing.services.abflussreinigung.from
-        }
-      }
-    ],
-  },
 
   isPartOf: {
     "@type": "AdministrativeArea",
@@ -169,7 +70,7 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      {/* Service catalogue for the business identified in the layout */}
+      {/* Business details for the organization identified in the layout */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -183,9 +84,6 @@ export default function Home() {
 
       {/* 3. Problem Selection + How We Work (moved out of the hero) */}
       <ProblemProcess />
-
-      {/* 4. Pricing Preview - Important for Google Ads */}
-      <PricingPreview />
 
       {/* 4. Trust Section */}
       <TrustSection />

@@ -8,7 +8,6 @@ import {
   Phone,
   Clock,
   Loader2,
-  CheckCircle,
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -155,7 +154,7 @@ export default function ContactForm() {
               </div>
 
               <h2 className="text-lg md:text-2xl font-bold text-gray-900 dark:text-white mb-1">
-                Kostenlose Anfrage
+                Rückruf anfragen
               </h2>
               <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 mb-4 flex items-center gap-2">
                 <Zap className="w-4 h-4 text-primary" />
@@ -281,7 +280,7 @@ export default function ContactForm() {
                 </div>
 
                 <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                  Mit dieser Anfrage erteilen Sie noch keinen kostenpflichtigen Auftrag.
+                  Mit dieser Anfrage erteilen Sie noch keinen Auftrag.
                   Wie wir Ihre Angaben zur Bearbeitung nutzen, erfahren Sie in der{" "}
                   <Link href="/datenschutz" className="text-primary underline">Datenschutzerklärung</Link>.
                 </p>
@@ -302,14 +301,14 @@ export default function ContactForm() {
                   ) : (
                     <span className="flex items-center gap-2">
                       <Send className="w-4 h-4 md:w-5 md:h-5" />
-                      {received ? "Anfrage erhalten" : "Kostenlos anfragen"}
+                      {received ? "Anfrage erhalten" : "Anfrage senden"}
                     </span>
                   )}
                 </Button>
               </form>
             </div>
 
-            {/* Right Side - Contact Info & Pricing */}
+            {/* Contact information */}
             <div className="space-y-3 md:space-y-4">
               {/* Emergency Call Box */}
               <div className="bg-gradient-to-br from-primary to-accent rounded-lg md:rounded-2xl p-4 md:p-5 text-white">
@@ -338,57 +337,6 @@ export default function ContactForm() {
                 </a>
                 <p className="text-xs md:text-sm opacity-80 text-center">
                   Verfügbarkeit und Termin telefonisch klären
-                </p>
-              </div>
-
-              {/* Pricing Hints */}
-              <div className="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl p-3 md:p-4 border border-gray-100 dark:border-gray-700">
-                <h4 className="font-bold text-gray-900 dark:text-white mb-2 md:mb-3 flex items-center gap-2 text-sm md:text-base">
-                  <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-primary" />
-                  Preis und Ablauf
-                </h4>
-
-                {/* Trust Messages */}
-                <div className="space-y-2 mb-3">
-                  <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                    <span>
-                      Ersteinschätzung vor Ort{" "}
-                      <strong className="text-primary">kostenlos</strong>
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                    <span>Kein Arbeitsbeginn ohne Ihre Zustimmung</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                    <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                    <span>
-                      Festpreis <strong>vor</strong> Arbeitsbeginn
-                    </span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-2 md:p-3 text-center">
-                    <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400">
-                      Rohrreinigung
-                    </p>
-                    <p className="font-bold text-gray-900 dark:text-white text-base md:text-lg">
-                      ab {company.pricing.services.rohrreinigung.from} €
-                    </p>
-                  </div>
-                  <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-2 md:p-3 text-center">
-                    <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400">
-                      Toilette
-                    </p>
-                    <p className="font-bold text-gray-900 dark:text-white text-base md:text-lg">
-                      ab {company.pricing.services.toiletteVerstopft.from} €
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-2 text-center text-xs text-gray-500 dark:text-gray-400">
-                  Einstiegspreise inkl. 19 % MwSt.
                 </p>
               </div>
 

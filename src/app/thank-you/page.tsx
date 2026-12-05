@@ -111,7 +111,7 @@ export default function ThankYouPage() {
                   </div>
                   <div>
                     <p className="font-medium text-gray-900 dark:text-white text-sm">
-                      Kostenlose Beratung
+                      Telefonische Beratung
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
                       Wir besprechen Ihr Problem und die beste Lösung
@@ -129,7 +129,7 @@ export default function ThankYouPage() {
                       Schnelle Hilfe vor Ort
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
-                      Ankunft telefonisch klären – Preis vor Arbeitsbeginn
+                      Ankunft telefonisch klären
                     </p>
                   </div>
                 </div>

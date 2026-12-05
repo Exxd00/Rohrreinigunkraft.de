@@ -39,18 +39,18 @@ export async function generateMetadata({
   const seo: Record<string, { title: string; description: string }> = {
     fuerth: {
       title: "Rohrreinigung Fürth | Termin anfragen | Kraft",
-      description: "Rohrreinigung in Fürth für Küche, Bad und Hausleitungen. Preis vor Arbeitsbeginn, Ankunft nach Absprache.",
+      description: "Rohrreinigung in Fürth für Küche, Bad und Hausleitungen. Ankunft nach Absprache.",
     },
     erlangen: {
       title: "Rohrreinigung Erlangen | Termin anfragen | Kraft",
-      description: "Rohrreinigung in Erlangen für Küche, Bad und Hausleitungen. Preis vor Arbeitsbeginn, Ankunft nach Absprache.",
+      description: "Rohrreinigung in Erlangen für Küche, Bad und Hausleitungen. Ankunft nach Absprache.",
     },
   };
   const selectedSeo = seo[city.slug];
   return pageMetadata(
     `/${city.slug}`,
     selectedSeo?.title ?? `Rohrreinigung ${city.name} | Kraft · Nürnberg und Umgebung`,
-    selectedSeo?.description ?? `${city.name}: Rohr- und Abflussreinigung, Kanalservice und Notdienstanfragen. Hinweise zum Objekt, Ablauf und Einsatzgebiet. Preis vor Arbeitsbeginn.`,
+    selectedSeo?.description ?? `${city.name}: Rohr- und Abflussreinigung, Kanalservice und Notdienstanfragen. Hinweise zum Objekt, Ablauf und Einsatzgebiet.`,
   );
 }
 
@@ -70,9 +70,9 @@ export default async function CityPage({
       answer: city.guide.context,
     },
     {
-      question: "Wann kommen Sie und was kostet der Einsatz?",
+      question: "Wann ist ein Einsatz möglich?",
       answer:
-        "Wir besprechen die aktuelle Verfügbarkeit und voraussichtliche Ankunft am Telefon. Nennen Sie Adresse, betroffene Anschlüsse und die Dringlichkeit. Die Konditionen für den Besuch klären wir vor der Terminbestätigung. Den Preis für die vereinbarte Arbeit erfahren Sie vor Arbeitsbeginn.",
+        "Wir besprechen die aktuelle Verfügbarkeit und voraussichtliche Ankunft am Telefon. Nennen Sie Adresse, betroffene Anschlüsse und die Dringlichkeit.",
     },
   ];
   const schema = [

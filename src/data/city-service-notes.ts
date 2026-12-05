@@ -47,9 +47,9 @@ const briefs: Record<string, readonly string[]> = {
     "Für eine Kanalreinigung in Stein sollten Zugänge am Gebäude und auf dem Grundstück bekannt sein. Ein Gartenabschnitt kann einen anderen Arbeitsweg benötigen als der Keller. Der beauftragte Leitungsabschnitt wird deshalb zusammen mit dem verfügbaren Revisionspunkt betrachtet.",
     "Bei einem einzelnen Ablauf in Stein kann bereits die Erreichbarkeit des Geruchsverschlusses die Arbeitsvorbereitung beeinflussen. Teilen Sie mit, ob eine Verkleidung oder fest eingebaute Einrichtung davor liegt. Eine Demontage wird nach Sichtprüfung und Abstimmung vorgenommen.",
     "Für einen dringenden Einsatz nennen Sie Stein bei Nürnberg und die vollständige Anschrift. Melden Sie anschließend, ob Wasser weiter nachläuft und welche Räume betroffen sind. Die Nähe zu Nürnberg ersetzt keine aktuelle Auskunft über freie Einsatzkapazität.",
-    "Bei einer Kameraprüfung in Stein ist zu unterscheiden, ob ein kurzer Anschluss oder eine Leitung durch den Garten untersucht werden soll. Geben Sie das Ziel und bekannte Zugänge an. Eine erforderliche Vorreinigung wird als eigener Aufwand besprochen.",
+    "Bei einer Kameraprüfung in Stein ist zu unterscheiden, ob ein kurzer Anschluss oder eine Leitung durch den Garten untersucht werden soll. Geben Sie das Ziel und bekannte Zugänge an. Ist die Sicht im Rohr eingeschränkt, besprechen wir mit Ihnen, ob es vor der Aufnahme gereinigt werden muss.",
     "Für einen Dichtheitsnachweis in Stein benötigen wir die konkrete Vorgabe und den betreffenden privaten Leitungsabschnitt. Ein allgemeiner Wunsch nach „Rohrprüfung“ reicht nicht zur Festlegung des Verfahrens. Plan, Zugang und Dokumentation werden gemeinsam abgestimmt.",
-    "Für eine Reparatur in Stein werden Zugänge von innen und außen mit dem Schaden abgeglichen. Nicht jede von innen erreichbare Leitung eignet sich automatisch für eine grabenlose Maßnahme. Das Angebot beschreibt die gewählte Lösung und ihre Grenzen.",
+    "Für eine Reparatur in Stein werden Zugänge von innen und außen mit dem Schaden abgeglichen. Nicht jede von innen erreichbare Leitung eignet sich automatisch für eine grabenlose Maßnahme. Wir erklären Ihnen die geeignete Methode und ihre Grenzen.",
     "Eine Wartung in Stein kann mit bekannten Störstellen beginnen. Notieren Sie, ob sich der Bedarf auf einen Küchenanschluss, einen gemeinsamen Strang oder die Grundstücksleitung bezieht. Ein sinnvolles Intervall folgt dieser Nutzung und dem festgestellten Zustand.",
   ],
   zirndorf: [
@@ -119,7 +119,7 @@ const briefs: Record<string, readonly string[]> = {
     "Beim Notdienst in Langenzenn benennen Sie den sicheren Eingang und eine erreichbare Person. Liegt der Arbeitsbereich hinter dem Gebäude, erklären Sie den Zugang direkt. Der konkrete Wasseraustritt entscheidet über die Dringlichkeit, nicht eine pauschale Fahrzeit aus der Luftlinie.",
     "Eine Kameraaufnahme in Langenzenn sollte mit einer konkreten Frage beginnen, etwa dem Grund wiederholter Störungen. Vorherige Berichte und bekannte Zugänge helfen dabei. Gewünschte Aufzeichnung und mögliche Ortung werden ausdrücklich besprochen.",
     "Für eine Dichtheitsprüfung in Langenzenn benötigen wir den geforderten Nachweis und den zu prüfenden Abschnitt. Unterschiedliche frühere Unterlagen werden zunächst zugeordnet. Das Verfahren wird nicht allein nach einer allgemeinen Bezeichnung im Anfrageformular gewählt.",
-    "Bei Sanierung in Langenzenn wird der Arbeitszugang gemeinsam mit dem dokumentierten Schaden bewertet. Ein außen liegender Zugang kann andere Optionen eröffnen als eine Revisionsöffnung im Haus. Die Eignung der Methode wird vor dem Angebot geprüft.",
+    "Bei Sanierung in Langenzenn wird der Arbeitszugang gemeinsam mit dem dokumentierten Schaden bewertet. Ein außen liegender Zugang kann andere Optionen eröffnen als eine Revisionsöffnung im Haus.",
     "Eine Wartungshistorie für Langenzenn sollte Störung, Maßnahme und Wirkung getrennt festhalten. Wenn eine Reinigung nur kurz hilft, ist das ein Anlass zur Ursachenklärung. Ein kürzeres Intervall ist nicht automatisch die richtige Antwort.",
   ],
   roth: [
@@ -139,7 +139,7 @@ const briefs: Record<string, readonly string[]> = {
     "Für den Notdienst in Baiersdorf wird die Zieladresse vor einer Zusage geprüft. Beschreiben Sie den aktuellen Wasserstand und mögliche Gefährdung. Die erwartete Ankunft richtet sich nach Verfügbarkeit und tatsächlicher Anfahrt, nicht nach der Entfernung zum Ortsmittelpunkt.",
     "Eine Kameraprüfung in Baiersdorf kann einen beobachteten Rückstau untersuchen, ohne dessen Ursache aus der Ortslage abzuleiten. Ein Plan und die zeitliche Störungshistorie helfen bei der Fragestellung. Die verwertbare Aufnahme setzt einen geeigneten Zugang voraus.",
     "Für eine Dichtheitsprüfung in Baiersdorf ist die konkrete Anforderung maßgeblich. Eine Lage im nördlichen Umland oder nahe einem Gewässer begründet hier keine pauschale Aussage zu Fristen. Prüfabschnitt, Verfahren und Nachweis werden einzeln abgestimmt.",
-    "Bei einer Baiersdorfer Sanierung muss ein festgestellter Schaden von möglichen anderen Ursachen des Wasseraustritts getrennt werden. Erst nach dieser Abgrenzung wird eine Reparaturmethode empfohlen. Die betroffene Strecke und ihre Zugänge bleiben im Angebot nachvollziehbar.",
+    "Bei einer Baiersdorfer Sanierung muss ein festgestellter Schaden von möglichen anderen Ursachen des Wasseraustritts getrennt werden. Erst nach dieser Abgrenzung wird eine Reparaturmethode empfohlen.",
     "Für Wartung in Baiersdorf notieren Sie wiederkehrende Beobachtungen zusammen mit Datum und Nutzung. Diese Angaben können die Untersuchung unterstützen. Das Intervall folgt der konkreten Anlage und wird nicht allein aus Standort oder Wetterereignissen abgeleitet.",
   ],
   abenberg: [

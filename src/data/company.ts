@@ -44,29 +44,6 @@ export const company = {
     emergencyText: "Verfügbarkeit und Ankunft telefonisch klären",
   },
 
-  pricing: {
-    type: "quote",
-    text: "Festpreis nach kostenloser Ersteinschätzung vor Ort",
-    transparent: true,
-    guarantees: [
-      "Kostenlose Ersteinschätzung vor Ort",
-      "Festpreis vor Arbeitsbeginn",
-      "Keine versteckten Kosten",
-      "Kein Start ohne Ihr OK",
-    ],
-    services: {
-      rohrreinigung: { from: 79, label: "Rohrreinigung", description: "Verstopfte Rohrleitungen" },
-      kanalreinigung: { from: 149, label: "Kanalreinigung", description: "Mit Hochdruck-Spültechnik" },
-      toiletteVerstopft: { from: 79, label: "Toilette verstopft", description: "Reinigung bei verstopfter Toilette" },
-      abflussreinigung: { from: 69, label: "Abflussreinigung", description: "Küche, Bad, Dusche" },
-      notdienst: { from: 99, label: "Rohrreinigungsnotdienst", description: "Termin nach Verfügbarkeit" },
-      kameraInspektion: { from: 129, label: "TV-Inspektion", description: "Mit HD-Kamera" },
-      dichtheitspruefung: { from: 179, label: "Dichtheitsprüfung", description: "Prüfverfahren nach Vereinbarung" },
-      rohrsanierung: { from: 299, label: "Rohrsanierung", description: "Verfahren nach Befund" },
-      wartungsvertrag: { from: 29, label: "Wartungsvertrag", description: "Monatlich / pro Einheit" },
-    },
-  },
-
   // Google Reviews URL
   googleReviewsUrl: "https://maps.google.com/maps?cid=9644824578368654069",
 
@@ -79,7 +56,7 @@ export const company = {
 
   seo: {
     defaultTitle: "Rohrreinigung Nürnberg | Reinigung & Notdienst – Kraft",
-    defaultDescription: "Rohrreinigung in Nürnberg und Umgebung. Preis vor Arbeitsbeginn. Verfügbarkeit und Ankunft telefonisch klären: 0911 89218682.",
+    defaultDescription: "Rohrreinigung in Nürnberg und Umgebung. Verfügbarkeit und Ankunft telefonisch klären: 0911 89218682.",
     keywords: [
       "Rohrreinigung Nürnberg",
       "Rohrreinigung Fürth",
@@ -242,7 +219,7 @@ export const howItWorks = [
   {
     step: 1,
     title: "Anruf & Beratung",
-    description: "Rufen Sie uns an oder schreiben Sie uns. Wir beraten Sie kostenlos und unverbindlich.",
+    description: "Rufen Sie uns an oder schreiben Sie uns. Beschreiben Sie, welcher Ablauf betroffen ist.",
     icon: "phone"
   },
   {
@@ -254,7 +231,7 @@ export const howItWorks = [
   {
     step: 3,
     title: "Reinigung beauftragen",
-    description: "Sie erhalten den Preis für die vereinbarte Arbeit und entscheiden über die Beauftragung.",
+    description: "Wir erläutern die Arbeitsschritte. Sie entscheiden, ob wir mit der Reinigung beginnen.",
     icon: "check"
   }
 ];

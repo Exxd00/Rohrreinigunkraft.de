@@ -1,14 +1,7 @@
 import Link from "next/link";
-import { ClipboardList, MapPin, MessageSquare } from "lucide-react";
+import { MapPin, MessageSquare } from "lucide-react";
 
 const enquiryLinks = [
-  {
-    icon: ClipboardList,
-    title: "Was kostet die Reinigung?",
-    text: "Vergleichen Sie Leistungen und sehen Sie, welche Arbeiten im jeweiligen Preis enthalten sind.",
-    href: "/preise",
-    action: "Preise ansehen",
-  },
   {
     icon: MapPin,
     title: "Liegt Ihr Ort im Einsatzgebiet?",
@@ -32,7 +25,7 @@ export default function TrustSection() {
         <h2 className="mb-8 text-center text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
           Vor der Beauftragung
         </h2>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {enquiryLinks.map(({ icon: Icon, title, text, href, action }) => (
             <article key={href} className="rounded-2xl border border-gray-200 p-6 dark:border-gray-700">
               <Icon className="mb-3 h-6 w-6 text-primary" />

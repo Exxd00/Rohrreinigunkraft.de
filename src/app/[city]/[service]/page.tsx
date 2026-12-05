@@ -66,7 +66,7 @@ export default async function CityServicePage({ params }: Props) {
     { question: service.question, answer: service.preparation },
     {
       question: "Was wird vor Arbeitsbeginn vereinbart?",
-      answer: `Wir klären die genaue Objektadresse in ${city.name}, den Zugang und die Dringlichkeit. Die Besuchskonditionen besprechen wir vor der Terminbestätigung. Die konkrete Arbeit und ihr Preis werden vor dem Beginn abgestimmt. Zusätzliche Untersuchung oder Reparatur sind eigene Entscheidungen.`,
+      answer: `Wir klären die genaue Objektadresse in ${city.name}, den Zugang und die Dringlichkeit. Sie entscheiden, welche Arbeiten wir ausführen. Weitere Untersuchungen oder eine Reparatur besprechen wir gesondert mit Ihnen.`,
     },
   ];
   const schema = [
@@ -141,7 +141,7 @@ export default async function CityServicePage({ params }: Props) {
               },
               {
                 icon: Search,
-                title: "2 · Lösung und Preis besprechen",
+                title: "2 · Vorgehen besprechen",
                 text: service.method,
               },
               {

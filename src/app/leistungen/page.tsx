@@ -41,7 +41,7 @@ export default function LeistungenPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
             Von der verstopften Dusche bis zur Kanalreinigung: Finden Sie die
-            passende Hilfe für Ihr Problem – mit verständlichem Ablauf und einem Preis vor Arbeitsbeginn.
+            passende Hilfe für Ihr Problem.
           </p>
         </div>
       </section>

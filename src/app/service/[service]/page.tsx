@@ -1,6 +1,4 @@
 import TrackedPhoneLink from "@/components/ui/tracked-phone-link";
-import { consumerPriceText } from "@/data/assessment-pricing";
-import { getServicePrice } from "@/lib/service-pricing";
 import ServiceEvidence from "@/components/city/ServiceEvidence";
 import { getServiceHeroCopy } from "@/data/hero-copy";
 import { getLocalService } from "@/data/local-services";
@@ -14,7 +12,6 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   Phone,
-  ArrowRight,
   CheckCircle,
   Clock,
   AlertTriangle,
@@ -22,21 +19,17 @@ import {
   Lightbulb,
   HelpCircle,
   ChevronDown,
-  Shield,
   Wrench
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { services, getServiceBySlug, getAllServiceSlugs, getServicesByCategory } from "@/data/services";
-import { cities, getNearbyCities } from "@/data/cities";
+import { getServiceBySlug, getAllServiceSlugs, getServicesByCategory } from "@/data/services";
+import { cities } from "@/data/cities";
 import { company } from "@/data/company";
 import { getEnhancedServiceContent } from "@/data/serviceContent";
 
 interface ServicePageProps {
   params: Promise<{ service: string }>;
 }
-
-const maintenanceSlug = "rohrreinigung-wartung";
-const maintenanceUnit = "pro Einheit und Monat";
 
 export const dynamicParams = false;
 
@@ -49,7 +42,6 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const { service: serviceSlug } = await params;
   const service = getServiceBySlug(serviceSlug);
-  const enhancedContent = getEnhancedServiceContent(serviceSlug);
 
   if (!service) {
     return {
@@ -60,18 +52,18 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const seo: Record<string, { title: string; description: string }> = {
     abflussreinigung: {
       title: "Abflussreinigung Nürnberg | Küche & Bad – Kraft",
-      description: "Küche, Dusche oder Waschbecken verstopft? Abflussreinigung in Nürnberg nach Prüfung der Ursache. Preis vor Arbeitsbeginn, Termin telefonisch abstimmen.",
+      description: "Küche, Dusche oder Waschbecken verstopft? Abflussreinigung in Nürnberg nach Prüfung der Ursache. Den Termin stimmen wir telefonisch ab.",
     },
     kanalreinigung: {
       title: "Kanalreinigung Nürnberg | Grundleitungen – Kraft",
-      description: "Kanalreinigung in Nürnberg für private Grund- und Sammelleitungen. Zugang und Verfahren nach Befund klären. Preis vor Arbeitsbeginn vereinbaren.",
+      description: "Kanalreinigung in Nürnberg für private Grund- und Sammelleitungen. Zugang und Verfahren nach Befund klären.",
     },
   };
   const selectedSeo = seo[service.slug];
   return pageMetadata(
     `/service/${service.slug}`,
     selectedSeo?.title ?? `${service.name} | Nürnberg und Umgebung | Rohrreinigung Kraft`,
-    selectedSeo?.description ?? `${service.shortDescription}. Ablauf und Vorbereitung für Nürnberg und Umgebung. Preis vor Arbeitsbeginn abstimmen.`,
+    selectedSeo?.description ?? `${service.shortDescription}. Ablauf und Vorbereitung für Nürnberg und Umgebung.`,
   );
 }
 
@@ -83,9 +75,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
   if (!service) {
     notFound();
   }
-
-  const price = getServicePrice(serviceSlug);
-  const monthlyMaintenance = serviceSlug === maintenanceSlug;
 
   const relatedServices = getServicesByCategory(service.category)
     .filter((s) => s.slug !== service.slug)
@@ -119,18 +108,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
     },
     areaServed: serviceAreaSchema,
     serviceType: service.name,
-    ...(price !== undefined ? { offers: {
-      "@type": "Offer",
-      priceSpecification: {
-        "@type": monthlyMaintenance ? "UnitPriceSpecification" : "PriceSpecification",
-        ...(monthlyMaintenance ? { unitText: maintenanceUnit } : {}),
-        valueAddedTaxIncluded: true,
-        priceCurrency: "EUR",
-        minPrice: price,
-      },
-    },
-    } : {}),
-    termsOfService: "Preise für Verbraucher inklusive gesetzlicher Mehrwertsteuer. Besuchskonditionen vor der Terminbestätigung, Preis der Arbeiten vor Beauftragung."
   };
 
   // FAQ Schema if enhanced content exists
@@ -189,35 +166,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
             <p className="mb-6 mx-auto max-w-2xl text-base leading-relaxed text-white/75">{getServiceHeroCopy(service).intro} Für Nürnberg und Umgebung.</p>
 
-            {/* Trust Points */}
-            <div className="flex flex-wrap justify-center gap-4 mb-8">
-              <div className="flex items-center gap-2 text-white/90">
-                <CheckCircle className="w-5 h-5 text-emerald-400" />
-                <span className="text-sm font-medium">Ersteinschätzung kostenlos</span>
-              </div>
-              <div className="flex items-center gap-2 text-white/90">
-                <Shield className="w-5 h-5 text-primary" />
-                <span className="text-sm font-medium">Festpreis vor Arbeit</span>
-              </div>
-              <div className="flex items-center gap-2 text-white/90">
-                <Clock className="w-5 h-5 text-amber-400" />
-                <span className="text-sm font-medium">Ankunft am Telefon klären</span>
-              </div>
+            <div className="flex items-center justify-center gap-2 mb-8 text-white/90">
+              <Clock className="w-5 h-5 text-amber-400" />
+              <span className="text-sm font-medium">Ankunft am Telefon klären</span>
             </div>
-
-            {/* Price badge */}
-            <div className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 rounded-xl mb-8">
-              {price !== undefined ? (
-                <><span className="text-white/70">Ab</span>{" "}<span className="text-3xl font-black text-white">{price} €{monthlyMaintenance && <small className="text-sm"> {maintenanceUnit}</small>}</span></>
-              ) : (
-                <span className="text-xl font-bold text-white">Angebot nach Befund</span>
-              )}
-              <span className="text-white/70">• Festpreis nach Diagnose</span>
-            </div>
-
-            {price !== undefined && (
-              <p className="mb-6 text-sm text-white/75">{consumerPriceText} Die Konditionen für den Besuch klären wir vor der Terminbestätigung.</p>
-            )}
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
@@ -562,22 +514,15 @@ export default async function ServicePage({ params }: ServicePageProps) {
           <div className="container mx-auto px-4">
             <p className="text-sm text-gray-500 text-center mb-4">Weitere Leistungen</p>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-2xl mx-auto">
-              {relatedServices.map((related) => {
-                const startingPrice = getServicePrice(related.slug);
-                const unit = related.slug === maintenanceSlug ? ` ${maintenanceUnit}` : "";
-                return (
-                  <Link
-                    key={related.slug}
-                    href={`/service/${related.slug}`}
-                    className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-md transition-all text-center"
-                  >
-                    <p className="font-medium text-gray-900 dark:text-white text-sm">{related.name}</p>
-                    <p className="text-primary font-bold text-sm">
-                      {startingPrice === undefined ? "Preis nach Befund" : `ab ${startingPrice} €${unit}`}
-                    </p>
-                  </Link>
-                );
-              })}
+              {relatedServices.map((related) => (
+                <Link
+                  key={related.slug}
+                  href={`/service/${related.slug}`}
+                  className="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:shadow-md transition-all text-center font-medium text-gray-900 dark:text-white text-sm"
+                >
+                  {related.name}
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -590,7 +535,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
             {`${service.name} in Nürnberg`}
           </h2>
           <p className="text-gray-300 mb-6 max-w-xl mx-auto">
-            Kostenlose Ersteinschätzung • Festpreis vor Arbeit • Kein Start ohne Ihr OK
+            Sie entscheiden vor Arbeitsbeginn über den Auftrag.
           </p>
           <TrackedPhoneLink source="service_bottom_cta" href={`tel:${company.contact.phone}`}>
             <Button size="lg" className="bg-primary hover:bg-primary/90 text-white h-14 px-8 shadow-lg shadow-primary/30">
