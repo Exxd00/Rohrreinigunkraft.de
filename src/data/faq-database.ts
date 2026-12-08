@@ -388,8 +388,8 @@ export const regionFAQ: FAQItem[] = [
   {
     id: "region-2",
     question: "Wo ist Ihr Standort?",
-    shortAnswer: "Ehemannstr. 9, 90478 Nürnberg-Glockenhof.",
-    fullAnswer: "Unser Standort ist in Nürnberg-Glockenhof, Ehemannstr. 9 (90478 Nürnberg). Weitere genannte Orte bilden das Einsatzgebiet. Die Verfügbarkeit prüfen wir anhand Ihrer Adresse.",
+    shortAnswer: `${company.address.fullAddress}.`,
+    fullAnswer: `Sie finden uns in der ${company.address.street}, ${company.address.zip} ${company.address.city}, im Stadtteil ${company.address.district}. Weitere genannte Orte bilden das Einsatzgebiet. Die Verfügbarkeit prüfen wir anhand Ihrer Adresse.`,
     category: "region",
     page: ["city-nuernberg", "faq"],
     keywords: ["standort", "adresse", "wo seid ihr"],

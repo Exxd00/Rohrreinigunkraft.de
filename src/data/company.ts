@@ -24,13 +24,15 @@ export const company = {
   },
 
   address: {
-    street: "Ehemannstr. 9",
+    street: "Ehemannstraße 9",
     zip: "90478",
     city: "Nürnberg",
     district: "Glockenhof",
     region: "Bayern",
     country: "Deutschland",
-    fullAddress: "Ehemannstr. 9, 90478 Nürnberg-Glockenhof",
+    get fullAddress() {
+      return `${this.street}, ${this.zip} ${this.city}`;
+    },
     googleMapsUrl: "https://maps.app.goo.gl/u8wZg2y4ERE86XtL6?g_st=ic",
   },
 

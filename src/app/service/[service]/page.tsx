@@ -99,7 +99,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
       telephone: company.contact.phone,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Ehemannstr. 9",
+        streetAddress: company.address.street,
         addressLocality: "Nürnberg",
         postalCode: "90478",
         addressRegion: "Bayern",
