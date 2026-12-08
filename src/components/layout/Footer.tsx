@@ -97,7 +97,7 @@ export default function Footer() {
                       {company.address.street}
                     </p>
                     <p className="text-gray-400 text-sm">
-                      {company.address.zip} {company.address.city}-{company.address.district}
+                      {company.address.zip} {company.address.city}
                     </p>
                   </div>
                 </a>

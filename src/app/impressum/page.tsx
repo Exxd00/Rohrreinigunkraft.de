@@ -35,7 +35,6 @@ export default function ImpressumPage() {
         </div>
       </div>
     </section>
-    <VideoShowcase />
     <section id="legal-content" className="scroll-mt-24 py-12 bg-white dark:bg-gray-900">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
@@ -50,15 +49,15 @@ export default function ImpressumPage() {
                     <Building2 className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-gray-900 dark:text-white mb-1">
+                    <h2 className="font-bold text-gray-900 dark:text-white mb-1">
                       {company.name}
-                    </h3>
+                    </h2>
                     <p className="text-primary text-sm font-semibold mb-1">
                       Inhaber: {company.legal.inhaber}
                     </p>
                     <p className="text-gray-600 dark:text-gray-400 text-sm">
                       {company.address.street}<br />
-                      {company.address.zip} {company.address.city}-{company.address.district}<br />
+                      {company.address.zip} {company.address.city}<br />
                       {company.address.country}
                     </p>
                   </div>
@@ -132,24 +131,6 @@ export default function ImpressumPage() {
                 </div>
               </div>
 
-              {/* Verantwortlich */}
-              <div className="flex items-start gap-4 pb-6 border-b border-gray-100 dark:border-gray-700">
-                <div className="w-10 h-10 rounded-lg bg-sky-100 dark:bg-sky-900/30 flex items-center justify-center flex-shrink-0">
-                  <Shield className="w-5 h-5 text-sky-600 dark:text-sky-400" />
-                </div>
-                <div>
-                  <h2 className="font-bold text-gray-900 dark:text-white mb-2">
-                    Verantwortlich für den Inhalt
-                  </h2>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
-                    <span className="font-semibold text-gray-900 dark:text-white">{company.legal.inhaber}</span><br />
-                    {company.name}<br />
-                    {company.address.street}<br />
-                    {company.address.zip} {company.address.city}
-                  </p>
-                </div>
-              </div>
-
               {/* Streitschlichtung */}
               <div>
                 <h2 className="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
@@ -185,6 +166,7 @@ export default function ImpressumPage() {
         </div>
       </div>
     </section>
+    <VideoShowcase />
     </>
   );
 }
