@@ -8,6 +8,7 @@ import { serviceAreaSchema } from "@/data/service-area";
 import { pageMetadata } from "@/lib/page-seo";
 import { Metadata } from "next";
 import Link from "next/link";
+import { WcCampaignCallbackLink } from "@/components/ui/wc-campaign-callback-link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
@@ -182,13 +183,17 @@ export default async function ServicePage({ params }: ServicePageProps) {
                   {company.contact.phoneDisplay}
                 </Button>
               </TrackedPhoneLink>
-              <Link href="/kontakt" className="flex-1">
-                <button
-                  className="w-full h-14 text-lg font-semibold border-2 border-white/30 text-white hover:bg-white/10 rounded-xl transition-colors flex items-center justify-center"
-                >
-                  Rückruf anfordern
-                </button>
-              </Link>
+              {serviceSlug === "toilette-verstopft" ? (
+                <WcCampaignCallbackLink />
+              ) : (
+                <Link href="/kontakt" className="flex-1">
+                  <button
+                    className="w-full h-14 text-lg font-semibold border-2 border-white/30 text-white hover:bg-white/10 rounded-xl transition-colors flex items-center justify-center"
+                  >
+                    Rückruf anfordern
+                  </button>
+                </Link>
+              )}
             </div>
 
             <a
